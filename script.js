@@ -169,99 +169,67 @@
     );
   }
 
-  /* 5. HOME STAGE: Loading bubble -> Orbit fan-out -> Typewriter -> Quick Look + Drag */
-  const stage = document.querySelector(".stage");
-  const origin = document.querySelector(".stage__origin");
-  const hero = document.querySelector(".hero");
+  /* 5. HOME: greeting bubble on the photo. It loads, says hello, then moves on to the next message every
+     2 seconds. It stops once the page is scrolled down and carries on back at the top. */
   const bubbleWrap = document.querySelector(".bubble-wrap");
   const bubbleText = document.querySelector(".bubble__text");
-  const introEl = document.querySelector(".hero__intro");
-  const orbitFiles = [...document.querySelectorAll(".logos .file")];
-
-  function fitStage() {
-    if (!stage || !origin) return;
-    const rect = stage.getBoundingClientRect();
-    const isMobile = window.innerWidth <= 760;
-    const baseW = isMobile ? 370 : 1020;
-    const baseH = isMobile ? 720 : 680;
-    const s = Math.min(1, rect.width / baseW, rect.height / baseH);
-    origin.style.setProperty("--s", String(Math.max(0.68, s)));
-  }
-  if (stage) {
-    fitStage();
-    window.addEventListener("resize", fitStage);
-  }
-
-  function setBubble(msg) {
-    if (!bubbleText) return;
-    if (bubbleText.textContent === msg) return;
-    bubbleText.classList.add("is-swap");
-    setTimeout(() => {
-      bubbleText.textContent = msg;
-      bubbleText.classList.remove("is-swap");
-    }, 150);
-  }
-
-  if (hero && bubbleWrap && bubbleText) {
-    const defaultGreet = "Hey, welcome to my desk :)";
-    const clickQuips = [
+  if (bubbleWrap && bubbleText && scroller) {
+    const messages = [
+      "Hey, welcome to my desk :)",
       "Building ML that survives production.",
-      "Drag any icon around the sky!",
-      "Click a project to inspect it.",
+      "Scroll down, the text makes way for me.",
       "Always down for thoughtful AI work.",
-      defaultGreet,
     ];
-    let quipIndex = 0;
+    let messageIndex = 0;
+    let greeted = false;
+    let rotateTimer = 0;
+    const atTop = () => scroller.scrollTop <= 24;
 
-    const finishIntro = () => {
+    const setBubble = (msg) => {
+      if (bubbleText.textContent === msg) return;
+      bubbleText.classList.add("is-swap");
+      setTimeout(() => {
+        bubbleText.textContent = msg;
+        bubbleText.classList.remove("is-swap");
+      }, 150);
+    };
+
+    const nextMessage = () => {
+      messageIndex = (messageIndex + 1) % messages.length;
+      setBubble(messages[messageIndex]);
+    };
+    const stopRotation = () => {
+      clearInterval(rotateTimer);
+      rotateTimer = 0;
+    };
+    const syncRotation = () => {
+      if (!greeted || prefersReduced || document.hidden || !atTop()) stopRotation();
+      else if (!rotateTimer) rotateTimer = setInterval(nextMessage, 2000);
+    };
+    scroller.addEventListener("scroll", syncRotation, { passive: true });
+    document.addEventListener("visibilitychange", syncRotation);
+
+    // Where the photo is pinned, the bubble steps aside while the page scrolls past it.
+    // Clicking the photo brings it back for a moment.
+    const pinned = window.matchMedia("(min-width: 1000px)");
+    let popTimer = 0;
+    const syncAway = () => {
+      bubbleWrap.classList.toggle("is-away", pinned.matches && !atTop() && !popTimer);
+    };
+    scroller.addEventListener("scroll", syncAway, { passive: true });
+    window.addEventListener("resize", syncAway);
+    syncAway();
+
+    const greet = () => {
       bubbleWrap.style.setProperty("--lp", "1");
       bubbleWrap.classList.add("is-light");
-      setBubble(defaultGreet);
-
-      orbitFiles.forEach((f, idx) => {
-        f.style.setProperty("--d", `${idx * 65}ms`);
-        f.classList.add("is-in");
-        f.classList.remove("is-hidden");
-      });
-
-      if (introEl) {
-        hero.classList.add("is-typed");
-        if (!prefersReduced) {
-          const walker = document.createTreeWalker(introEl, NodeFilter.SHOW_TEXT);
-          const nodes = [];
-          while (walker.nextNode()) nodes.push(walker.currentNode);
-          const spans = [];
-          nodes.forEach((node) => {
-            const frag = document.createDocumentFragment();
-            for (const ch of node.textContent) {
-              const s = document.createElement("span");
-              s.className = "ch";
-              s.textContent = ch;
-              frag.appendChild(s);
-              spans.push(s);
-            }
-            node.parentNode.replaceChild(frag, node);
-          });
-          const caret = document.createElement("span");
-          caret.className = "caret";
-          introEl.appendChild(caret);
-
-          let i = 0;
-          const step = () => {
-            if (i < spans.length) {
-              spans[i++].classList.add("on");
-              setTimeout(step, 24);
-            } else {
-              setTimeout(() => caret.remove(), 1800);
-            }
-          };
-          setTimeout(step, 180);
-        }
-      }
+      setBubble(messages[0]);
+      greeted = true;
+      syncRotation();
     };
 
     if (prefersReduced || sessionStorage.getItem("pk_loaded")) {
-      finishIntro();
+      greet();
     } else {
       let pct = 0;
       const tick = () => {
@@ -272,137 +240,27 @@
           setTimeout(tick, 70);
         } else {
           sessionStorage.setItem("pk_loaded", "1");
-          setTimeout(finishIntro, 180);
+          setTimeout(greet, 180);
         }
       };
       setTimeout(tick, 120);
     }
 
-    const faceEl = hero.querySelector(".face");
-    if (faceEl) {
-      faceEl.addEventListener("click", () => {
-        setBubble(clickQuips[quipIndex % clickQuips.length]);
-        quipIndex++;
-      });
-    }
-
-    /* Quick Look Preview Card + Draggable Finder Icons */
-    if (orbitFiles.length) {
-      const ql = document.createElement("div");
-      ql.className = "ql";
-      ql.setAttribute("aria-hidden", "true");
-      ql.innerHTML = `
-        <div class="ql__preview"></div>
-        <div class="ql__head"><span class="ql__title"></span><span class="ql__kind"></span></div>
-        <p class="ql__line"></p>
-        <p class="ql__hint">Click to open ↗</p>
-      `;
-      document.body.appendChild(ql);
-
-      const showQL = (fileEl) => {
-        const title = fileEl.dataset.qlTitle || "";
-        const kind = fileEl.dataset.qlKind || "";
-        const line = fileEl.dataset.qlLine || "";
-        const bg = fileEl.dataset.qlBg || "linear-gradient(135deg,#e8f0fc,#d3e3fa)";
-        const accent = fileEl.dataset.qlAccent || "#162338";
-        const badge = fileEl.dataset.qlBadge || title;
-
-        ql.querySelector(".ql__title").textContent = title;
-        ql.querySelector(".ql__kind").textContent = kind;
-        ql.querySelector(".ql__line").textContent = line;
-        const prev = ql.querySelector(".ql__preview");
-        prev.style.background = bg;
-        prev.innerHTML = `<div style="text-align:center;padding:16px;color:${accent}"><div style="font-size:20px;font-weight:500;letter-spacing:-0.02em">${badge}</div><div style="font-size:11.5px;opacity:0.7;margin-top:4px">${kind}</div></div>`;
-
-        const rect = fileEl.getBoundingClientRect();
-        const qlW = 248;
-        const qlH = 250;
-        let left = rect.right + 14;
-        if (left + qlW > window.innerWidth - 16) left = rect.left - qlW - 14;
-        if (left < 16) left = Math.max(16, (window.innerWidth - qlW) / 2);
-        let top = rect.top + rect.height / 2 - qlH / 2;
-        top = Math.max(76, Math.min(window.innerHeight - qlH - 16, top));
-
-        ql.style.left = `${left}px`;
-        ql.style.top = `${top}px`;
-        ql.classList.add("is-on");
-
-        if (fileEl.dataset.qlBubble) setBubble(fileEl.dataset.qlBubble);
-      };
-
-      const hideQL = () => {
-        ql.classList.remove("is-on");
-      };
-
-      orbitFiles.forEach((fileEl) => {
-        let dragging = false;
-        let moved = false;
-        let startX = 0;
-        let startY = 0;
-        let offsetX = 0;
-        let offsetY = 0;
-
-        fileEl.addEventListener("pointerenter", () => {
-          if (!dragging && window.innerWidth > 760) showQL(fileEl);
-        });
-        fileEl.addEventListener("pointerleave", hideQL);
-
-        fileEl.addEventListener("pointerdown", (e) => {
-          if (e.button !== 0) return;
-          dragging = true;
-          moved = false;
-          startX = e.clientX - offsetX;
-          startY = e.clientY - offsetY;
-          fileEl.setPointerCapture(e.pointerId);
-          orbitFiles.forEach((o) => o.classList.remove("is-selected"));
-          fileEl.classList.add("is-selected");
-        });
-
-        fileEl.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-          if (Math.hypot(dx - offsetX, dy - offsetY) > 5) {
-            moved = true;
-            hideQL();
-            fileEl.classList.add("is-dragging");
-          }
-          if (moved) {
-            offsetX = dx;
-            offsetY = dy;
-            fileEl.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-          }
-        });
-
-        fileEl.addEventListener("pointerup", () => {
-          dragging = false;
-          fileEl.classList.remove("is-dragging");
-        });
-
-        fileEl.addEventListener("click", (e) => {
-          if (moved) {
-            e.preventDefault();
-            moved = false;
-          }
-        });
-      });
-
-      document.addEventListener("pointerdown", (e) => {
-        if (!e.target.closest(".logos .file")) {
-          orbitFiles.forEach((o) => o.classList.remove("is-selected"));
-        }
-      });
-    }
-  }
-
-  /* 6. ABOUT PAGE: scroll button + experience reveal */
-  const scrollBtn = document.querySelector(".pill--scroll");
-  if (scrollBtn) {
-    scrollBtn.addEventListener("click", () => {
-      document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+    bubbleWrap.closest(".face").addEventListener("click", () => {
+      if (!greeted) return;
+      nextMessage();
+      stopRotation(); // give the clicked message its full 2 seconds
+      syncRotation();
+      clearTimeout(popTimer);
+      popTimer = setTimeout(() => {
+        popTimer = 0;
+        syncAway();
+      }, 2600);
+      syncAway();
     });
   }
 
+  /* 6. HOME: experience reveal + scroll motion */
   const expItems = [...document.querySelectorAll(".exp__item")];
   if (expItems.length) {
     if ("IntersectionObserver" in window && scroller) {
@@ -421,6 +279,201 @@
     } else {
       expItems.forEach((el) => el.classList.add("is-in"));
     }
+  }
+
+  // Scroll motion (after dayeon.design): the photo eases from above the intro to the centre of the
+  // screen and stays pinned there. The intro and experience lines part around it, the skills bar opens to let
+  // it through, and it comes to rest between the skills and the resume.
+  const aboutFlow = document.querySelector(".about-flow");
+  if (aboutFlow && scroller && topbar) {
+    const face = aboutFlow.querySelector(".about-face");
+    const intro = aboutFlow.querySelector(".about-hero__text");
+    const scrollBtn = aboutFlow.querySelector(".pill--scroll");
+    const exp = aboutFlow.querySelector(".exp");
+    const expLabel = exp.querySelector(".section-label");
+    const labels = [...aboutFlow.querySelectorAll(".section-label")];
+    const stack = aboutFlow.querySelector(".stack");
+    const lines = [...exp.querySelectorAll(".exp__item > span")].map((el) => ({
+      el,
+      side: el.closest(".exp__col--l") ? -1 : 1,
+      x: 0,
+    }));
+    // The intro is wrapped word by word, so each of its lines can open in the middle and close again.
+    const words = intro.textContent.trim().split(/\s+/).map((word) => {
+      const el = document.createElement("span");
+      el.className = "about-word";
+      el.textContent = word;
+      return el;
+    });
+    intro.replaceChildren(...words.flatMap((el, i) => (i ? [" ", el] : [el])));
+    let introLines = []; // one per rendered line: its position, its two halves and how far it is open
+
+    // Group the words by rendered line and split each line at the space nearest its middle.
+    const readIntroLines = () => {
+      const middle = intro.offsetWidth / 2;
+      const rows = new Map();
+      words.forEach((el) => {
+        const key = el.offsetTop;
+        if (!rows.has(key)) rows.set(key, []);
+        rows.get(key).push({ el, left: el.offsetLeft, right: el.offsetLeft + el.offsetWidth });
+      });
+      introLines = [...rows].map(([top, row]) => {
+        let cut = row.length > 1 ? 1 : 0;
+        const off = (i) => Math.abs((row[i - 1].right + row[i].left) / 2 - middle);
+        for (let i = 2; i < row.length; i++) if (off(i) < off(cut)) cut = i;
+        return {
+          top,
+          bottom: top + row[0].el.offsetHeight,
+          left: row.slice(0, cut),
+          right: row.slice(cut),
+          leftEdge: cut ? row[cut - 1].right - middle : 0,
+          rightEdge: row[cut].left - middle,
+          open: introLines.find((l) => l.top === top)?.open || 0,
+        };
+      });
+    };
+
+    const wide = window.matchMedia("(min-width: 1000px)"); // below this the photo isn't pinned
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const smoothstep = (t) => t * t * (3 - 2 * t);
+    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    // Lenis gives the mouse wheel its soft glide. Touch keeps the phone's own scrolling.
+    const lenis =
+      window.Lenis && !prefersReduced
+        ? new window.Lenis({ wrapper: scroller, content: scroller, lerp: 0.1, autoRaf: true })
+        : null;
+
+    let heroOffset = 0; // how far above its pinned spot the photo starts
+    let introGap = 38; // space between the photo and the intro at the top of the page
+    let firstStop = 0; // scroll position where the photo sits between the intro and "My experience"
+
+    const layout = () => {
+      if (wide.matches) {
+        readIntroLines();
+        const H = scroller.clientHeight;
+        const top = topbar.offsetHeight;
+        const faceH = face.offsetHeight;
+        const gap = parseFloat(getComputedStyle(intro).marginTop) || 38;
+        const bubbleH = bubbleWrap ? bubbleWrap.offsetHeight + 10 : 0;
+        introGap = gap;
+        const heroTop = Math.max(top + 6 + bubbleH, (H + bubbleH - faceH - gap - intro.offsetHeight) / 2);
+        const pinTop = Math.max(top + 16, (H - faceH) / 2);
+        heroOffset = Math.min(0, heroTop - pinTop);
+        aboutFlow.style.setProperty("--hero-top", `${heroTop - top}px`);
+        aboutFlow.style.setProperty("--pin-top", `${pinTop}px`);
+
+        // Scroll button at the bottom of the first screen, or under the intro if the window is short.
+        const introEnd = intro.offsetTop + intro.offsetHeight;
+        const btnTop = Math.max(introEnd + 14, H - top - 58);
+        aboutFlow.style.setProperty("--btn-top", `${btnTop}px`);
+        // Always leave room for the photo to rest between the intro and "My experience".
+        const expGap = Math.max(btnTop + scrollBtn.offsetHeight - introEnd + 160, faceH + 90);
+        aboutFlow.style.setProperty("--exp-gap", `${expGap}px`);
+
+        const gapMiddle = aboutFlow.offsetTop + (introEnd + exp.offsetTop + expLabel.offsetTop) / 2;
+        firstStop = Math.max(0, Math.round(gapMiddle - (pinTop + faceH / 2)));
+      }
+      if (lenis) lenis.resize();
+      queue();
+    };
+
+    let queued = false;
+    let last = 0; // time of the previous frame while something is still moving, else 0
+    const update = (now) => {
+      queued = false;
+      if (!wide.matches) {
+        face.style.removeProperty("translate");
+        stack.style.removeProperty("--split");
+        words.forEach((el) => el.style.removeProperty("translate"));
+        introLines = [];
+        labels.forEach((el) => el.style.removeProperty("filter"));
+        lines.forEach((l) => {
+          l.x = 0;
+          l.el.style.removeProperty("--push");
+        });
+        return;
+      }
+
+      const p = clamp01(scroller.scrollTop / Math.max(320, firstStop));
+      face.style.translate = `0 ${(heroOffset * (1 - smoothstep(p))).toFixed(1)}px`;
+
+      const f = face.getBoundingClientRect();
+      const cy = f.top + f.height / 2;
+
+      // Each line slides out along an oval around the photo, measured from the line's nearest edge.
+      const rx = f.width / 2 + 14;
+      const ry = f.height / 2 + 40;
+      // Real elapsed time, so everything settles just as fast when the browser draws few frames.
+      const ease = prefersReduced ? 1 : 1 - Math.exp(-(last ? Math.max(1, now - last) : 16) / 65);
+      let moving = false;
+      const rects = lines.map((l) => l.el.getBoundingClientRect());
+      lines.forEach((l, i) => {
+        const dy = Math.max(0, rects[i].top - cy, cy - rects[i].bottom);
+        const target = dy < ry ? l.side * rx * Math.sqrt(1 - (dy / ry) ** 2) : 0;
+        l.x += (target - l.x) * ease;
+        if (Math.abs(target - l.x) > 0.3) moving = true;
+        else l.x = target;
+        l.el.style.setProperty("--push", `${l.x.toFixed(1)}px`);
+      });
+
+      // The intro opens the same way: both halves of a line slide out until the photo fits between them.
+      const introTop = intro.getBoundingClientRect().top;
+      const half = f.width / 2 + 38;
+      // Lines start opening just inside the gap above the intro, so it is always closed at the top.
+      const reachY = f.height / 2 + Math.min(30, introGap - 4);
+      introLines.forEach((l) => {
+        const dy = Math.max(0, introTop + l.top - cy, cy - introTop - l.bottom);
+        const target = dy < reachY ? Math.sqrt(1 - (dy / reachY) ** 2) : 0;
+        l.open += (target - l.open) * ease;
+        if (Math.abs(target - l.open) > 0.003) moving = true;
+        else l.open = target;
+        const out = `${(-l.open * (half + l.leftEdge)).toFixed(1)}px`;
+        const back = `${(l.open * (half - l.rightEdge)).toFixed(1)}px`;
+        l.left.forEach((w) => (w.el.style.translate = out));
+        l.right.forEach((w) => (w.el.style.translate = back));
+      });
+
+      // The skills bar is fully open by the time it touches the photo, and closed again once it rests above it.
+      const b = stack.getBoundingClientRect();
+      const touch = (f.height + b.height) / 2 + 8;
+      const dist = Math.abs(b.top + b.height / 2 - cy);
+      const open = smoothstep(clamp01((touch + 64 - dist) / 64));
+      stack.style.setProperty("--split", `${(open * (f.width + 28)).toFixed(1)}px`);
+
+      // The short centred headings fade out while they pass behind the photo.
+      for (const el of labels) {
+        const r = el.getBoundingClientRect();
+        const overlap = Math.min(r.bottom, f.bottom) - Math.max(r.top, f.top);
+        const v = clamp01((10 - overlap) / 40);
+        el.style.filter = v >= 1 ? "" : `opacity(${v.toFixed(2)})`;
+      }
+
+      last = moving ? now : 0;
+      if (moving) queue();
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    scroller.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", layout);
+    if (document.fonts) document.fonts.ready.then(layout);
+    layout();
+
+    // The Scroll button is only useful at the top, so it fades away once you scroll down.
+    const syncScrollBtn = () => scrollBtn.classList.toggle("is-gone", scroller.scrollTop > 24);
+    scroller.addEventListener("scroll", syncScrollBtn, { passive: true });
+    syncScrollBtn();
+
+    scrollBtn.addEventListener("click", () => {
+      if (!wide.matches) exp.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+      else if (lenis) lenis.scrollTo(firstStop, { duration: 0.9, easing: easeInOut });
+      else scroller.scrollTo({ top: firstStop, behavior: "auto" });
+    });
   }
 
   /* 7. Copy buttons on project pages */
@@ -759,55 +812,34 @@
       }
     });
 
-    /* Phone home screen: Chat and Talk apps */
-    const phone = document.querySelector(".phone");
-    const talkScreen = document.querySelector(".talk");
-    const talkIcon = phone && phone.querySelector('.app-icon[data-go="talk"]');
+    /* Mic: ask by voice in the chat. The question shows as your bubble, and the answer
+       appears as text and is read aloud in an AI copy of Prijal's voice. */
+    const mic = composer.querySelector(".composer__mic");
     const canTalk =
-      Boolean(endpoint && talkScreen && composer.dataset.voice === "on") &&
+      Boolean(endpoint && mic && composer.dataset.voice === "on") &&
       Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-    if (talkIcon) talkIcon.hidden = !canTalk;
-
-    let talk = null;
-    if (phone) {
-      phone.querySelectorAll("[data-go]").forEach((btn) =>
-        btn.addEventListener("click", () => {
-          const screen = btn.dataset.go;
-          if (screen !== "talk" && talk) talk.reset();
-          phone.dataset.screen = screen;
-          if (screen === "chat") setTimeout(() => textarea.focus({ preventScroll: true }), 350);
-          if (screen === "talk") setTimeout(() => talkScreen.querySelector(".talk__mic").focus({ preventScroll: true }), 350);
-          if (screen === "home") setTimeout(() => phone.querySelector(`.app-icon[data-go]`).focus({ preventScroll: true }), 350);
-        })
-      );
-    }
-
-    /* Talk: ask out loud, hear the answer in Prijal's (AI) voice */
     if (canTalk) {
       const talkUrl = endpoint.replace(/\/chat$/, "/talk");
-      const mic = talkScreen.querySelector(".talk__mic");
-      const status = talkScreen.querySelector(".talk__status");
-      const youLine = talkScreen.querySelector(".talk__you");
-      const replyLine = talkScreen.querySelector(".talk__reply");
-      const talkHistory = [];
+      const placeholder = textarea.placeholder;
       const MAX_SECONDS = 15;
-      let state = "idle";
       let recorder = null;
       let stream = null;
       let meter = null;
       let stopTimer = null;
+      let speaking = false;
+      mic.disabled = false;
 
-      const setState = (next, text) => {
-        state = next;
-        talkScreen.dataset.state = next;
-        status.textContent = text;
-        mic.disabled = next === "thinking";
+      const setMic = (mode) => {
+        mic.classList.toggle("is-recording", mode === "recording");
+        mic.classList.toggle("is-speaking", mode === "speaking");
+        speaking = mode === "speaking";
         mic.setAttribute(
           "aria-label",
-          next === "listening" ? "Stop and send" : next === "speaking" ? "Stop speaking" : "Start speaking"
+          mode === "recording" ? "Stop and send your question" : mode === "speaking" ? "Stop the voice" : "Ask by voice: Prijal’s AI voice answers"
         );
+        textarea.placeholder = mode === "recording" ? "Listening… tap ■ to send" : placeholder;
+        textarea.disabled = mode === "recording";
       };
-      setState("idle", "Tap the mic and ask about Prijal");
 
       const release = () => {
         clearTimeout(stopTimer);
@@ -818,7 +850,7 @@
         }
         if (stream) stream.getTracks().forEach((t) => t.stop());
         stream = null;
-        talkScreen.style.removeProperty("--level");
+        mic.style.removeProperty("--level");
       };
 
       const toBase64 = (blob) =>
@@ -829,13 +861,21 @@
           reader.readAsDataURL(blob);
         });
 
-      const startListening = async () => {
-        speaker.unlock(); // this tap lets the answer play later
+      const botReply = (html) => {
+        const group = document.createElement("div");
+        group.className = "msg-group";
+        group.innerHTML = `<p class="msg has-tail pop-in">${html}</p>`;
+        threadBody.appendChild(group);
+        scrollDown();
+      };
+
+      const startRecording = async () => {
+        speaker.unlock(); // this tap lets the spoken answer play later
         if (botCheck) botCheck.refill();
         try {
           stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
         } catch {
-          setState("idle", "Talk needs your microphone. You can use Chat instead.");
+          botReply("To ask by voice, please allow the microphone. You can also type your question.");
           return;
         }
         const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find(
@@ -846,16 +886,13 @@
         recorder.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
         recorder.onstop = () => {
           release();
+          setMic("idle");
           const blob = new Blob(chunks, { type: recorder.mimeType || type || "audio/webm" });
           recorder = null;
-          if (blob.size < 1500) {
-            setState("idle", "That was too short. Tap and ask again.");
-            return;
-          }
-          ask(blob);
+          if (blob.size < 1500) return; // tapped by mistake
+          askByVoice(blob);
         };
         recorder.start();
-        // Live level meter on the ring, so visitors can see they're being heard.
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const analyser = ctx.createAnalyser();
@@ -867,23 +904,33 @@
             analyser.getByteTimeDomainData(data);
             let peak = 0;
             for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
-            talkScreen.style.setProperty("--level", Math.min(1, peak / 64).toFixed(2));
+            mic.style.setProperty("--level", Math.min(1, peak / 64).toFixed(2));
             if (meter) meter.raf = requestAnimationFrame(tick);
           };
           tick();
         } catch {
-          // no meter, still works
+          // no level meter; recording still works
         }
         stopTimer = setTimeout(() => recorder && recorder.state === "recording" && recorder.stop(), MAX_SECONDS * 1000);
-        youLine.textContent = "";
-        replyLine.textContent = "";
-        setState("listening", "Listening… tap to send");
+        setMic("recording");
       };
 
-      const ask = async (blob) => {
-        setState("thinking", "Thinking…");
+      const askByVoice = async (blob) => {
+        busy = true;
+        composer.classList.add("is-busy");
+        mic.disabled = true;
+        // Your bubble shows "…" until we know what you said.
+        const meGroup = document.createElement("div");
+        meGroup.className = "msg-group msg-group--me";
+        const meBubble = document.createElement("p");
+        meBubble.className = "msg has-tail pop-in";
+        meBubble.textContent = "🎤 …";
+        meGroup.appendChild(meBubble);
+        threadBody.appendChild(meGroup);
+        const typingGroup = addTyping();
+        let bubble = null;
         try {
-          const payload = { audio: await toBase64(blob), messages: talkHistory.slice(-6) };
+          const payload = { audio: await toBase64(blob), messages: history.slice(-7) };
           if (botCheck) {
             payload.turnstile = await botCheck.take();
             botCheck.refill();
@@ -905,60 +952,73 @@
             const { value, done } = await reader.read();
             if (done) break;
             raw += decoder.decode(value, { stream: true });
-            const [heard, rest = ""] = raw.split("\u001d");
-            youLine.textContent = heard;
-            replyLine.textContent = rest.split("\u001e")[0];
+            const [heard, rest] = raw.split("\u001d");
+            if (rest === undefined) continue;
+            meBubble.textContent = heard;
+            const shown = rest.split("\u001e")[0].trim();
+            if (!shown) continue;
+            if (!bubble) {
+              typingGroup.innerHTML = "";
+              bubble = document.createElement("p");
+              bubble.className = "msg has-tail pop-in";
+              typingGroup.appendChild(bubble);
+            }
+            bubble.innerHTML = formatReply(shown);
+            scrollDown();
           }
           const [heard, rest = ""] = raw.split("\u001d");
           const [replyText, signature = ""] = rest.split("\u001e");
           const reply = replyText.trim();
           const [ts, sig] = signature.split(".");
           if (!reply || !ts || !sig) throw new Error("failed");
-          talkHistory.push({ role: "user", content: heard.trim() }, { role: "assistant", content: reply });
-          if (phone.dataset.screen !== "talk") {
-            setState("idle", "Tap the mic to ask something else"); // visitor left Talk; don't start speaking
-            return;
-          }
-          setState("thinking", "Getting Prijal’s voice ready…");
+          history.push({ role: "user", content: heard.trim() }, { role: "assistant", content: reply });
+          busy = false;
+          composer.classList.remove("is-busy");
+          mic.disabled = false;
           try {
-            const finished = await speaker.say({ reply, ts: Number(ts), sig }, () => setState("speaking", "Speaking… tap to stop"));
-            if (finished || state === "speaking") setState("idle", "Tap the mic to ask something else");
+            const done = await speaker.say({ reply, ts: Number(ts), sig }, () => setMic("speaking"));
+            if (done || speaking) setMic("idle");
           } catch {
-            setState("idle", "The voice isn’t available right now, but the answer is above.");
+            setMic("idle");
+            const note = document.createElement("span");
+            note.className = "msg-status";
+            note.textContent = "Voice unavailable right now";
+            typingGroup.appendChild(note);
           }
         } catch (err) {
           const messages = {
-            "no-speech": "I didn’t catch that. Tap and try again.",
-            busy: "You’re asking a little fast. Give it a minute and try again.",
-            verify: "I couldn’t confirm you’re not a bot. Please try again.",
-            unavailable: "I’ve answered all I can for today. Try Chat or email Prijal.",
-            failed: "Sorry, something went wrong. Tap to try again, or use Chat.",
+            "no-speech": "Sorry, I didn’t catch that. Tap the mic and try again, or type your question.",
+            busy: "You’re sending messages a little fast. Give it a minute and try again.",
+            verify: "I couldn’t confirm you’re not a bot, so please try again.",
+            unavailable:
+              'I’ve answered all I can for today. Email Prijal at <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a>!',
+            failed: "Sorry, something went wrong. Please try again, or type your question.",
           };
-          setState("idle", messages[err.message] || messages.failed);
+          if (meBubble.textContent === "🎤 …") meGroup.remove();
+          typingGroup.remove();
+          botReply(messages[err.message] || messages.failed);
+        } finally {
+          busy = false;
+          composer.classList.remove("is-busy");
+          mic.disabled = false;
+          scrollDown();
         }
       };
 
       mic.addEventListener("click", () => {
-        if (state === "idle") startListening();
-        else if (state === "listening" && recorder) recorder.stop();
-        else if (state === "speaking") {
+        if (recorder && recorder.state === "recording") recorder.stop();
+        else if (speaking) {
           speaker.stop();
-          setState("idle", "Tap the mic to ask something else");
+          setMic("idle");
+        } else if (!busy) startRecording();
+      });
+      // Typing a new question stops the voice.
+      composer.addEventListener("submit", () => {
+        if (speaking) {
+          speaker.stop();
+          setMic("idle");
         }
       });
-
-      talk = {
-        reset() {
-          if (recorder && recorder.state === "recording") {
-            recorder.onstop = null;
-            recorder.stop();
-            recorder = null;
-          }
-          release();
-          speaker.stop();
-          if (state !== "thinking") setState("idle", "Tap the mic and ask about Prijal");
-        },
-      };
     }
   }
 })();

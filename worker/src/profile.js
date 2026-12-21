@@ -56,5 +56,5 @@ PROJECTS:
    Re-implementation of the original YOLOv1 paper (Redmon et al., 2016) in PyTorch: 7x7 grid prediction, the multi-part
    YOLO loss, IoU matching and non-maximum suppression written from scratch.
 
-THIS WEBSITE: prijalkhadka.com.np - his portfolio, with an About page, Works (project case studies) and this Contact page.
+THIS WEBSITE: prijalkhadka.com.np - his portfolio, with a Home page (about him, experience, skills and résumé), Works (project case studies) and this Contact page.
 `;

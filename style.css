@@ -88,10 +88,6 @@ ul {
   border-radius: 6px;
 }
 
-.m-br {
-  display: none;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -136,6 +132,10 @@ ul {
   flex-direction: column;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
+}
+
+.scroller.lenis {
+  scroll-behavior: auto; /* Lenis does the smoothing (home page) */
 }
 
 .scroller::-webkit-scrollbar {
@@ -353,6 +353,17 @@ a.pill--dark:hover svg {
 
 .pill--scroll {
   gap: 6px;
+}
+
+.about-scroll-wrap .pill--scroll {
+  transition: opacity 0.25s var(--ease-out), translate 0.35s var(--ease-out), visibility 0s;
+}
+
+.about-scroll-wrap .pill--scroll.is-gone {
+  opacity: 0;
+  translate: 0 8px;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0.25s;
 }
 
 .pill--scroll:hover svg {
@@ -628,106 +639,27 @@ a.pill--dark:hover svg {
 }
 
 /* ==========================================================================
-   HOME — ORBIT STAGE
+   HOME — greeting bubble on the photo
    ========================================================================== */
-.home main {
-  position: relative;
-}
-
-.stage {
-  position: absolute;
-  inset: 0;
-  overflow: clip;
-}
-
-.stage__origin {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 10px);
-  width: 0;
-  height: 0;
-  transform: scale(var(--s, 1));
-}
-
-.hero {
-  --hg: 16px;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 300px;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--hg);
-}
-
-.hero .face {
-  width: 236px;
-  height: 250px;
-}
-
-.hero__intro-wrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-top: calc(-1 * var(--hg));
-  transition: grid-template-rows 0.7s var(--ease-out), margin-top 0.7s var(--ease-out);
-}
-
-.hero.is-typed .hero__intro-wrap {
-  grid-template-rows: 1fr;
-  margin-top: 0;
-}
-
-.hero__intro-wrap > .hero__intro {
-  min-height: 0;
-}
-
-.hero__intro {
-  font-size: 16px;
-  line-height: 1.25;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--sky-accent);
-}
-
-.hero__intro .ch {
-  visibility: hidden;
-}
-
-.hero__intro .ch.on {
-  visibility: visible;
-}
-
-.caret {
-  position: relative;
-  display: inline-block;
-  width: 0;
-}
-
-.caret::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: -0.95em;
-  width: 1.5px;
-  height: 1.1em;
-  background: currentColor;
-  animation: caret 1s steps(1) infinite;
-}
-
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
-}
-
 .bubble-wrap {
   --lp: 0;
   --bub: color-mix(in srgb, #ffffff calc(var(--lp) * 100%), #5d7aa8);
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), translate 0.35s var(--ease-out), visibility 0s;
+}
+
+.bubble-wrap.is-away {
+  opacity: 0;
+  translate: 0 8px;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0.25s;
 }
 
 .bubble-wrap .bubble {
@@ -775,108 +707,8 @@ a.pill--dark:hover svg {
   transform: translateX(0.5px);
 }
 
-.logos {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.logos .file {
-  position: absolute;
-  width: 72px;
-  left: var(--x);
-  top: var(--y);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.logos .file.is-dragging {
-  z-index: 5;
-  opacity: 0.88;
-  cursor: grabbing;
-}
-
-.logos .file.is-dragging .file__icon {
-  transform: none;
-}
-
-.logos .file.is-hidden {
-  opacity: 0;
-  transform: translate(var(--fx), var(--fy)) scale(0.3) rotate(var(--fr));
-  pointer-events: none;
-}
-
-.logos .file.is-in {
-  transition: opacity 0.35s ease-out, transform 0.9s var(--ease-spring);
-  transition-delay: var(--d);
-}
-
-/* Quick Look Preview Card */
-.ql {
-  position: fixed;
-  z-index: 60;
-  width: 248px;
-  padding: 8px 8px 12px;
-  border-radius: 14px;
-  pointer-events: none;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow:
-    0 18px 40px -16px rgba(16, 54, 99, 0.35),
-    0 0 0 0.5px rgba(16, 54, 99, 0.1);
-  opacity: 0;
-  scale: 0.94;
-  transition: opacity 0.2s var(--ease-out), scale 0.28s var(--ease-out);
-}
-
-.ql.is-on {
-  opacity: 1;
-  scale: 1;
-}
-
-.ql__preview {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: #e8eef7;
-}
-
-.ql__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  margin: 10px 4px 0;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.ql__head span:last-child {
-  color: var(--ink-50);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.ql__line {
-  margin: 4px 4px 0;
-  font-size: 12.5px;
-  color: var(--ink-60);
-  line-height: 1.35;
-}
-
-.ql__hint {
-  margin: 8px 4px 0;
-  font-size: 11px;
-  color: var(--sky-accent);
-}
-
 /* ==========================================================================
-   ABOUT
+   HOME — intro, experience, skills
    ========================================================================== */
 .about-flow {
   --gap: 38px;
@@ -885,8 +717,8 @@ a.pill--dark:hover svg {
 }
 
 .about-face {
-  position: sticky;
-  top: 24%;
+  position: sticky; /* pinned at the centre while the page scrolls past it (script.js) */
+  top: var(--pin-top, 24%);
   z-index: 7;
   width: 180px;
   height: 191px;
@@ -912,9 +744,10 @@ a.pill--dark:hover svg {
 }
 
 .section-label {
-  font-size: 16px;
-  line-height: 1.2;
-  color: var(--ink-50);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
   text-align: center;
 }
 
@@ -998,7 +831,7 @@ a.pill--dark:hover svg {
   align-items: center;
   gap: 36px;
   margin-top: 170px;
-  padding: 0 24px 120px;
+  padding: 0 24px 240px; /* room for the photo to settle below the skills bar at the end */
 }
 
 .stack {
@@ -1055,9 +888,100 @@ a.pill--dark:hover svg {
     inset 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
+/* Narrower screens: the skills grid is too wide to split, so the photo scrolls with the page. */
+@media (max-width: 999px) {
+  .about-face {
+    position: relative;
+    top: 0;
+  }
+  .exp__list {
+    column-gap: 120px;
+  }
+}
+
+/* Desktop scroll motion (like dayeon.design). script.js measures the page and sets the variables:
+   --push slides each experience line around the pinned photo (the intro's words move the
+   same way), and --split opens the skills bar, a single row of logos here, so the photo can pass through. */
+@media (min-width: 1000px) {
+  .about-flow {
+    padding-top: var(--hero-top, 120px);
+  }
+  .about-hero__text {
+    text-wrap: balance; /* no single word left on the last line, so every line can split in two */
+  }
+  .about-word {
+    display: inline-block;
+    will-change: translate;
+  }
+  .about-scroll-wrap {
+    position: absolute;
+    z-index: 6;
+    top: var(--btn-top, 700px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  .about-scroll-wrap .pill {
+    pointer-events: auto;
+  }
+  .exp {
+    margin-top: var(--exp-gap, 300px);
+  }
+  .exp__list {
+    column-gap: 48px;
+  }
+  .exp__item span {
+    translate: var(--push, 0px) 0;
+    will-change: translate;
+  }
+  .exp__item span:nth-child(-n + 2) {
+    white-space: nowrap;
+  }
+  .exp__col--l .exp__item {
+    align-items: flex-end;
+  }
+  .skills {
+    margin-top: 160px;
+    padding-bottom: 271px; /* photo height + 80px, so it rests as far below the skills as above the resume */
+  }
+  .home .resume {
+    padding-top: 80px;
+  }
+  .stack {
+    display: flex;
+    gap: 4px;
+    padding: 12px 10px 10px;
+    border-radius: 14px;
+  }
+  .stack-chip {
+    flex: none;
+    width: clamp(56px, 5.4vw, 66px);
+    gap: 7px;
+  }
+  .stack-chip:nth-child(7) {
+    margin-left: var(--split, 0px);
+  }
+  .stack-chip__logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+  }
+  .stack-chip__logo svg {
+    width: 24px;
+    height: 24px;
+  }
+  .stack-chip__name {
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
 .resume {
   display: flex;
   justify-content: center;
+  gap: 48px;
   padding: 20px 0 120px;
 }
 
@@ -1863,8 +1787,7 @@ a.pill--dark:hover svg {
   color: var(--ink-50);
 }
 
-/* Phone frame: home screen with two apps (Chat, Talk); one screen shows at a time. */
-.phone {
+.thread {
   position: relative;
   width: 402px;
   max-width: 100%;
@@ -1877,37 +1800,6 @@ a.pill--dark:hover svg {
   overflow: hidden;
   font-family: var(--font-sf);
   letter-spacing: 0;
-}
-
-.phone > section {
-  position: absolute;
-  inset: 0;
-  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
-}
-.phone > section:not(.home-screen) {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(24px);
-}
-.phone > .home-screen {
-  opacity: 1;
-}
-.phone:not([data-screen="home"]) > .home-screen {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(0.96);
-}
-.phone[data-screen="chat"] > .thread,
-.phone[data-screen="talk"] > .talk,
-.phone[data-screen="home"] > .home-screen {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-
-.thread {
-  background: #ffffff;
 }
 
 .thread__head {
@@ -2043,241 +1935,6 @@ a.pill--dark:hover svg {
 
 .thread__tag {
   color: #8e8e93;
-}
-
-/* Back chevron on the Chat and Talk screens */
-.phone__back {
-  position: absolute;
-  top: 18px;
-  left: 14px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #007aff;
-  cursor: pointer;
-}
-.phone__back:hover {
-  background: rgba(0, 122, 255, 0.08);
-}
-.phone__back:focus-visible,
-.app-icon:focus-visible,
-.talk__mic:focus-visible {
-  outline: 2px solid #007aff;
-  outline-offset: 3px;
-}
-
-/* Home screen */
-.home-screen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 44px 24px 28px;
-  background:
-    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
-    linear-gradient(180deg, #b9d3f2 0%, #dbe8f8 55%, #f3f7fd 100%);
-  color: #1c2b40;
-  text-align: center;
-}
-.home-screen__time {
-  font-size: 56px;
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: rgba(28, 43, 64, 0.85);
-}
-.home-screen__hello {
-  margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.4;
-  color: rgba(28, 43, 64, 0.7);
-}
-.home-screen__apps {
-  display: flex;
-  gap: 44px;
-  margin-top: auto;
-  margin-bottom: auto;
-}
-.app-icon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  border-radius: 20px;
-}
-.app-icon__tile {
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
-  box-shadow: 0 10px 22px -10px rgba(16, 54, 99, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.25s var(--ease-spring);
-}
-.app-icon:hover .app-icon__tile {
-  transform: translateY(-3px) scale(1.04);
-}
-.app-icon:active .app-icon__tile {
-  transform: scale(0.94);
-}
-.app-icon__tile--chat {
-  background: linear-gradient(180deg, #5bf675 0%, #0cbd2a 100%);
-}
-.app-icon__tile--talk {
-  background: linear-gradient(180deg, #7a8cff 0%, #3a3fd6 100%);
-}
-.app-icon__label {
-  font-size: 13px;
-  font-weight: 500;
-  color: #1c2b40;
-}
-.home-screen__note {
-  font-size: 11px;
-  color: rgba(28, 43, 64, 0.55);
-}
-
-/* Talk screen */
-.talk {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg, #ffffff 0%, #f2f6fc 100%);
-}
-.talk__head {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  height: 106px;
-  justify-content: center;
-  border-bottom: 1px solid #e9e9eb;
-  flex: none;
-}
-.talk__head img {
-  width: 53px;
-  height: 56px;
-  object-fit: contain;
-}
-.talk__name {
-  font-size: 11px;
-}
-.talk__name span {
-  color: #8e8e93;
-}
-.talk__captions {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 16px 24px;
-  overflow-y: auto;
-  text-align: center;
-}
-.talk__you {
-  font-size: 13px;
-  color: #8e8e93;
-}
-.talk__you:not(:empty)::before {
-  content: "You: ";
-  font-weight: 600;
-}
-.talk__reply {
-  font-size: 16px;
-  line-height: 1.45;
-  color: #1c1c1e;
-}
-.talk__controls {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 0 24px 20px;
-}
-.talk__status {
-  font-size: 13px;
-  color: #3c3c43;
-  min-height: 1.3em;
-}
-.talk__mic {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 78px;
-  height: 78px;
-  border: 0;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #7a8cff 0%, #3a3fd6 100%);
-  color: #fff;
-  cursor: pointer;
-  box-shadow: 0 12px 26px -12px rgba(58, 63, 214, 0.8);
-  transition: transform 0.2s var(--ease-spring), background 0.2s;
-}
-.talk__mic:active {
-  transform: scale(0.94);
-}
-.talk__mic:disabled {
-  cursor: progress;
-  opacity: 0.75;
-}
-.talk__icon-stop {
-  display: none;
-}
-.talk[data-state="listening"] .talk__mic,
-.talk[data-state="speaking"] .talk__mic {
-  background: linear-gradient(180deg, #ff6b6b 0%, #e0283c 100%);
-  box-shadow: 0 12px 26px -12px rgba(224, 40, 60, 0.8);
-}
-.talk[data-state="listening"] .talk__icon-mic,
-.talk[data-state="speaking"] .talk__icon-mic {
-  display: none;
-}
-.talk[data-state="listening"] .talk__icon-stop,
-.talk[data-state="speaking"] .talk__icon-stop {
-  display: block;
-}
-.talk__ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  opacity: 0;
-  pointer-events: none;
-}
-.talk[data-state="listening"] .talk__ring {
-  color: #e0283c;
-  transform: scale(calc(1 + var(--level, 0) * 0.5));
-  opacity: calc(0.25 + var(--level, 0));
-  transition: transform 0.08s linear, opacity 0.08s linear;
-}
-.talk[data-state="thinking"] .talk__ring,
-.talk[data-state="speaking"] .talk__ring {
-  color: #5a63f0;
-  animation: talk-pulse 1.4s ease-out infinite;
-}
-@keyframes talk-pulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .talk__ring { animation: none !important; }
-  .phone > section { transition: none; }
-}
-.talk__hint {
-  font-size: 10.5px;
-  color: #8e8e93;
-  text-align: center;
 }
 
 .msg-status {
@@ -2444,18 +2101,137 @@ a.pill--dark:hover svg {
 /* Mic shows while the field is empty, then makes way for Send (like iMessage) */
 .composer__mic {
   position: absolute;
-  right: 12px;
+  right: 4px;
   top: 50%;
   translate: 0 -50%;
   display: grid;
   place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   color: #8e8e93;
   pointer-events: none;
-  transition: opacity 0.15s;
+  transition: opacity 0.15s, background 0.2s, color 0.2s;
+}
+
+/* With voice switched on, the mic records a spoken question; Prijal's AI voice answers. */
+.composer__mic:not(:disabled) {
+  pointer-events: auto;
+  cursor: pointer;
+  color: #0a84ff;
+}
+.composer__mic:not(:disabled):hover {
+  background: rgba(10, 132, 255, 0.1);
+}
+.composer__mic:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 2px;
+}
+.composer__mic.is-recording,
+.composer__mic.is-speaking {
+  background: #ff3b30;
+  color: #ffffff;
+}
+.composer__mic.is-recording:hover,
+.composer__mic.is-speaking:hover {
+  background: #e0281e;
+}
+.composer__mic.is-recording {
+  box-shadow: 0 0 0 calc(2px + var(--level, 0) * 8px) rgba(255, 59, 48, 0.25);
+  transition: box-shadow 0.08s linear, background 0.2s;
+}
+.composer__mic.is-speaking {
+  animation: mic-pulse 1.4s ease-out infinite;
+}
+.composer__mic svg:last-child {
+  display: none;
+}
+.composer__mic.is-recording svg:first-child,
+.composer__mic.is-speaking svg:first-child {
+  display: none;
+}
+.composer__mic.is-recording svg:last-child,
+.composer__mic.is-speaking svg:last-child {
+  display: block;
+}
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.45); }
+  100% { box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); }
 }
 
 .composer.has-text .composer__mic {
   opacity: 0;
+  pointer-events: none;
+}
+
+/* Contact on computers: the page itself never scrolls. The chat card is 520px tall and shrinks to fit
+   shorter windows; only the messages inside it scroll. (Tiny windows can still scroll the page.) */
+@media (min-width: 761px) {
+  .contact main {
+    min-height: 0;
+  }
+  .contact-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact .contact-intro {
+    flex: none;
+    margin-top: 0;
+  }
+  .contact .thread {
+    flex: 0 1 520px;
+    width: 402px;
+    height: auto;
+    min-height: 0;
+    margin: clamp(12px, 3vh, 40px) auto clamp(14px, 3vh, 40px);
+  }
+}
+@media (min-width: 761px) and (min-height: 480px) {
+  .scroller.contact {
+    overflow-y: hidden;
+  }
+  .contact main {
+    flex: 1 1 0;
+  }
+}
+@media (min-width: 761px) and (max-height: 479px) {
+  .contact .thread {
+    flex: none;
+    height: 320px;
+  }
+}
+/* Shorter windows: a smaller header leaves more room for the messages. */
+@media (min-width: 761px) and (max-height: 720px) {
+  .contact .thread__head {
+    height: 82px;
+    gap: 4px;
+  }
+  .contact .thread__head img {
+    width: 42px;
+    height: 44px;
+  }
+  .contact .thread__body {
+    padding-top: 88px;
+    padding-bottom: 70px;
+  }
+}
+
+/* Home on short laptop windows: a slightly smaller photo, so the Scroll button fits on the first screen. */
+@media (min-width: 1000px) and (max-height: 700px) {
+  .about-flow {
+    --gap: 32px;
+  }
+  .about-face {
+    width: 152px;
+    height: 161px;
+  }
 }
 
 /* Entrance animation */
@@ -2479,11 +2255,6 @@ a.pill--dark:hover svg {
    Responsive
    ========================================================================== */
 @media (max-width: 1100px) {
-  .home main {
-    flex: none;
-    min-height: calc(100dvh - var(--inset) * 2 - 58px);
-  }
-
   .actions .pill--clock {
     display: none;
   }
@@ -2498,9 +2269,6 @@ a.pill--dark:hover svg {
     max-width: 100%;
   }
 
-  .exp__list {
-    column-gap: 120px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -2582,39 +2350,10 @@ a.pill--dark:hover svg {
     order: 3;
   }
 
-  .hero .face {
-    width: 170px;
-    height: 180px;
-  }
-
-  .hero__intro {
-    font-size: 14px;
-  }
-
-  .hero__intro br {
-    display: none;
-  }
-
-  .hero__intro .m-br {
-    display: block;
-  }
-
-  .logos .file {
-    width: 56px;
-    left: var(--mx);
-    top: var(--my);
-    --fx: calc(-1 * var(--mx) - 28px);
-    --fy: calc(-1 * var(--my) - 36px);
-  }
-
   .file__icon-tile {
     width: 54px;
     height: 54px;
     border-radius: 12px;
-  }
-
-  .logos .file__label {
-    font-size: 12px;
   }
 
   .about-face {
@@ -2678,7 +2417,7 @@ a.pill--dark:hover svg {
     grid-template-columns: 1fr;
   }
 
-  .phone {
+  .thread {
     width: 348px;
   }
 }
