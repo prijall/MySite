@@ -85,66 +85,87 @@
           <div class="works-grid">
             <a class="work reveal" style="--rd: 0.05s" href="projects/stock-agent.html">
               <div class="work__img">
-                <div class="work__art" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; padding: 28px">
-                  <div style="text-align: center">
-                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7">MLOps · &lt;1ms Cache</div>
-                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">Stock-Agent MLOps</div>
-                    <div style="font-size: 13px; opacity: 0.75; margin-top: 8px">PyTorch LSTM · LangGraph · Qdrant · Kubernetes</div>
+                <div class="work__art shot shot--stock" role="img" aria-label="Dashboard mockup with a stock price forecast chart">
+                  <div class="win win--dark">
+                    <div class="win__bar"><i></i><i></i><i></i><span>stock-agent — dashboard</span></div>
+                    <div class="win__body">
+                      <div class="kpis"><span><small>AAPL · 5d</small>+2.4%</span><span><small>Cache hit</small>&lt;1ms</span><span><small>Agents</small>4 live</span></div>
+                      <svg class="chart" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
+                        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa" stop-opacity=".35"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
+                        <path d="M0 110 L25 98 L50 104 L75 84 L100 90 L125 70 L150 76 L175 58 L200 64" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M0 110 L25 98 L50 104 L75 84 L100 90 L125 70 L150 76 L175 58 L200 64 L200 140 L0 140Z" fill="url(#g1)"/>
+                        <path d="M200 64 L225 52 L250 56 L275 40 L300 34" fill="none" stroke="#a7f3d0" stroke-width="2.4" stroke-dasharray="5 5"/>
+                        <circle cx="200" cy="64" r="4" fill="#fff"/>
+                        <line x1="200" y1="0" x2="200" y2="140" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 4"/>
+                      </svg>
+                      <p class="log"><b>agent</b> LSTM forecast ready → routing to analyst</p>
+                    </div>
                   </div>
                 </div>
                 <span class="work__arrow" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
                 </span>
               </div>
-              <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform · 2026</span></div>
+              <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform</span></div>
             </a>
-
             <a class="work reveal" style="--rd: 0.1s" href="projects/docquery-rag.html">
               <div class="work__img">
-                <div class="work__art" style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); color: #ecfdf5; padding: 28px">
-                  <div style="text-align: center">
-                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75">100% Local · Zero Egress</div>
-                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">DocQuery RAG</div>
-                    <div style="font-size: 13px; opacity: 0.8; margin-top: 8px">Ollama · ChromaDB · LangChain · FastAPI · Docker</div>
+                <div class="work__art shot shot--doc" role="img" aria-label="Chat window answering a question from local documents with citations">
+                  <div class="win">
+                    <div class="win__bar"><i></i><i></i><i></i><span>localhost:8000 — DocQuery</span></div>
+                    <div class="win__body chat">
+                      <p class="msg msg--me">What does the contract say about termination notice?</p>
+                      <p class="msg">Either party may terminate with <b>30 days’ written notice</b>, except for material breach, which allows immediate termination.<span class="cite">contract.pdf · p.4</span><span class="cite">addendum.pdf · p.1</span></p>
+                      <div class="chat__input">Ask your documents…<i></i></div>
+                    </div>
                   </div>
                 </div>
                 <span class="work__arrow" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
                 </span>
               </div>
-              <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval · 2026</span></div>
+              <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval</span></div>
             </a>
-
             <a class="work reveal" style="--rd: 0.15s" href="projects/gpt-from-scratch.html">
               <div class="work__img">
-                <div class="work__art" style="background: linear-gradient(135deg, #3b0764 0%, #7c3aed 100%); color: #f5f3ff; padding: 28px">
-                  <div style="text-align: center">
-                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75">First Principles · PyTorch</div>
-                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">GPT From Scratch</div>
-                    <div style="font-size: 13px; opacity: 0.8; margin-top: 8px">Masked Self-Attention · Decoder-Only Transformer</div>
+                <div class="work__art shot shot--gpt" role="img" aria-label="Causal self-attention heatmap over a short sentence">
+                  <div class="win">
+                    <div class="win__bar"><i></i><i></i><i></i><span>attention · layer 4 · head 2</span></div>
+                    <div class="win__body attn">
+                      <div class="attn__cols"><span>The</span><span>model</span><span>reads</span><span>left</span><span>to</span><span>right</span></div>
+                      <div class="attn__wrap"><div class="attn__rows"><span>The</span><span>model</span><span>reads</span><span>left</span><span>to</span><span>right</span></div><div class="attn__grid"><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.33"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.92"></i><i style="--a:0.33"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.67"></i><i style="--a:0.92"></i><i style="--a:0.33"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i></div></div>
+                      <p class="log">causal mask · d_model 384 · 6 heads</p>
+                    </div>
                   </div>
                 </div>
                 <span class="work__arrow" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
                 </span>
               </div>
-              <div class="work__title"><span>GPT From Scratch</span><span>LLM Study · 2025</span></div>
+              <div class="work__title"><span>GPT From Scratch</span><span>LLM Study</span></div>
             </a>
-
             <a class="work reveal" style="--rd: 0.2s" href="projects/yolo-first-principles.html">
               <div class="work__img">
-                <div class="work__art" style="background: linear-gradient(135deg, #9a3412 0%, #f97316 100%); color: #fff7ed; padding: 28px">
-                  <div style="text-align: center">
-                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75">Paper Implementation · 7×7 Grid</div>
-                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">YOLO First Principles</div>
-                    <div style="font-size: 13px; opacity: 0.82; margin-top: 8px">Single-Stage Detection · IoU · NMS · PyTorch</div>
+                <div class="work__art shot shot--yolo" role="img" aria-label="Object detection window with bounding boxes over a 7 by 7 grid">
+                  <div class="win">
+                    <div class="win__bar"><i></i><i></i><i></i><span>yolov1 — inference</span></div>
+                    <div class="win__body det">
+                      <div class="det__scene">
+                        <span class="det__sun"></span><span class="det__hill det__hill--a"></span><span class="det__hill det__hill--b"></span>
+                        <span class="det__obj det__obj--dog"></span><span class="det__obj det__obj--bike"></span>
+                        <div class="det__grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <span class="det__box" style="left:12%;top:46%;width:30%;height:34%"><b>dog 0.91</b></span>
+                        <span class="det__box det__box--b" style="left:52%;top:30%;width:36%;height:50%"><b>bicycle 0.87</b></span>
+                      </div>
+                      <p class="log">7×7 grid · 2 boxes/cell · NMS 0.5</p>
+                    </div>
                   </div>
                 </div>
                 <span class="work__arrow" aria-hidden="true">
                   <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
                 </span>
               </div>
-              <div class="work__title"><span>YOLO From First Principles</span><span>Computer Vision · 2025</span></div>
+              <div class="work__title"><span>YOLO From First Principles</span><span>Computer Vision</span></div>
             </a>
           </div>
         </main>
