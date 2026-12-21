@@ -544,16 +544,12 @@ a.pill--dark:hover svg {
 
 .file__icon-tile {
   position: relative;
-  width: 68px;
-  height: 68px;
-  border-radius: 15px;
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   background: #ffffff;
-  box-shadow:
-    0 10px 24px -10px rgba(16, 54, 99, 0.35),
-    0 1px 2px rgba(16, 54, 99, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
 }
 
@@ -561,11 +557,11 @@ a.pill--dark:hover svg {
   padding: 2px 6px;
   margin: -2px -6px;
   border-radius: 4px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.15;
   text-align: center;
   white-space: nowrap;
-  color: #162338;
+  color: #000000;
   transition: background-color 0.12s, color 0.12s;
 }
 
