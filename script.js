@@ -564,6 +564,71 @@
       };
     })();
 
+    // Reads signed assistant replies aloud in an AI copy of Prijal's voice (via the Worker's /speak).
+    const speakUrl = endpoint.replace(/\/chat$/, "/speak");
+    const speaker = (() => {
+      const player = new Audio();
+      // A tiny silent clip, played on a tap so the browser lets the reply play later.
+      const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+      let session = 0;
+      let finish = null;
+      const fetchPart = async (signed, part) => {
+        const res = await fetch(speakUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...signed, part }),
+        });
+        if (!res.ok) throw new Error("voice");
+        return { blob: await res.blob(), parts: Number(res.headers.get("X-Parts")) || 1 };
+      };
+      const play = (blob, id) =>
+        new Promise((resolve, reject) => {
+          if (id !== session) return resolve();
+          const url = URL.createObjectURL(blob);
+          const done = (fn) => () => {
+            URL.revokeObjectURL(url);
+            finish = null;
+            fn();
+          };
+          finish = done(resolve);
+          player.onended = finish;
+          player.onerror = done(() => reject(new Error("voice")));
+          player.src = url;
+          player.play().catch(done(() => reject(new Error("voice"))));
+        });
+      return {
+        unlock() {
+          player.src = SILENT;
+          player.play().catch(() => {});
+        },
+        stop() {
+          session++;
+          player.onended = player.onerror = null;
+          player.pause();
+          if (finish) finish(); // let a waiting say() finish
+        },
+        // Resolves true once the whole reply has played, false if it was stopped, and throws if voice failed.
+        async say(signed, onFirstAudio) {
+          this.stop();
+          const id = session;
+          let next = fetchPart(signed, 0);
+          for (let part = 0, total = 1; part < total; part++) {
+            const got = await next;
+            if (id !== session) return false;
+            total = got.parts;
+            if (part + 1 < total) {
+              next = fetchPart(signed, part + 1); // fetch the next sentence while this one plays
+              next.catch(() => {});
+            }
+            if (part === 0 && onFirstAudio) onFirstAudio();
+            await play(got.blob, id);
+            if (id !== session) return false;
+          }
+          return true;
+        },
+      };
+    })();
+
     const addMine = (text) => {
       const meGroup = document.createElement("div");
       meGroup.className = "msg-group msg-group--me";
@@ -626,17 +691,18 @@
           const { value, done } = await reader.read();
           if (done) break;
           answer += decoder.decode(value, { stream: true });
-          if (!answer.trim()) continue;
+          const shown = answer.split("\u001e")[0];
+          if (!shown.trim()) continue;
           if (!bubble) {
             typingGroup.innerHTML = "";
             bubble = document.createElement("p");
             bubble.className = "msg has-tail pop-in";
             typingGroup.appendChild(bubble);
           }
-          bubble.innerHTML = formatReply(answer.trim());
+          bubble.innerHTML = formatReply(shown.trim());
           scrollDown();
         }
-        answer = answer.trim();
+        answer = answer.split("\u001e")[0].trim();
         if (!answer) throw new Error("failed");
         history.push({ role: "assistant", content: answer });
       } catch (err) {
@@ -692,5 +758,207 @@
         textarea.focus();
       }
     });
+
+    /* Phone home screen: Chat and Talk apps */
+    const phone = document.querySelector(".phone");
+    const talkScreen = document.querySelector(".talk");
+    const talkIcon = phone && phone.querySelector('.app-icon[data-go="talk"]');
+    const canTalk =
+      Boolean(endpoint && talkScreen && composer.dataset.voice === "on") &&
+      Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    if (talkIcon) talkIcon.hidden = !canTalk;
+
+    let talk = null;
+    if (phone) {
+      phone.querySelectorAll("[data-go]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const screen = btn.dataset.go;
+          if (screen !== "talk" && talk) talk.reset();
+          phone.dataset.screen = screen;
+          if (screen === "chat") setTimeout(() => textarea.focus({ preventScroll: true }), 350);
+          if (screen === "talk") setTimeout(() => talkScreen.querySelector(".talk__mic").focus({ preventScroll: true }), 350);
+          if (screen === "home") setTimeout(() => phone.querySelector(`.app-icon[data-go]`).focus({ preventScroll: true }), 350);
+        })
+      );
+    }
+
+    /* Talk: ask out loud, hear the answer in Prijal's (AI) voice */
+    if (canTalk) {
+      const talkUrl = endpoint.replace(/\/chat$/, "/talk");
+      const mic = talkScreen.querySelector(".talk__mic");
+      const status = talkScreen.querySelector(".talk__status");
+      const youLine = talkScreen.querySelector(".talk__you");
+      const replyLine = talkScreen.querySelector(".talk__reply");
+      const talkHistory = [];
+      const MAX_SECONDS = 15;
+      let state = "idle";
+      let recorder = null;
+      let stream = null;
+      let meter = null;
+      let stopTimer = null;
+
+      const setState = (next, text) => {
+        state = next;
+        talkScreen.dataset.state = next;
+        status.textContent = text;
+        mic.disabled = next === "thinking";
+        mic.setAttribute(
+          "aria-label",
+          next === "listening" ? "Stop and send" : next === "speaking" ? "Stop speaking" : "Start speaking"
+        );
+      };
+      setState("idle", "Tap the mic and ask about Prijal");
+
+      const release = () => {
+        clearTimeout(stopTimer);
+        if (meter) {
+          cancelAnimationFrame(meter.raf);
+          meter.ctx.close().catch(() => {});
+          meter = null;
+        }
+        if (stream) stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+        talkScreen.style.removeProperty("--level");
+      };
+
+      const toBase64 = (blob) =>
+        new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+          reader.onerror = () => reject(new Error("failed"));
+          reader.readAsDataURL(blob);
+        });
+
+      const startListening = async () => {
+        speaker.unlock(); // this tap lets the answer play later
+        if (botCheck) botCheck.refill();
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        } catch {
+          setState("idle", "Talk needs your microphone. You can use Chat instead.");
+          return;
+        }
+        const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find(
+          (t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)
+        );
+        const chunks = [];
+        recorder = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 32000 } : undefined);
+        recorder.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
+        recorder.onstop = () => {
+          release();
+          const blob = new Blob(chunks, { type: recorder.mimeType || type || "audio/webm" });
+          recorder = null;
+          if (blob.size < 1500) {
+            setState("idle", "That was too short. Tap and ask again.");
+            return;
+          }
+          ask(blob);
+        };
+        recorder.start();
+        // Live level meter on the ring, so visitors can see they're being heard.
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 512;
+          ctx.createMediaStreamSource(stream).connect(analyser);
+          const data = new Uint8Array(analyser.fftSize);
+          meter = { ctx, raf: 0 };
+          const tick = () => {
+            analyser.getByteTimeDomainData(data);
+            let peak = 0;
+            for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
+            talkScreen.style.setProperty("--level", Math.min(1, peak / 64).toFixed(2));
+            if (meter) meter.raf = requestAnimationFrame(tick);
+          };
+          tick();
+        } catch {
+          // no meter, still works
+        }
+        stopTimer = setTimeout(() => recorder && recorder.state === "recording" && recorder.stop(), MAX_SECONDS * 1000);
+        youLine.textContent = "";
+        replyLine.textContent = "";
+        setState("listening", "Listening… tap to send");
+      };
+
+      const ask = async (blob) => {
+        setState("thinking", "Thinking…");
+        try {
+          const payload = { audio: await toBase64(blob), messages: talkHistory.slice(-6) };
+          if (botCheck) {
+            payload.turnstile = await botCheck.take();
+            botCheck.refill();
+          }
+          const res = await fetch(talkUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok || !res.body) {
+            throw new Error(
+              res.status === 422 ? "no-speech" : res.status === 429 ? "busy" : res.status === 401 ? "verify" : res.status === 503 ? "unavailable" : "failed"
+            );
+          }
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let raw = "";
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            raw += decoder.decode(value, { stream: true });
+            const [heard, rest = ""] = raw.split("\u001d");
+            youLine.textContent = heard;
+            replyLine.textContent = rest.split("\u001e")[0];
+          }
+          const [heard, rest = ""] = raw.split("\u001d");
+          const [replyText, signature = ""] = rest.split("\u001e");
+          const reply = replyText.trim();
+          const [ts, sig] = signature.split(".");
+          if (!reply || !ts || !sig) throw new Error("failed");
+          talkHistory.push({ role: "user", content: heard.trim() }, { role: "assistant", content: reply });
+          if (phone.dataset.screen !== "talk") {
+            setState("idle", "Tap the mic to ask something else"); // visitor left Talk; don't start speaking
+            return;
+          }
+          setState("thinking", "Getting Prijal’s voice ready…");
+          try {
+            const finished = await speaker.say({ reply, ts: Number(ts), sig }, () => setState("speaking", "Speaking… tap to stop"));
+            if (finished || state === "speaking") setState("idle", "Tap the mic to ask something else");
+          } catch {
+            setState("idle", "The voice isn’t available right now, but the answer is above.");
+          }
+        } catch (err) {
+          const messages = {
+            "no-speech": "I didn’t catch that. Tap and try again.",
+            busy: "You’re asking a little fast. Give it a minute and try again.",
+            verify: "I couldn’t confirm you’re not a bot. Please try again.",
+            unavailable: "I’ve answered all I can for today. Try Chat or email Prijal.",
+            failed: "Sorry, something went wrong. Tap to try again, or use Chat.",
+          };
+          setState("idle", messages[err.message] || messages.failed);
+        }
+      };
+
+      mic.addEventListener("click", () => {
+        if (state === "idle") startListening();
+        else if (state === "listening" && recorder) recorder.stop();
+        else if (state === "speaking") {
+          speaker.stop();
+          setState("idle", "Tap the mic to ask something else");
+        }
+      });
+
+      talk = {
+        reset() {
+          if (recorder && recorder.state === "recording") {
+            recorder.onstop = null;
+            recorder.stop();
+            recorder = null;
+          }
+          release();
+          speaker.stop();
+          if (state !== "thinking") setState("idle", "Tap the mic and ask about Prijal");
+        },
+      };
+    }
   }
 })();

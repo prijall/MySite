@@ -1863,7 +1863,8 @@ a.pill--dark:hover svg {
   color: var(--ink-50);
 }
 
-.thread {
+/* Phone frame: home screen with two apps (Chat, Talk); one screen shows at a time. */
+.phone {
   position: relative;
   width: 402px;
   max-width: 100%;
@@ -1876,6 +1877,37 @@ a.pill--dark:hover svg {
   overflow: hidden;
   font-family: var(--font-sf);
   letter-spacing: 0;
+}
+
+.phone > section {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+.phone > section:not(.home-screen) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(24px);
+}
+.phone > .home-screen {
+  opacity: 1;
+}
+.phone:not([data-screen="home"]) > .home-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.96);
+}
+.phone[data-screen="chat"] > .thread,
+.phone[data-screen="talk"] > .talk,
+.phone[data-screen="home"] > .home-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.thread {
+  background: #ffffff;
 }
 
 .thread__head {
@@ -2011,6 +2043,241 @@ a.pill--dark:hover svg {
 
 .thread__tag {
   color: #8e8e93;
+}
+
+/* Back chevron on the Chat and Talk screens */
+.phone__back {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #007aff;
+  cursor: pointer;
+}
+.phone__back:hover {
+  background: rgba(0, 122, 255, 0.08);
+}
+.phone__back:focus-visible,
+.app-icon:focus-visible,
+.talk__mic:focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 3px;
+}
+
+/* Home screen */
+.home-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 24px 28px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #b9d3f2 0%, #dbe8f8 55%, #f3f7fd 100%);
+  color: #1c2b40;
+  text-align: center;
+}
+.home-screen__time {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(28, 43, 64, 0.85);
+}
+.home-screen__hello {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(28, 43, 64, 0.7);
+}
+.home-screen__apps {
+  display: flex;
+  gap: 44px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+.app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 20px;
+}
+.app-icon__tile {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  box-shadow: 0 10px 22px -10px rgba(16, 54, 99, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s var(--ease-spring);
+}
+.app-icon:hover .app-icon__tile {
+  transform: translateY(-3px) scale(1.04);
+}
+.app-icon:active .app-icon__tile {
+  transform: scale(0.94);
+}
+.app-icon__tile--chat {
+  background: linear-gradient(180deg, #5bf675 0%, #0cbd2a 100%);
+}
+.app-icon__tile--talk {
+  background: linear-gradient(180deg, #7a8cff 0%, #3a3fd6 100%);
+}
+.app-icon__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1c2b40;
+}
+.home-screen__note {
+  font-size: 11px;
+  color: rgba(28, 43, 64, 0.55);
+}
+
+/* Talk screen */
+.talk {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #f2f6fc 100%);
+}
+.talk__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 106px;
+  justify-content: center;
+  border-bottom: 1px solid #e9e9eb;
+  flex: none;
+}
+.talk__head img {
+  width: 53px;
+  height: 56px;
+  object-fit: contain;
+}
+.talk__name {
+  font-size: 11px;
+}
+.talk__name span {
+  color: #8e8e93;
+}
+.talk__captions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  overflow-y: auto;
+  text-align: center;
+}
+.talk__you {
+  font-size: 13px;
+  color: #8e8e93;
+}
+.talk__you:not(:empty)::before {
+  content: "You: ";
+  font-weight: 600;
+}
+.talk__reply {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #1c1c1e;
+}
+.talk__controls {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px 20px;
+}
+.talk__status {
+  font-size: 13px;
+  color: #3c3c43;
+  min-height: 1.3em;
+}
+.talk__mic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #7a8cff 0%, #3a3fd6 100%);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -12px rgba(58, 63, 214, 0.8);
+  transition: transform 0.2s var(--ease-spring), background 0.2s;
+}
+.talk__mic:active {
+  transform: scale(0.94);
+}
+.talk__mic:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+.talk__icon-stop {
+  display: none;
+}
+.talk[data-state="listening"] .talk__mic,
+.talk[data-state="speaking"] .talk__mic {
+  background: linear-gradient(180deg, #ff6b6b 0%, #e0283c 100%);
+  box-shadow: 0 12px 26px -12px rgba(224, 40, 60, 0.8);
+}
+.talk[data-state="listening"] .talk__icon-mic,
+.talk[data-state="speaking"] .talk__icon-mic {
+  display: none;
+}
+.talk[data-state="listening"] .talk__icon-stop,
+.talk[data-state="speaking"] .talk__icon-stop {
+  display: block;
+}
+.talk__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.talk[data-state="listening"] .talk__ring {
+  color: #e0283c;
+  transform: scale(calc(1 + var(--level, 0) * 0.5));
+  opacity: calc(0.25 + var(--level, 0));
+  transition: transform 0.08s linear, opacity 0.08s linear;
+}
+.talk[data-state="thinking"] .talk__ring,
+.talk[data-state="speaking"] .talk__ring {
+  color: #5a63f0;
+  animation: talk-pulse 1.4s ease-out infinite;
+}
+@keyframes talk-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk__ring { animation: none !important; }
+  .phone > section { transition: none; }
+}
+.talk__hint {
+  font-size: 10.5px;
+  color: #8e8e93;
+  text-align: center;
 }
 
 .msg-status {
@@ -2411,7 +2678,7 @@ a.pill--dark:hover svg {
     grid-template-columns: 1fr;
   }
 
-  .thread {
+  .phone {
     width: 348px;
   }
 }

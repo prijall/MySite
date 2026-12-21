@@ -83,8 +83,33 @@
               Get in touch with me! <span>Open to AI engineering roles &amp; collaborations.</span>
             </h1>
 
-            <section class="thread reveal" style="--rd: 0.1s" aria-label="Message Prijal">
+            <div class="phone reveal" style="--rd: 0.1s" data-screen="home">
+            <!-- Home screen: two apps. Chat = the text conversation, Talk = ask by voice, hear the answer. -->
+            <section class="home-screen" aria-label="Choose how to reach Prijal">
+              <p class="home-screen__time" data-now>2:51 PM</p>
+              <p class="home-screen__hello">Hi, I’m Prijal’s AI assistant.<br />How would you like to talk?</p>
+              <div class="home-screen__apps">
+                <button class="app-icon" type="button" data-go="chat">
+                  <span class="app-icon__tile app-icon__tile--chat" aria-hidden="true">
+                    <svg viewBox="0 0 32 30" width="34" height="32"><path fill="#fff" d="M16 1C7.7 1 1 6.6 1 13.6c0 4 2.2 7.6 5.7 9.9-.3 2.1-1.3 4-2.9 5.4 3 0 5.8-1.1 7.9-3 1.4.4 2.8.5 4.3.5 8.3 0 15-5.6 15-12.6S24.3 1 16 1Z" /></svg>
+                  </span>
+                  <span class="app-icon__label">Chat</span>
+                </button>
+                <button class="app-icon" type="button" data-go="talk" hidden>
+                  <span class="app-icon__tile app-icon__tile--talk" aria-hidden="true">
+                    <svg viewBox="0 0 34 26" width="36" height="28"><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M3 10v6" /><path d="M10 5v16" /><path d="M17 1v24" /><path d="M24 6v14" /><path d="M31 10v6" /></g></svg>
+                  </span>
+                  <span class="app-icon__label">Talk</span>
+                </button>
+              </div>
+              <p class="home-screen__note">Talk answers in an AI copy of Prijal’s voice.</p>
+            </section>
+
+            <section class="thread" aria-label="Message Prijal">
               <div class="thread__head">
+                <button class="phone__back" type="button" data-go="home" aria-label="Back to home screen">
+                  <svg viewBox="0 0 10 17" width="10" height="17" aria-hidden="true"><path d="M8.5 1.5 1.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
                 <img src="asset/avatar-cutout.png" width="53" height="56" alt="Prijal Khadka" />
                 <p class="thread__name">
                   Prijal<span class="thread__tag" hidden>· AI assistant</span>
@@ -106,7 +131,7 @@
               <!-- data-chat-endpoint: the deployed Worker URL ending in /chat. Leave empty to keep the "open in Mail" reply.
                    data-turnstile-sitekey: the Cloudflare Turnstile site key (public). Leave empty to skip the bot check. -->
               <div class="chat-check" aria-live="polite"></div>
-              <form class="composer" autocomplete="on" data-chat-endpoint="https://prijal-chat.prijalkhadka.workers.dev/chat" data-turnstile-sitekey="0x4AAAAAAG6xO9FQjihYIUbO">
+              <form class="composer" autocomplete="on" data-chat-endpoint="https://prijal-chat.prijalkhadka.workers.dev/chat" data-turnstile-sitekey="0x4AAAAAAG6xO9FQjihYIUbO" data-voice="on">
                 <span class="composer__add" aria-hidden="true">
                   <svg viewBox="0 0 14 14" width="14" height="14">
                     <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -128,6 +153,33 @@
                 </label>
               </form>
             </section>
+
+            <!-- Talk: tap the mic, ask out loud, hear the answer in Prijal's (AI) voice. -->
+            <section class="talk" aria-label="Talk to Prijal's AI voice">
+              <div class="talk__head">
+                <button class="phone__back" type="button" data-go="home" aria-label="Back to home screen">
+                  <svg viewBox="0 0 10 17" width="10" height="17" aria-hidden="true"><path d="M8.5 1.5 1.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <img src="asset/avatar-cutout.png" width="53" height="56" alt="" />
+                <p class="talk__name">Prijal <span>· AI voice</span></p>
+              </div>
+              <div class="talk__captions" aria-live="polite">
+                <p class="talk__you"></p>
+                <p class="talk__reply"></p>
+              </div>
+              <div class="talk__controls">
+                <p class="talk__status">Tap the mic and ask about Prijal</p>
+                <button class="talk__mic" type="button" aria-label="Start speaking">
+                  <span class="talk__ring" aria-hidden="true"></span>
+                  <svg class="talk__icon-mic" viewBox="0 0 12 16" width="26" height="34" aria-hidden="true">
+                    <path fill="currentColor" d="M6 10.5A2.75 2.75 0 0 0 8.75 7.75v-5a2.75 2.75 0 1 0-5.5 0v5A2.75 2.75 0 0 0 6 10.5Zm4.6-3.35a.6.6 0 0 0-.6.6 4 4 0 0 1-8 0 .6.6 0 1 0-1.2 0 5.2 5.2 0 0 0 4.6 5.17v1.88H3.6a.6.6 0 1 0 0 1.2h4.8a.6.6 0 1 0 0-1.2H6.6v-1.88a5.2 5.2 0 0 0 4.6-5.17.6.6 0 0 0-.6-.6Z" />
+                  </svg>
+                  <svg class="talk__icon-stop" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" fill="currentColor" /></svg>
+                </button>
+                <p class="talk__hint">AI copy of Prijal’s voice · audio is only used to answer you</p>
+              </div>
+            </section>
+            </div>
           </div>
         </main>
 

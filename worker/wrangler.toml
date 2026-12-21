@@ -10,6 +10,9 @@ binding = "AI"
 [vars]
 # Only these sites may use the assistant. Add any other domain you serve the site from.
 ALLOWED_ORIGINS = "https://prijalkhadka.com.np,https://www.prijalkhadka.com.np,http://localhost:5510"
+# Voice mode: the Modal voice server's address (printed by `modal deploy`). Leave empty to turn voice off.
+# It also needs the VOICE_KEY secret: npx wrangler secret put VOICE_KEY
+VOICE_URL = "https://khadkaprijal876--prijal-voice-voice-web.us-east.modal.run"
 
 # At most 6 messages per minute per visitor (approximate, per Cloudflare location).
 [[ratelimits]]
@@ -18,4 +21,13 @@ namespace_id = "1001"
 
   [ratelimits.simple]
   limit = 6
+  period = 60
+
+# Voice mode: at most 30 spoken sentences per minute per visitor.
+[[ratelimits]]
+name = "SPEAK_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 30
   period = 60
