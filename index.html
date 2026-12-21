@@ -1,409 +1,289 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#FDFDFC" />
-    <title>Prijal Khadka</title>
+    <title>Prijal Khadka — AI Engineer, Lalitpur</title>
     <meta
       name="description"
-      content="Prijal Khadka — AI Engineer building ML systems, retrieval pipelines, and multi-agent workflows."
+      content="Portfolio of Prijal Khadka, an AI Engineer and ML Systems Builder based in Lalitpur, Nepal."
     />
-
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
-
   <body>
-    <div class="top-veil" aria-hidden="true"></div>
+    <div class="card">
+      <canvas class="bg-fluid" aria-hidden="true"></canvas>
+      <canvas class="bg-pixels" aria-hidden="true"></canvas>
 
-    <header class="fixed-header">
-      <div class="fixed-header-inner">
-        <div class="header-row">
-          <div class="header-left">
-            <a class="header-name" href="index.html">Prijal Khadka</a>
-          </div>
-          <div class="header-right">
-            <time id="header-date-text" class="header-date tnum" title="Local date">Today</time>
-          </div>
-        </div>
-        <div class="header-rule"></div>
-      </div>
-    </header>
+      <div class="scroller home">
+        <header class="topbar">
+          <nav class="nav" aria-label="Main">
+            <a class="nav__logo" href="index.html" aria-label="Prijal Khadka, home">
+              <span class="pk-logo">pk.</span>
+            </a>
+            <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items">
+              <span></span><span></span>
+            </button>
+            <div class="nav__items" id="nav-items">
+              <a class="nav__item" href="index.html" aria-current="page">
+                <small>1</small><span class="sr-only">Home</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span>
+                  <span class="roll__b"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span>
+                </span>
+              </a>
+              <a class="nav__item" href="about.html">
+                <small>2</small><span class="sr-only">About</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span>
+                  <span class="roll__b"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span>
+                </span>
+              </a>
+              <a class="nav__item" href="works.html">
+                <small>3</small><span class="sr-only">Works</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span>
+                  <span class="roll__b"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span>
+                </span>
+              </a>
+              <a class="nav__item" href="contact.html">
+                <small>4</small><span class="sr-only">Contacts</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span>
+                  <span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span>
+                </span>
+              </a>
+            </div>
+          </nav>
 
-    <main class="site-shell">
-      <h1 class="sr-only">Prijal Khadka — AI Engineer &amp; ML Systems Builder</h1>
-
-      <div class="home-sections">
-        <!-- About Me -->
-        <section class="home-section" id="section-about" aria-labelledby="heading-about">
-          <h2 id="heading-about" class="section-label">About Me</h2>
-          <div class="section-body about-copy">
-            <p>AI engineer building machine-learning systems &amp; agentic workflows that survive the real world.</p>
-            <p class="about-secondary">Lalitpur, Nepal · B.E. IT, Cosmos College (2022 – 2026)</p>
-          </div>
-        </section>
-
-        <!-- Experience -->
-        <section class="home-section" id="section-experience" aria-labelledby="heading-exp">
-          <h2 id="heading-exp" class="section-label">Experience</h2>
-          <div class="section-body">
-            <ul class="calm-list">
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <button
-                    type="button"
-                    class="exp-toggle calm-link"
-                    aria-expanded="false"
-                    aria-controls="exp-abstrakt"
-                  >
-                    <span class="calm-title">Abstrakt Labs</span><span class="calm-comma">, </span><span class="calm-note">Junior AI Engineer</span><span class="exp-chevron" aria-hidden="true">›</span>
-                  </button>
-                  <span class="calm-meta tnum">Jun 2026 – Present</span>
-                </div>
-                <div class="exp-detail" id="exp-abstrakt" data-open="false">
-                  <div class="exp-detail-clip">
-                    <div class="exp-detail-inner">
-                      <ul>
-                        <li>Designing and building an end-to-end scalable ML pipeline from scratch for Kirana POS.</li>
-                        <li>Building multi-agent orchestration workflows — mission flow logic, tiered approval gates (T0–T4), and role-based routing across a 20+ agent system.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <ul class="calm-sublist">
-                  <li class="calm-subrow calm-row-interactive">
-                    <span class="tree-branch" aria-hidden="true">└</span>
-                    <span class="calm-link">
-                      <span class="calm-title">Kirana POS</span><span class="calm-comma">, </span><span class="calm-note">end-to-end ML pipeline &amp; 20+ agent orchestration</span>
-                    </span>
-                  </li>
-                </ul>
-              </li>
-
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <button
-                    type="button"
-                    class="exp-toggle calm-link"
-                    aria-expanded="false"
-                    aria-controls="exp-flyrank"
-                  >
-                    <span class="calm-title">FlyRank AI</span><span class="calm-comma">, </span><span class="calm-note">AI Backend Engineering Intern</span><span class="exp-chevron" aria-hidden="true">›</span>
-                  </button>
-                  <span class="calm-meta tnum">Mar – May 2026</span>
-                </div>
-                <div class="exp-detail" id="exp-flyrank" data-open="false">
-                  <div class="exp-detail-clip">
-                    <div class="exp-detail-inner">
-                      <ul>
-                        <li>Designed AI backend workflows with explicit inputs, constraints, and failure cases alongside rubric-based evaluation sets.</li>
-                        <li>Built retrieval-backed answer flows, structured-output pipelines, and verification notes on quality and limitations.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <button
-                    type="button"
-                    class="exp-toggle calm-link"
-                    aria-expanded="false"
-                    aria-controls="exp-safety"
-                  >
-                    <span class="calm-title">AI Safety Saarland</span><span class="calm-comma">, </span><span class="calm-note">AI Safety Fellow</span><span class="exp-chevron" aria-hidden="true">›</span>
-                  </button>
-                  <span class="calm-meta tnum">Feb – Mar 2026</span>
-                </div>
-                <div class="exp-detail" id="exp-safety" data-open="false">
-                  <div class="exp-detail-clip">
-                    <div class="exp-detail-inner">
-                      <ul>
-                        <li>Studied technical alignment, goal misgeneralization, oversight, evaluations, and AI governance.</li>
-                        <li>Participated in weekly technical discussions on frontier capabilities, risk strategies, and safety evaluations.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- Projects -->
-        <section class="home-section" id="section-projects" aria-labelledby="heading-projects">
-          <h2 id="heading-projects" class="section-label">Projects</h2>
-          <div class="section-body">
-            <ul class="calm-list">
-              <li class="calm-item">
-                <div class="project-row-wrap">
-                  <div class="project-inline">
-                    <a class="project-title-link" href="projects/stock-agent.html">Stock-Agent MLOps</a>
-                    <button
-                      type="button"
-                      class="heart-btn"
-                      data-project="stock-agent"
-                      data-label="Stock-Agent MLOps"
-                      data-liked="false"
-                      data-pop="false"
-                      aria-label="Like Stock-Agent MLOps"
-                      aria-pressed="false"
-                      title="Like Stock-Agent MLOps"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path
-                          d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.35"
-                          stroke-linejoin="round"
-                        ></path>
-                      </svg>
-                    </button>
-                    <a class="project-note-link" href="projects/stock-agent.html">
-                      <span class="calm-comma">, </span><span>LSTM forecasting &amp; multi-agent MLOps </span><span class="keep-with-badge"><span>platform</span><svg class="new-badge-svg" width="19" height="9" viewBox="0 0 36 16" fill="none" aria-label="New"><path d="M2.2 13.2 C3.0 8.5 3.8 4.4 4.3 2.5 C5.6 5.8 7.5 9.6 9.3 12.6 C10.0 8.6 10.9 5.0 11.7 2.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.2 9.4 C16.4 9.2 18.8 8.3 18.6 6.8 C18.4 5.7 16.5 5.6 15.2 6.8 C13.9 8.0 13.8 11.1 15.6 12.0 C17.0 12.7 18.9 11.8 20.0 10.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22.2 6.6 C22.5 9.2 23.1 11.5 24.1 12.0 C25.2 11.1 26.2 9.0 27.0 7.2 C27.4 9.6 28.2 11.6 29.3 12.0 C30.8 11.1 32.4 8.3 33.8 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-                    </a>
-                  </div>
-                  <span class="calm-meta tnum">2026</span>
-                </div>
-              </li>
-
-              <li class="calm-item">
-                <div class="project-row-wrap">
-                  <div class="project-inline">
-                    <a class="project-title-link" href="projects/docquery-rag.html">DocQuery RAG</a>
-                    <button
-                      type="button"
-                      class="heart-btn"
-                      data-project="docquery-rag"
-                      data-label="DocQuery RAG"
-                      data-liked="false"
-                      data-pop="false"
-                      aria-label="Like DocQuery RAG"
-                      aria-pressed="false"
-                      title="Like DocQuery RAG"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path
-                          d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.35"
-                          stroke-linejoin="round"
-                        ></path>
-                      </svg>
-                    </button>
-                    <a class="project-note-link" href="projects/docquery-rag.html">
-                      <span class="calm-comma">, </span><span>privacy-first local document Q&amp;A system</span>
-                    </a>
-                  </div>
-                  <span class="calm-meta tnum">2026</span>
-                </div>
-              </li>
-
-              <li class="calm-item">
-                <div class="project-row-wrap">
-                  <div class="project-inline">
-                    <a class="project-title-link" href="projects/gpt-from-scratch.html">GPT From Scratch</a>
-                    <button
-                      type="button"
-                      class="heart-btn"
-                      data-project="gpt-from-scratch"
-                      data-label="GPT From Scratch"
-                      data-liked="false"
-                      data-pop="false"
-                      aria-label="Like GPT From Scratch"
-                      aria-pressed="false"
-                      title="Like GPT From Scratch"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path
-                          d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.35"
-                          stroke-linejoin="round"
-                        ></path>
-                      </svg>
-                    </button>
-                    <a class="project-note-link" href="projects/gpt-from-scratch.html">
-                      <span class="calm-comma">, </span><span>decoder-only transformer built in PyTorch</span>
-                    </a>
-                  </div>
-                  <span class="calm-meta tnum">2025</span>
-                </div>
-              </li>
-
-              <li class="calm-item">
-                <div class="project-row-wrap">
-                  <div class="project-inline">
-                    <a class="project-title-link" href="projects/yolo-first-principles.html">YOLO From First Principles</a>
-                    <button
-                      type="button"
-                      class="heart-btn"
-                      data-project="yolo-first-principles"
-                      data-label="YOLO From First Principles"
-                      data-liked="false"
-                      data-pop="false"
-                      aria-label="Like YOLO From First Principles"
-                      aria-pressed="false"
-                      title="Like YOLO From First Principles"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path
-                          d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.35"
-                          stroke-linejoin="round"
-                        ></path>
-                      </svg>
-                    </button>
-                    <a class="project-note-link" href="projects/yolo-first-principles.html">
-                      <span class="calm-comma">, </span><span>single-stage object detector rebuilt from the paper</span>
-                    </a>
-                  </div>
-                  <span class="calm-meta tnum">2025</span>
-                </div>
-              </li>
-            </ul>
-            <p class="projects-count-note">
-              <span>4 selected projects · </span>
-              <a href="https://github.com/prijall?tab=repositories" target="_blank" rel="noreferrer">more on GitHub ↗</a>
-            </p>
-          </div>
-        </section>
-
-        <!-- Education & Focus -->
-        <section class="home-section" id="section-background" aria-labelledby="heading-background">
-          <h2 id="heading-background" class="section-label">Background</h2>
-          <div class="section-body">
-            <ul class="calm-list">
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <div class="calm-row-main" style="padding: 0.1875rem 0">
-                    <span class="calm-title">Cosmos College</span><span class="calm-comma">, </span><span class="calm-note">B.E. in Information Technology</span>
-                  </div>
-                  <span class="calm-meta tnum">2022 – 2026</span>
-                </div>
-              </li>
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <div class="calm-row-main" style="padding: 0.1875rem 0">
-                    <span class="calm-title">ML &amp; Frameworks</span><span class="calm-comma">, </span><span class="calm-note">PyTorch, FastAPI, LangGraph, LangChain, MLflow</span>
-                  </div>
-                  <span class="calm-meta tnum">Core</span>
-                </div>
-              </li>
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <div class="calm-row-main" style="padding: 0.1875rem 0">
-                    <span class="calm-title">Infra &amp; Data</span><span class="calm-comma">, </span><span class="calm-note">Docker, Kubernetes, Qdrant, ChromaDB, Redis, Prometheus</span>
-                  </div>
-                  <span class="calm-meta tnum">MLOps</span>
-                </div>
-              </li>
-              <li class="calm-item">
-                <div class="calm-row calm-row-interactive">
-                  <div class="calm-row-main" style="padding: 0.1875rem 0">
-                    <span class="calm-title">Principles</span><span class="calm-comma">, </span><span class="calm-note">Understand the mechanism · Design for operation · Measure what matters</span>
-                  </div>
-                  <span class="calm-meta tnum">Craft</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- Elsewhere -->
-        <section class="home-section" id="section-elsewhere" aria-labelledby="heading-elsewhere">
-          <h2 id="heading-elsewhere" class="section-label">Elsewhere</h2>
-          <div class="section-body">
-            <ul class="calm-list">
-              <li class="calm-item">
-                <div class="elsewhere-group-row">
-                  <span class="elsewhere-group-label">Code</span>
-                  <div class="elsewhere-inline-links">
-                    <a
-                      href="https://github.com/prijall"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="elsewhere-inline-link"
-                      title="@prijall"
-                    >GitHub</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="calm-item">
-                <div class="elsewhere-group-row">
-                  <span class="elsewhere-group-label">Connect</span>
-                  <div class="elsewhere-inline-links">
-                    <a
-                      href="https://linkedin.com/in/prijalkhadka"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="elsewhere-inline-link"
-                      title="linkedin.com/in/prijalkhadka"
-                    >LinkedIn</a>
-                    <span class="elsewhere-inline-sep" aria-hidden="true">·</span>
-                    <a
-                      href="mailto:khadkaprijal@gmail.com"
-                      class="elsewhere-inline-link"
-                      title="khadkaprijal@gmail.com"
-                    >Email</a>
-                    <span class="elsewhere-inline-sep" aria-hidden="true">·</span>
-                    <button
-                      type="button"
-                      class="elsewhere-inline-link"
-                      data-copy-text="khadkaprijal@gmail.com"
-                      data-copy-label="Copied khadkaprijal@gmail.com"
-                      title="Copy email address"
-                    >Copy Email</button>
-                  </div>
-                </div>
-              </li>
-
-              <li class="calm-item">
-                <div class="elsewhere-group-row">
-                  <span class="elsewhere-group-label">More</span>
-                  <div class="elsewhere-inline-links">
-                    <a
-                      href="asset/Prijal-Khadka-Resume.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="elsewhere-inline-link"
-                      title="View latest Résumé PDF"
-                    >Résumé</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-
-            <footer class="credit-row">
-              <span>© 2026 Prijal Khadka</span>
-              <span class="credit-right tnum">
-                <button
-                  type="button"
-                  class="cmd-hint-btn"
-                  aria-label="Open quick navigation menu (Command K)"
-                  title="Quick menu (⌘K / Ctrl+K)"
-                >⌘K</button>
-                <span class="cmd-hint-sep" aria-hidden="true">·</span>
-                <span>Lalitpur, NP</span>
+          <div class="actions">
+            <span class="pill pill--clock" data-clock aria-label="Local time in Lalitpur, Nepal">Mon 21 Dec, 14:51</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">
+              <span class="sr-only">Contact Me</span>
+              <span class="roll" aria-hidden="true">
+                <span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">M</span><span style="--i:9">e</span></span>
+                <span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">M</span><span style="--i:9">e</span></span>
               </span>
-            </footer>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z" />
+              </svg>
+            </a>
           </div>
-        </section>
+        </header>
+
+        <main>
+          <h1 class="sr-only">Prijal Khadka — AI Engineer based in Lalitpur, Nepal</h1>
+          <div class="stage">
+            <div class="stage__origin">
+              <nav class="logos" aria-label="Selected projects and files">
+                <!-- 1. Stock-Agent MLOps -->
+                <a
+                  class="file is-hidden"
+                  href="projects/stock-agent.html"
+                  data-ql-title="Stock-Agent MLOps"
+                  data-ql-kind="MLOps Platform"
+                  data-ql-line="PyTorch LSTM forecasting, LangGraph agents & <1ms semantic caching."
+                  data-ql-badge="LSTM + Agents"
+                  data-ql-bg="linear-gradient(135deg,#0f172a,#1e3a5f)"
+                  data-ql-accent="#ffffff"
+                  data-ql-bubble="Sub-millisecond MLOps platform!"
+                  style="--x:-275px;--y:-255px;--mx:-110px;--my:-285px;--fx:240px;--fy:220px;--fr:12deg"
+                >
+                  <span class="file__icon">
+                    <span class="file__icon-tile" style="background: linear-gradient(135deg, #111827, #1e3a8a)">
+                      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <path d="M5 25 L12 18 L18 22 L26 11 L31 14" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="26" cy="11" r="3" fill="#93C5FD" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="file__label">Stock-Agent</span>
+                </a>
+
+                <!-- 2. DocQuery RAG -->
+                <a
+                  class="file is-hidden"
+                  href="projects/docquery-rag.html"
+                  data-ql-title="DocQuery RAG"
+                  data-ql-kind="Private Retrieval"
+                  data-ql-line="100% local document Q&A with Ollama, ChromaDB, FastAPI & Docker."
+                  data-ql-badge="DocQuery RAG"
+                  data-ql-bg="linear-gradient(135deg,#ecfdf5,#a7f3d0)"
+                  data-ql-accent="#064e3b"
+                  data-ql-bubble="100% local private RAG!"
+                  style="--x:205px;--y:-255px;--mx:55px;--my:-285px;--fx:-240px;--fy:220px;--fr:-12deg"
+                >
+                  <span class="file__icon">
+                    <span class="file__icon-tile" style="background: linear-gradient(135deg, #065f46, #10b981)">
+                      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                        <rect x="7" y="6" width="14" height="19" rx="3" stroke="#ECFDF5" stroke-width="2.2" />
+                        <circle cx="22" cy="21" r="5" fill="#065F46" stroke="#A7F3D0" stroke-width="2.2" />
+                        <path d="M25.8 24.8 L29 28" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="file__label">DocQuery</span>
+                </a>
+
+                <!-- 3. GPT From Scratch -->
+                <a
+                  class="file is-hidden"
+                  href="projects/gpt-from-scratch.html"
+                  data-ql-title="GPT From Scratch"
+                  data-ql-kind="LLM Study"
+                  data-ql-line="Decoder-only transformer with causal masked attention in PyTorch."
+                  data-ql-badge="Decoder-Only"
+                  data-ql-bg="linear-gradient(135deg,#faf5ff,#ddd6fe)"
+                  data-ql-accent="#4c1d95"
+                  data-ql-bubble="Masked self-attention from scratch."
+                  style="--x:355px;--y:-36px;--mx:118px;--my:170px;--fx:-390px;--fy:10px;--fr:10deg"
+                >
+                  <span class="file__icon">
+                    <span class="file__icon-tile" style="background: linear-gradient(135deg, #4c1d95, #7c3aed)">
+                      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                        <circle cx="10" cy="10" r="3" fill="#EDE9FE" />
+                        <circle cx="24" cy="10" r="3" fill="#C4B5FD" />
+                        <circle cx="10" cy="24" r="3" fill="#C4B5FD" />
+                        <circle cx="24" cy="24" r="3" fill="#EDE9FE" />
+                        <path d="M13 10 H21 M10 13 V21 M13 24 H21 M24 13 V21 M12.2 12.2 L21.8 21.8" stroke="#DDD6FE" stroke-width="1.8" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="file__label">GPT Scratch</span>
+                </a>
+
+                <!-- 4. YOLO From First Principles -->
+                <a
+                  class="file is-hidden"
+                  href="projects/yolo-first-principles.html"
+                  data-ql-title="YOLO First Principles"
+                  data-ql-kind="Computer Vision"
+                  data-ql-line="Original YOLOv1 single-stage detector rebuilt from the paper."
+                  data-ql-badge="7×7 Grid"
+                  data-ql-bg="linear-gradient(135deg,#fff7ed,#fed7aa)"
+                  data-ql-accent="#7c2d12"
+                  data-ql-bubble="Single-stage YOLOv1 in PyTorch."
+                  style="--x:205px;--y:185px;--mx:-160px;--my:170px;--fx:-240px;--fy:-210px;--fr:-12deg"
+                >
+                  <span class="file__icon">
+                    <span class="file__icon-tile" style="background: linear-gradient(135deg, #c2410c, #f97316)">
+                      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                        <rect x="6" y="7" width="22" height="20" rx="3" stroke="#FFEDD5" stroke-width="2" stroke-dasharray="4 3" />
+                        <rect x="11" y="12" width="12" height="10" rx="2" stroke="#FFFFFF" stroke-width="2.2" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="file__label">YOLOv1</span>
+                </a>
+
+                <!-- 5. About / Experience -->
+                <a
+                  class="file is-hidden"
+                  href="about.html"
+                  data-ql-title="About & Experience"
+                  data-ql-kind="Abstrakt · FlyRank"
+                  data-ql-line="ML pipelines, 20+ multi-agent workflows, and AI safety fellowship."
+                  data-ql-badge="Experience"
+                  data-ql-bg="linear-gradient(135deg,#eff6ff,#bfdbfe)"
+                  data-ql-accent="#1e3a8a"
+                  data-ql-bubble="See my journey & stack →"
+                  style="--x:-275px;--y:185px;--mx:-28px;--my:245px;--fx:240px;--fy:-210px;--fr:12deg"
+                >
+                  <span class="file__icon">
+                    <span class="file__icon-tile" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6)">
+                      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                        <path d="M7 11 C7 9.5 8.2 8.5 9.6 8.5 H14.5 L16.8 11 H24.4 C25.8 11 27 12.2 27 13.6 V23.4 C27 24.8 25.8 26 24.4 26 H9.6 C8.2 26 7 24.8 7 23.4 V11 Z" fill="#DBEAFE" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="file__label">About Me</span>
+                </a>
+
+                <!-- 6. Résumé PDF -->
+                <a
+                  class="file is-hidden"
+                  href="asset/Prijal-Khadka-Resume.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  data-ql-title="Résumé (PDF)"
+                  data-ql-kind="Updated 2026"
+                  data-ql-line="Junior AI Engineer · Abstrakt Labs · B.E. IT Cosmos College."
+                  data-ql-badge="CV / PDF"
+                  data-ql-bg="linear-gradient(135deg,#f8fafc,#e2e8f0)"
+                  data-ql-accent="#0f172a"
+                  data-ql-bubble="Opens my latest Résumé PDF!"
+                  style="--x:-425px;--y:-36px;--mx:-28px;--my:-340px;--fx:390px;--fy:10px;--fr:-10deg"
+                >
+                  <span class="file__icon">
+                    <span class="file__icon-tile" style="background: #ffffff">
+                      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                        <path d="M9 5 H20 L25 10 V28 C25 29.1 24.1 30 23 30 H9 C7.9 30 7 29.1 7 28 V7 C7 5.9 7.9 5 9 5 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6" />
+                        <path d="M20 5 V10 H25" stroke="#CBD5E1" stroke-width="1.6" />
+                        <rect x="10" y="18" width="12" height="7" rx="2" fill="#EF4444" />
+                        <text x="16" y="23.5" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-weight="700" font-family="sans-serif">PDF</text>
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="file__label">Resume.pdf</span>
+                </a>
+              </nav>
+
+              <div class="hero">
+                <div class="bubble-wrap" aria-live="polite">
+                  <p class="bubble"><span class="bubble__text">loading 0%</span></p>
+                  <svg class="bubble-tail" viewBox="42 44 19 14" aria-hidden="true">
+                    <path fill="#fff" d="M43.2523 45.569C49.832 44.1854 53.7727 44.511 59.7471 45.6565C60.3661 45.7752 60.4087 46.6801 59.8225 46.9116C56.5601 48.1996 54.6814 50.3215 54.4294 56.4515C54.4075 56.9837 53.7588 57.2542 53.3801 56.8796L42.959 46.5724C42.6224 46.2394 42.789 45.6664 43.2523 45.569Z" />
+                  </svg>
+                </div>
+
+                <div class="face" title="Click me!">
+                  <div class="face__float">
+                    <div class="face__tilt">
+                      <img src="asset/Prijal.JPG" alt="Portrait of Prijal Khadka" width="368" height="444" draggable="false" />
+                      <span class="face__shine" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero__intro-wrap">
+                  <p class="hero__intro">
+                    Hello, my name is Prijal.<span class="m-br"></span> I am an<br />
+                    AI Engineer<span class="m-br"></span> based in Lalitpur, NP.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <div class="footer__status">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">
+              <span>Contact Me</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z" />
+              </svg>
+            </a>
+          </div>
+          <p class="footer__copy">Copyright © 2026 by Prijal Khadka.</p>
+          <ul class="footer__links">
+            <li><a href="https://linkedin.com/in/prijalkhadka" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/prijall" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:khadkaprijal@gmail.com">Email</a></li>
+            <li><a href="asset/Prijal-Khadka-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          </ul>
+        </footer>
       </div>
-    </main>
+    </div>
   </body>
 </html>

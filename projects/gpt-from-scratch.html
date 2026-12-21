@@ -1,211 +1,155 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#FDFDFC" />
     <title>GPT From Scratch — Prijal Khadka</title>
-    <meta
-      name="description"
-      content="GPT From Scratch: a decoder-only transformer implemented and trained in PyTorch to understand masked self-attention and autoregressive generation."
-    />
-
+    <meta name="description" content="GPT From Scratch: a decoder-only transformer implemented and trained from scratch in PyTorch." />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js" defer></script>
   </head>
-
   <body>
-    <div class="top-veil" aria-hidden="true"></div>
+    <div class="card">
+      <canvas class="bg-fluid" aria-hidden="true"></canvas>
+      <canvas class="bg-pixels" aria-hidden="true"></canvas>
 
-    <header class="fixed-header">
-      <div class="fixed-header-inner">
-        <div class="header-row">
-          <div class="header-left">
-            <a class="header-name" href="../index.html">Prijal Khadka</a>
-          </div>
-          <div class="header-right">
-            <time id="header-date-text" class="header-date tnum" title="Local date">Today</time>
-          </div>
-        </div>
-        <div class="header-rule"></div>
-      </div>
-    </header>
+      <div class="scroller project">
+        <header class="topbar">
+          <nav class="nav" aria-label="Main">
+            <a class="nav__logo" href="../index.html" aria-label="Prijal Khadka, home"><span class="pk-logo">pk.</span></a>
+            <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
+            <div class="nav__items" id="nav-items">
+              <a class="nav__item" href="../index.html"><small>1</small><span class="sr-only">Home</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span><span class="roll__b"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span></span></a>
+              <a class="nav__item" href="../about.html"><small>2</small><span class="sr-only">About</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span><span class="roll__b"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span></span></a>
+              <a class="nav__item" href="../works.html" aria-current="page"><small>3</small><span class="sr-only">Works</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span><span class="roll__b"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span></span></a>
+              <a class="nav__item" href="../contact.html"><small>4</small><span class="sr-only">Contacts</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span><span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span></span></a>
+            </div>
+          </nav>
 
-    <main class="site-shell">
-      <nav class="left-rail" data-collapsed="false" aria-label="Back to home">
-        <a style="display: inline-flex; align-items: center; gap: 0.28rem" href="../index.html">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M9.6 3.8L5.4 8L9.6 12.2"
-              stroke="currentColor"
-              stroke-width="1.35"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-          <span class="left-rail-label">Index</span>
-        </a>
-      </nav>
-
-      <article class="article">
-        <header class="article-header" id="article-top">
-          <div class="article-title-group">
-            <h1>GPT From Scratch</h1>
-            <button
-              type="button"
-              class="heart-btn"
-              data-project="gpt-from-scratch"
-              data-label="GPT From Scratch"
-              data-liked="false"
-              data-pop="false"
-              aria-label="Like GPT From Scratch"
-              aria-pressed="false"
-              title="Like GPT From Scratch"
-            >
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linejoin="round"
-                ></path>
-              </svg>
-            </button>
+          <div class="actions">
+            <span class="pill pill--clock" data-clock>Mon 21 Dec, 14:51</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">
+              <span>Contact Me</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z" /></svg>
+            </a>
           </div>
-          <time class="article-date tnum">2025 · Language Model Study</time>
         </header>
 
-        <div class="article-meta-strip">
-          <span>Role: <strong>First-Principles Implementation</strong></span>
-          <span>Stack: <strong>Python, PyTorch, NumPy, Google Colab</strong></span>
-        </div>
-
-        <div class="article-action-bar" aria-label="Project links">
-          <a
-            href="https://github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb"
-            target="_blank"
-            rel="noreferrer"
-            class="action-pill action-pill-primary"
-          >
-            <span>View notebook</span>
-            <span class="action-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="https://github.com/prijall/DeepLearning"
-            target="_blank"
-            rel="noreferrer"
-            class="action-pill"
-          >
-            <span>DeepLearning repo</span>
-            <span class="action-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <div class="metrics-grid" aria-label="Implementation details">
-          <div class="metric-cell">
-            <div class="metric-value tnum">Decoder</div>
-            <div class="metric-label">causal transformer</div>
+        <main>
+          <div class="project-head reveal">
+            <h1>GPT From Scratch</h1>
+            <p>Decoder-only transformer built from first principles in PyTorch</p>
           </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">Masked</div>
-            <div class="metric-label">multi-head attention</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">PyTorch</div>
-            <div class="metric-label">pure tensor ops</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">End-to-End</div>
-            <div class="metric-label">training &amp; sampling</div>
-          </div>
-        </div>
 
-        <p>
-          Using pre-built transformer libraries makes it easy to treat language models as black boxes.
-          To understand what actually happens to every tensor during training and generation, I wrote a
-          decoder-only GPT architecture from scratch in PyTorch and trained it on a compact text corpus.
-        </p>
+          <div class="browser-wrap reveal" style="--rd: 0.08s">
+            <section class="browser" aria-label="GPT From Scratch case study">
+              <div class="chrome">
+                <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="chrome__tabs" role="tablist" aria-label="Switch project">
+                  <a class="tab" href="stock-agent.html"><span class="tab__dot" style="background: #2563eb"></span><span>Stock-Agent MLOps</span></a>
+                  <a class="tab" href="docquery-rag.html"><span class="tab__dot" style="background: #10b981"></span><span>DocQuery RAG</span></a>
+                  <a class="tab is-active" href="gpt-from-scratch.html" aria-current="page"><span class="tab__dot" style="background: #7c3aed"></span><span>GPT From Scratch</span></a>
+                  <a class="tab" href="yolo-first-principles.html"><span class="tab__dot" style="background: #f97316"></span><span>YOLO First Principles</span></a>
+                </div>
+                <div class="chrome__bar">
+                  <div class="chrome__nav" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
+                  <div class="chrome__url">
+                    <span>🔒</span>
+                    <span>github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb</span>
+                  </div>
+                  <a class="chrome__ext" href="https://github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb" target="_blank" rel="noopener">Open Notebook ↗</a>
+                </div>
+              </div>
 
-        <section>
-          <h2 id="inside-the-block" class="article-section-heading">Inside the decoder block</h2>
-          <p>
-            Every component is implemented explicitly without high-level transformer wrappers: token and
-            positional embeddings, causal lower-triangular masking for self-attention, residual skip
-            connections, layer normalization, feed-forward projections, and cross-entropy next-token loss.
-          </p>
+              <div class="browser__body">
+                <div class="doc">
+                  <div class="doc__intro">
+                    <span class="tag"><small>01</small> Language Model Study</span>
+                    <h2>Understanding masked self-attention and autoregressive generation from the tensor level up.</h2>
+                    <ul class="meta">
+                      <li><span>Role</span>First-Principles Implementation</li>
+                      <li><span>Year</span>2025</li>
+                      <li><span>Architecture</span>Decoder-only Transformer</li>
+                      <li><span>Stack</span>Python, PyTorch, NumPy, Colab</li>
+                    </ul>
+                    <p>
+                      Implemented a full decoder-only GPT architecture without high-level transformer wrappers—covering
+                      token &amp; positional embeddings, lower-triangular causal masking, multi-head self-attention,
+                      residual blocks, layer norm, and next-token sampling.
+                    </p>
+                    <div class="doc__actions">
+                      <a class="pill pill--dark" href="https://github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb" target="_blank" rel="noopener">View Notebook ↗</a>
+                      <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                    </div>
+                  </div>
 
-          <div class="quote-margin-wrap">
-            <p style="padding-top: 0">
-              <span class="highlight-mark">Writing causal self-attention by hand turns abstract attention diagrams into concrete matrix shapes and gradients.</span>
-            </p>
-            <aside class="margin-aside" aria-hidden="true">
-              <svg width="10" height="36" viewBox="0 0 10 36" fill="none">
-                <path d="M1 2 H7 V34 H1" stroke="rgba(17,17,17,0.55)" stroke-width="1"></path>
-              </svg>
-              <span>why build from scratch</span>
-            </aside>
+                  <div class="doc__row">
+                    <div class="doc__title">
+                      <span class="tag"><small>02</small> Mechanisms</span>
+                      <h3>Core blocks implemented by hand</h3>
+                    </div>
+                    <div class="doc__copy">
+                      <ul class="doc__bullets">
+                        <li>Scaled dot-product masked self-attention preventing future token leakage during training.</li>
+                        <li>Multi-head attention concatenation, projection layers, dropout, and pre-norm residual connections.</li>
+                        <li>Custom batch sampling, AdamW training loop, and autoregressive text generation.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="code-bar">
+                    <code>git clone https://github.com/prijall/DeepLearning.git</code>
+                    <button type="button">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
 
-        <section>
-          <h2 id="concepts-verified" class="article-section-heading">Core mechanisms implemented</h2>
-          <ul class="article-bullets">
-            <li>Scaled dot-product masked self-attention preventing future token leakage during autoregressive training.</li>
-            <li>Multi-head attention concatenation with projection layers, dropout regularization, and pre-norm residual blocks.</li>
-            <li>Custom batch sampling, training loop with AdamW optimization, and autoregressive next-token text generation.</li>
+          <section class="window" aria-label="More works">
+            <div class="window__bar">
+              <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>More works</span>
+            </div>
+            <div class="window__frame">
+              <a class="work" href="stock-agent.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffffff;font-weight:500">Stock-Agent MLOps</div></div>
+                <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform</span></div>
+              </a>
+              <a class="work" href="docquery-rag.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#064e3b,#059669);color:#ecfdf5;font-weight:500">DocQuery RAG</div></div>
+                <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval</span></div>
+              </a>
+              <a class="work" href="yolo-first-principles.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#9a3412,#f97316);color:#fff7ed;font-weight:500">YOLO First Principles</div></div>
+                <div class="work__title"><span>YOLO First Principles</span><span>Computer Vision</span></div>
+              </a>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="footer__status">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">Contact Me ↗</a>
+          </div>
+          <p class="footer__copy">Copyright © 2026 by Prijal Khadka.</p>
+          <ul class="footer__links">
+            <li><a href="https://linkedin.com/in/prijalkhadka" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/prijall" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:khadkaprijal@gmail.com">Email</a></li>
+            <li><a href="../asset/Prijal-Khadka-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
           </ul>
-
-          <div class="code-pill" aria-label="Clone DeepLearning study repository">
-            <div class="code-pill-left">
-              <span class="code-prompt">&gt;_</span>
-              <code>git clone https://github.com/prijall/DeepLearning.git</code>
-            </div>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </section>
-
-        <div class="article-nav-row">
-          <a class="calm-link" href="docquery-rag.html"><span class="calm-note">← Prev: </span><span class="calm-title">DocQuery RAG</span></a>
-          <a class="calm-link" href="yolo-first-principles.html"><span class="calm-note">Next: </span><span class="calm-title">YOLO From First Principles →</span></a>
-        </div>
-      </article>
-
-      <div class="en-float" data-on="false">
-        <div class="en-island" data-open="false">
-          <div class="en-toc-panel">
-            <div class="en-toc-inner">
-              <ul class="en-toc-list" role="menu">
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="inside-the-block" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Inside the decoder block</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="concepts-verified" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Core mechanisms implemented</span>
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <button type="button" class="en-trigger" aria-expanded="false" aria-label="Contents. GPT From Scratch">
-            <svg class="en-ring-svg" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="5.5" stroke="rgba(17, 17, 17, 0.16)" stroke-width="1.65"></circle>
-              <circle class="en-ring-progress" cx="7" cy="7" r="5.5" stroke="#111111" stroke-width="1.65" stroke-linecap="round"></circle>
-            </svg>
-            <span class="en-label-morph">GPT From Scratch</span>
-          </button>
-        </div>
+        </footer>
       </div>
-    </main>
+    </div>
   </body>
 </html>

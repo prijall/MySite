@@ -1,297 +1,195 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#FDFDFC" />
     <title>Stock-Agent MLOps — Prijal Khadka</title>
-    <meta
-      name="description"
-      content="Stock-Agent MLOps: end-to-end stock intelligence platform combining PyTorch LSTM forecasting, LangGraph agents, semantic caching, and Kubernetes observability."
-    />
-
+    <meta name="description" content="Stock-Agent MLOps: end-to-end stock intelligence platform combining PyTorch LSTM, LangGraph agents, Qdrant semantic caching, and Kubernetes." />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js" defer></script>
   </head>
-
   <body>
-    <div class="top-veil" aria-hidden="true"></div>
+    <div class="card">
+      <canvas class="bg-fluid" aria-hidden="true"></canvas>
+      <canvas class="bg-pixels" aria-hidden="true"></canvas>
 
-    <header class="fixed-header">
-      <div class="fixed-header-inner">
-        <div class="header-row">
-          <div class="header-left">
-            <a class="header-name" href="../index.html">Prijal Khadka</a>
-          </div>
-          <div class="header-right">
-            <time id="header-date-text" class="header-date tnum" title="Local date">Today</time>
-          </div>
-        </div>
-        <div class="header-rule"></div>
-      </div>
-    </header>
+      <div class="scroller project">
+        <header class="topbar">
+          <nav class="nav" aria-label="Main">
+            <a class="nav__logo" href="../index.html" aria-label="Prijal Khadka, home"><span class="pk-logo">pk.</span></a>
+            <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
+            <div class="nav__items" id="nav-items">
+              <a class="nav__item" href="../index.html"><small>1</small><span class="sr-only">Home</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span><span class="roll__b"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span></span></a>
+              <a class="nav__item" href="../about.html"><small>2</small><span class="sr-only">About</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span><span class="roll__b"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span></span></a>
+              <a class="nav__item" href="../works.html" aria-current="page"><small>3</small><span class="sr-only">Works</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span><span class="roll__b"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span></span></a>
+              <a class="nav__item" href="../contact.html"><small>4</small><span class="sr-only">Contacts</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span><span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span></span></a>
+            </div>
+          </nav>
 
-    <main class="site-shell">
-      <nav class="left-rail" data-collapsed="false" aria-label="Back to home">
-        <a style="display: inline-flex; align-items: center; gap: 0.28rem" href="../index.html">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M9.6 3.8L5.4 8L9.6 12.2"
-              stroke="currentColor"
-              stroke-width="1.35"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-          <span class="left-rail-label">Index</span>
-        </a>
-      </nav>
-
-      <article class="article">
-        <header class="article-header" id="article-top">
-          <div class="article-title-group">
-            <h1>Stock-Agent MLOps</h1>
-            <button
-              type="button"
-              class="heart-btn"
-              data-project="stock-agent"
-              data-label="Stock-Agent MLOps"
-              data-liked="false"
-              data-pop="false"
-              aria-label="Like Stock-Agent MLOps"
-              aria-pressed="false"
-              title="Like Stock-Agent MLOps"
-            >
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linejoin="round"
-                ></path>
-              </svg>
-            </button>
-            <svg class="new-badge-svg" width="19" height="9" viewBox="0 0 36 16" fill="none" aria-label="New">
-              <path d="M2.2 13.2 C3.0 8.5 3.8 4.4 4.3 2.5 C5.6 5.8 7.5 9.6 9.3 12.6 C10.0 8.6 10.9 5.0 11.7 2.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
-              <path d="M14.2 9.4 C16.4 9.2 18.8 8.3 18.6 6.8 C18.4 5.7 16.5 5.6 15.2 6.8 C13.9 8.0 13.8 11.1 15.6 12.0 C17.0 12.7 18.9 11.8 20.0 10.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-              <path d="M22.2 6.6 C22.5 9.2 23.1 11.5 24.1 12.0 C25.2 11.1 26.2 9.0 27.0 7.2 C27.4 9.6 28.2 11.6 29.3 12.0 C30.8 11.1 32.4 8.3 33.8 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
+          <div class="actions">
+            <span class="pill pill--clock" data-clock>Mon 21 Dec, 14:51</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">
+              <span>Contact Me</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z" /></svg>
+            </a>
           </div>
-          <time class="article-date tnum">2026 · End-to-End MLOps</time>
         </header>
 
-        <div class="article-meta-strip">
-          <span>Role: <strong>Sole Architect &amp; ML Systems Engineer</strong></span>
-          <span>Stack: <strong>PyTorch, FastAPI, LangGraph, MLflow, Qdrant, Redis, Prometheus, Grafana, Docker, Kubernetes</strong></span>
-        </div>
-
-        <div class="article-action-bar" aria-label="Project links">
-          <a
-            href="https://github.com/prijall/Stock-Agent-MLOps-Project"
-            target="_blank"
-            rel="noreferrer"
-            class="action-pill action-pill-primary"
-          >
-            <span>GitHub</span>
-            <span class="action-arrow" aria-hidden="true">↗</span>
-          </a>
-          <button
-            type="button"
-            class="action-pill"
-            data-copy-text="https://github.com/prijall/Stock-Agent-MLOps-Project"
-            data-copy-label="Repository URL copied"
-          >
-            <span>Copy repo URL</span>
-          </button>
-          <a href="../asset/Prijal-Khadka-Resume.pdf" target="_blank" rel="noreferrer" class="action-pill">
-            <span>Résumé</span>
-            <span class="action-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <div class="metrics-grid" aria-label="System highlights">
-          <div class="metric-cell">
-            <div class="metric-value tnum">&lt;1ms</div>
-            <div class="metric-label">cached inference</div>
+        <main>
+          <div class="project-head reveal">
+            <h1>Stock-Agent MLOps</h1>
+            <p>End-to-end stock intelligence &amp; multi-agent MLOps platform</p>
           </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">LSTM</div>
-            <div class="metric-label">transfer learning</div>
+
+          <div class="browser-wrap reveal" style="--rd: 0.08s">
+            <section class="browser" aria-label="Stock-Agent MLOps case study">
+              <div class="chrome">
+                <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="chrome__tabs" role="tablist" aria-label="Switch project">
+                  <a class="tab is-active" href="stock-agent.html" aria-current="page"><span class="tab__dot" style="background: #2563eb"></span><span>Stock-Agent MLOps</span></a>
+                  <a class="tab" href="docquery-rag.html"><span class="tab__dot" style="background: #10b981"></span><span>DocQuery RAG</span></a>
+                  <a class="tab" href="gpt-from-scratch.html"><span class="tab__dot" style="background: #7c3aed"></span><span>GPT From Scratch</span></a>
+                  <a class="tab" href="yolo-first-principles.html"><span class="tab__dot" style="background: #f97316"></span><span>YOLO First Principles</span></a>
+                </div>
+                <div class="chrome__bar">
+                  <div class="chrome__nav" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
+                  <div class="chrome__url">
+                    <span>🔒</span>
+                    <span>github.com/prijall/Stock-Agent-MLOps-Project</span>
+                  </div>
+                  <a class="chrome__ext" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">Open GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="browser__body">
+                <div class="doc">
+                  <div class="doc__intro">
+                    <span class="tag"><small>01</small> MLOps Platform</span>
+                    <h2>From notebook LSTM forecasting to observable, self-healing production infrastructure.</h2>
+                    <ul class="meta">
+                      <li><span>Role</span>Sole Architect &amp; ML Systems Engineer</li>
+                      <li><span>Year</span>2026</li>
+                      <li><span>Latency</span>&lt;1ms semantic cache</li>
+                      <li><span>Stack</span>PyTorch, FastAPI, LangGraph, MLflow, Qdrant, Redis, Kubernetes</li>
+                    </ul>
+                    <p>
+                      Most time-series forecasting projects end at a static notebook chart. Stock-Agent MLOps
+                      bridges deep-learning forecasting, multi-agent market analysis, and production operations
+                      into one automated, observable loop.
+                    </p>
+                    <div class="doc__actions">
+                      <a class="pill pill--dark" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">View on GitHub ↗</a>
+                      <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                    </div>
+                  </div>
+
+                  <figure class="doc__figure">
+                    <svg viewBox="0 0 640 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stock-Agent MLOps system architecture">
+                      <rect x="12" y="20" width="136" height="58" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
+                      <text x="80" y="45" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">FastAPI + Streamlit</text>
+                      <text x="80" y="62" text-anchor="middle" fill="#64748B" font-size="10">Gateway &amp; UI</text>
+
+                      <path d="M148 49 H192" stroke="#94A3B8" stroke-width="1.4" />
+                      <path d="M186 44 L193 49 L186 54" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+
+                      <rect x="195" y="20" width="156" height="58" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
+                      <text x="273" y="45" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">Semantic Cache</text>
+                      <text x="273" y="62" text-anchor="middle" fill="#64748B" font-size="10">Redis + Qdrant (&lt;1ms)</text>
+
+                      <path d="M351 49 H396" stroke="#94A3B8" stroke-width="1.4" />
+                      <path d="M390 44 L397 49 L390 54" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+
+                      <rect x="399" y="14" width="228" height="70" rx="10" fill="#0F172A" />
+                      <text x="513" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="500">Intelligence Core</text>
+                      <text x="513" y="57" text-anchor="middle" fill="#93C5FD" font-size="10">PyTorch LSTM + Transfer Learning</text>
+                      <text x="513" y="72" text-anchor="middle" fill="#CBD5E1" font-size="10">LangGraph Multi-Agent + Ollama</text>
+
+                      <path d="M273 78 V124" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4" />
+                      <path d="M513 84 V124" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4" />
+
+                      <rect x="12" y="128" width="298" height="62" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
+                      <text x="161" y="154" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">Observability &amp; Tracking</text>
+                      <text x="161" y="171" text-anchor="middle" fill="#64748B" font-size="10">MLflow Experiment Registry · Prometheus · Grafana</text>
+
+                      <rect x="330" y="128" width="297" height="62" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
+                      <text x="478.5" y="154" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">Resilience &amp; Delivery</text>
+                      <text x="478.5" y="171" text-anchor="middle" fill="#64748B" font-size="10">Docker · Kubernetes Auto-Healing · GitHub Actions</text>
+                    </svg>
+                    <figcaption class="doc__caption">System topology spanning caching, deep-learning inference, multi-agent reasoning, and Kubernetes telemetry.</figcaption>
+                  </figure>
+
+                  <div class="doc__row">
+                    <div class="doc__title">
+                      <span class="tag"><small>02</small> Engineering</span>
+                      <h3>Reliability over notebook accuracy</h3>
+                    </div>
+                    <div class="doc__copy">
+                      <p>
+                        Training a fresh sequence model from scratch for every ticker is costly. Transfer learning
+                        across related series reduces training overhead while MLflow tracks every run, parameter,
+                        and promoted artifact.
+                      </p>
+                      <ul class="doc__bullets">
+                        <li>Sub-millisecond (&lt;1ms) repeat inference via Redis + Qdrant semantic vector caching.</li>
+                        <li>LangGraph multi-agent orchestration combining quantitative forecasts with structured analysis.</li>
+                        <li>Prometheus metrics, Grafana dashboards, and Kubernetes auto-healing probes.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="code-bar">
+                    <code>git clone https://github.com/prijall/Stock-Agent-MLOps-Project.git &amp;&amp; docker compose up --build</code>
+                    <button type="button">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">Multi-Agent</div>
-            <div class="metric-label">LangGraph analysis</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">Auto-Heal</div>
-            <div class="metric-label">Kubernetes + CI/CD</div>
-          </div>
-        </div>
 
-        <p>
-          Most machine-learning forecasting projects stop at a notebook with a static validation plot.
-          Stock-Agent MLOps was built to cross that gap: taking deep-learning time-series forecasting,
-          pairing it with multi-agent market analysis, and wrapping the whole lifecycle in observable,
-          self-healing production infrastructure.<sup><a href="#fn-1" class="fn-ref">1</a></sup>
-        </p>
-        <p>
-          Instead of treating modeling and operations as separate stages, the platform connects data
-          ingestion, PyTorch LSTM training with transfer learning, experiment tracking in MLflow,
-          semantic vector caching in Qdrant, and automated Kubernetes deployment into one reproducible loop.
-        </p>
-
-        <section>
-          <h2 id="system-architecture" class="article-section-heading">System architecture &amp; request flow</h2>
-          <p>
-            Incoming analysis requests hit a FastAPI gateway fronted by Redis and Qdrant semantic caching.
-            When a semantically equivalent query or fresh forecast already exists, the response returns in
-            under a millisecond without re-invoking the LLM or re-running heavy inference.
-          </p>
-
-          <figure>
-            <div class="demo-frame">
-              <svg class="arch-svg" viewBox="0 0 520 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stock-Agent MLOps architecture diagram">
-                <rect x="10" y="20" width="110" height="54" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="65" y="43" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Streamlit / API</text>
-                <text x="65" y="59" text-anchor="middle" fill="#777774" font-size="9.5">FastAPI Gateway</text>
-
-                <path d="M120 47 H155" stroke="#B8B8B3" stroke-width="1.2"/>
-                <path d="M150 43 L156 47 L150 51" stroke="#B8B8B3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <rect x="158" y="20" width="128" height="54" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="222" y="43" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Semantic Cache</text>
-                <text x="222" y="59" text-anchor="middle" fill="#777774" font-size="9.5">Redis + Qdrant (&lt;1ms)</text>
-
-                <path d="M286 47 H322" stroke="#B8B8B3" stroke-width="1.2"/>
-                <path d="M317 43 L323 47 L317 51" stroke="#B8B8B3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <rect x="325" y="14" width="185" height="66" rx="8" fill="#FDFDFC" stroke="#111111" stroke-width="1"/>
-                <text x="417.5" y="38" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Intelligence Core</text>
-                <text x="417.5" y="54" text-anchor="middle" fill="#666662" font-size="9.5">PyTorch LSTM + Transfer Learning</text>
-                <text x="417.5" y="68" text-anchor="middle" fill="#666662" font-size="9.5">LangGraph Agents + Ollama</text>
-
-                <path d="M222 74 V116" stroke="#B8B8B3" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <path d="M417 80 V116" stroke="#B8B8B3" stroke-width="1.2" stroke-dasharray="3 3"/>
-
-                <rect x="10" y="120" width="240" height="60" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="130" y="144" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Observability &amp; Tracking</text>
-                <text x="130" y="161" text-anchor="middle" fill="#777774" font-size="9.5">MLflow Registry · Prometheus · Grafana</text>
-
-                <rect x="268" y="120" width="242" height="60" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="389" y="144" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Deployment &amp; Resilience</text>
-                <text x="389" y="161" text-anchor="middle" fill="#777774" font-size="9.5">Docker · Kubernetes Auto-Healing · GitHub Actions</text>
-              </svg>
+          <section class="window" aria-label="More works">
+            <div class="window__bar">
+              <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>More works</span>
             </div>
-            <figcaption class="demo-caption">
-              End-to-end request, caching, forecasting, and observability topology across containers.
-            </figcaption>
-          </figure>
-        </section>
+            <div class="window__frame">
+              <a class="work" href="docquery-rag.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#064e3b,#059669);color:#ecfdf5;font-weight:500">DocQuery RAG</div></div>
+                <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval</span></div>
+              </a>
+              <a class="work" href="gpt-from-scratch.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#3b0764,#7c3aed);color:#f5f3ff;font-weight:500">GPT From Scratch</div></div>
+                <div class="work__title"><span>GPT From Scratch</span><span>LLM Study</span></div>
+              </a>
+              <a class="work" href="yolo-first-principles.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#9a3412,#f97316);color:#fff7ed;font-weight:500">YOLO First Principles</div></div>
+                <div class="work__title"><span>YOLO First Principles</span><span>Computer Vision</span></div>
+              </a>
+            </div>
+          </section>
+        </main>
 
-        <section>
-          <h2 id="reliability-first" class="article-section-heading">Reliability over notebook accuracy</h2>
-          <div class="quote-margin-wrap">
-            <p style="padding-top: 0">
-              <span class="highlight-mark">A model that cannot be tracked, monitored, or recovered automatically is a prototype—not a system.</span>
-            </p>
-            <aside class="margin-aside" aria-hidden="true">
-              <svg width="10" height="36" viewBox="0 0 10 36" fill="none">
-                <path d="M1 2 H7 V34 H1" stroke="rgba(17,17,17,0.55)" stroke-width="1"></path>
-              </svg>
-              <span>core MLOps principle</span>
-            </aside>
+        <footer class="footer">
+          <div class="footer__status">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">Contact Me ↗</a>
           </div>
-          <p>
-            Training a fresh sequence model for every ticker from scratch is expensive and slow. By using
-            transfer learning across related market series, training cost drops while convergence stabilizes.
-            Every run logs parameters, metrics, and model artifacts to MLflow so regressions are caught
-            before promotion.
-          </p>
-          <p>
-            In operation, Prometheus scrapes latency, cache hit-rates, and service health into Grafana
-            dashboards, while Kubernetes liveness and readiness probes handle automatic restarts under load
-            or fault conditions.
-          </p>
-        </section>
-
-        <section>
-          <h2 id="engineering-details" class="article-section-heading">Key capabilities &amp; local setup</h2>
-          <ul class="article-bullets">
-            <li>PyTorch LSTM forecasting pipeline with transfer learning to cut training time and improve generalization across tickers.</li>
-            <li>LangGraph multi-agent orchestration combining quantitative forecasts with structured qualitative analysis via Ollama.</li>
-            <li>Semantic caching backed by Qdrant and Redis delivering sub-millisecond (&lt;1ms) repeat inference latency.</li>
-            <li>Full MLOps lifecycle: MLflow experiment tracking, Prometheus + Grafana telemetry, Docker Compose, GitHub Actions CI/CD, and Kubernetes auto-healing manifests.</li>
+          <p class="footer__copy">Copyright © 2026 by Prijal Khadka.</p>
+          <ul class="footer__links">
+            <li><a href="https://linkedin.com/in/prijalkhadka" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/prijall" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:khadkaprijal@gmail.com">Email</a></li>
+            <li><a href="../asset/Prijal-Khadka-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
           </ul>
-
-          <div class="code-pill" aria-label="Clone and run locally">
-            <div class="code-pill-left">
-              <span class="code-prompt">&gt;_</span>
-              <code>git clone https://github.com/prijall/Stock-Agent-MLOps-Project.git &amp;&amp; docker compose up --build</code>
-            </div>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </section>
-
-        <div class="article-nav-row">
-          <a class="calm-link" href="../index.html"><span class="calm-note">← Back to index</span></a>
-          <a class="calm-link" href="docquery-rag.html"><span class="calm-note">Next: </span><span class="calm-title">DocQuery RAG →</span></a>
-        </div>
-
-        <footer class="footnotes" aria-label="Footnotes">
-          <div id="fn-1" class="footnote-item">
-            <span class="footnote-num">1</span>
-            <span>Built for engineering and systems exploration; forecasts are analytical signals and not financial advice. <a href="#article-top" aria-label="Back to top" style="color: var(--ink)">↩</a></span>
-          </div>
-          <div id="fn-2" class="footnote-item">
-            <span class="footnote-num">2</span>
-            <span>Full source code, Kubernetes manifests, and monitoring setup are available on <a href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noreferrer" style="color: var(--ink)">GitHub</a>. <a href="#article-top" aria-label="Back to top" style="color: var(--ink)">↩</a></span>
-          </div>
         </footer>
-      </article>
-
-      <!-- Floating Reading Progress & TOC Island -->
-      <div class="en-float" data-on="false">
-        <div class="en-island" data-open="false">
-          <div class="en-toc-panel">
-            <div class="en-toc-inner">
-              <ul class="en-toc-list" role="menu">
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="system-architecture" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>System architecture &amp; request flow</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="reliability-first" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Reliability over notebook accuracy</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="engineering-details" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Key capabilities &amp; local setup</span>
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <button type="button" class="en-trigger" aria-expanded="false" aria-label="Contents. Stock-Agent MLOps">
-            <svg class="en-ring-svg" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="5.5" stroke="rgba(17, 17, 17, 0.16)" stroke-width="1.65"></circle>
-              <circle class="en-ring-progress" cx="7" cy="7" r="5.5" stroke="#111111" stroke-width="1.65" stroke-linecap="round"></circle>
-            </svg>
-            <span class="en-label-morph">Stock-Agent MLOps</span>
-          </button>
-        </div>
       </div>
-    </main>
+    </div>
   </body>
 </html>

@@ -1,473 +1,502 @@
 (() => {
-  const isSubpage = window.location.pathname.includes("/projects/");
-  const rootPrefix = isSubpage ? "../" : "";
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scroller = document.querySelector(".scroller");
+  const topbar = document.querySelector(".topbar");
+  const nav = document.querySelector(".nav");
+  const burger = document.querySelector(".nav__burger");
 
-  /* 1. Live formatted date in fixed header */
-  const dateEl = document.getElementById("header-date-text");
-  if (dateEl) {
-    try {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      }).format(now);
-      dateEl.textContent = formatted;
-      dateEl.setAttribute("datetime", now.toISOString().slice(0, 10));
-    } catch {
-      dateEl.textContent = "2026";
-    }
+  /* 1. Live Nepal Clock (Lalitpur, NP) */
+  function updateClock() {
+    const now = new Date();
+    document.querySelectorAll("[data-clock]").forEach((el) => {
+      try {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kathmandu",
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+        const get = (t) => parts.find((p) => p.type === t)?.value || "";
+        el.textContent = `${get("weekday")} ${get("day")} ${get("month")}, ${get("hour")}:${get("minute")}`;
+      } catch {
+        el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+    });
+    document.querySelectorAll("[data-now]").forEach((el) => {
+      try {
+        el.textContent = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kathmandu",
+          hour: "numeric",
+          minute: "2-digit",
+        }).format(now);
+      } catch {
+        el.textContent = "now";
+      }
+    });
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  /* 2. Topbar liquid glass on scroll + mobile burger */
+  if (scroller && topbar) {
+    const syncGlass = () => {
+      topbar.classList.toggle("is-glass", scroller.scrollTop > 12);
+    };
+    scroller.addEventListener("scroll", syncGlass, { passive: true });
+    syncGlass();
   }
 
-  /* 2. Toast helper */
-  let toastTimer = null;
-  function showToast(message) {
-    let toast = document.querySelector(".cmd-toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "cmd-toast";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.remove();
-    }, 2000);
-  }
-
-  async function copyText(text, label) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(label || "Copied to clipboard");
-      return true;
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-      showToast(label || "Copied to clipboard");
-      return true;
-    }
-  }
-
-  /* 3. Heart / Like buttons with localStorage persistence */
-  const LIKE_KEY = "pk_portfolio_likes_v1";
-  function getLikes() {
-    try {
-      return JSON.parse(localStorage.getItem(LIKE_KEY) || "{}");
-    } catch {
-      return {};
-    }
-  }
-  function saveLikes(likes) {
-    try {
-      localStorage.setItem(LIKE_KEY, JSON.stringify(likes));
-    } catch {
-      /* ignore storage quota errors */
-    }
-  }
-
-  const likesState = getLikes();
-  document.querySelectorAll(".heart-btn[data-project]").forEach((btn) => {
-    const slug = btn.dataset.project;
-    if (likesState[slug]) {
-      btn.dataset.liked = "true";
-      btn.setAttribute("aria-pressed", "true");
-    }
-
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const next = btn.dataset.liked !== "true";
-      btn.dataset.liked = String(next);
-      btn.setAttribute("aria-pressed", String(next));
-      btn.dataset.pop = "false";
-      void btn.offsetWidth;
-      btn.dataset.pop = "true";
-
-      const current = getLikes();
-      if (next) current[slug] = true;
-      else delete current[slug];
-      saveLikes(current);
-
-      if (next) showToast(`Liked ${btn.dataset.label || slug}`);
+  if (burger && nav) {
+    burger.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(open));
     });
-  });
-
-  /* 4. Expandable experience rows on homepage */
-  document.querySelectorAll(".exp-toggle").forEach((btn) => {
-    const targetId = btn.getAttribute("aria-controls");
-    const panel = targetId ? document.getElementById(targetId) : null;
-    if (!panel) return;
-
-    btn.addEventListener("click", () => {
-      const isOpen = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!isOpen));
-      panel.dataset.open = String(!isOpen);
-    });
-  });
-
-  /* 5. Copy buttons (code pills & inline copy triggers) */
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const code = btn.dataset.copy || btn.closest(".code-pill")?.querySelector("code")?.textContent || "";
-      if (!code) return;
-      await copyText(code.trim(), "Command copied");
-      const original = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(() => {
-        btn.textContent = original;
-      }, 1600);
-    });
-  });
-
-  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      copyText(btn.dataset.copyText, btn.dataset.copyLabel || "Copied");
-    });
-  });
-
-  /* 6. Left rail collapse on scroll + Floating TOC Island (Article pages) */
-  const leftRail = document.querySelector(".left-rail");
-  const enFloat = document.querySelector(".en-float");
-  const enIsland = document.querySelector(".en-island");
-  const enTrigger = document.querySelector(".en-trigger");
-  const enLabel = document.querySelector(".en-label-morph");
-  const enProgressCircle = document.querySelector(".en-ring-progress");
-  const tocLinks = [...document.querySelectorAll(".en-toc-link[data-target]")];
-  const articleHeadings = tocLinks
-    .map((btn) => document.getElementById(btn.dataset.target))
-    .filter(Boolean);
-
-  if (enTrigger && enIsland) {
-    enTrigger.addEventListener("click", () => {
-      const open = enIsland.dataset.open === "true";
-      enIsland.dataset.open = String(!open);
-      enTrigger.setAttribute("aria-expanded", String(!open));
-    });
-
     document.addEventListener("click", (e) => {
-      if (enIsland.dataset.open === "true" && !enIsland.contains(e.target)) {
-        enIsland.dataset.open = "false";
-        enTrigger.setAttribute("aria-expanded", "false");
+      if (nav.classList.contains("is-open") && !nav.contains(e.target)) {
+        nav.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
       }
     });
   }
 
-  tocLinks.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.target);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+  /* 3. Ambient fluid sky sheen + interactive pixel dust trail */
+  const fluidCanvas = document.querySelector(".bg-fluid");
+  const pixelCanvas = document.querySelector(".bg-pixels");
+
+  if (fluidCanvas && !prefersReduced) {
+    const ctx = fluidCanvas.getContext("2d");
+    const blobs = [
+      { x: 0.25, y: 0.3, r: 0.38, vx: 0.00018, vy: 0.00012, c: "rgba(255,255,255,0.55)" },
+      { x: 0.78, y: 0.28, r: 0.34, vx: -0.00014, vy: 0.00016, c: "rgba(162,201,247,0.5)" },
+      { x: 0.52, y: 0.78, r: 0.42, vx: 0.00012, vy: -0.00014, c: "rgba(255,255,255,0.48)" },
+    ];
+    const resizeFluid = () => {
+      const rect = fluidCanvas.getBoundingClientRect();
+      fluidCanvas.width = Math.max(1, Math.floor(rect.width * 0.4));
+      fluidCanvas.height = Math.max(1, Math.floor(rect.height * 0.4));
+    };
+    resizeFluid();
+    window.addEventListener("resize", resizeFluid);
+
+    function drawFluid() {
+      const w = fluidCanvas.width;
+      const h = fluidCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      for (const b of blobs) {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.x < 0.08 || b.x > 0.92) b.vx *= -1;
+        if (b.y < 0.08 || b.y > 0.92) b.vy *= -1;
+        const gx = b.x * w;
+        const gy = b.y * h;
+        const gr = b.r * Math.max(w, h);
+        const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        grad.addColorStop(0, b.c);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
       }
-      if (enIsland && enTrigger) {
-        enIsland.dataset.open = "false";
-        enTrigger.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-
-  const ringCircumference = 2 * Math.PI * 5.5;
-  if (enProgressCircle) {
-    enProgressCircle.setAttribute("stroke-dasharray", String(ringCircumference));
-    enProgressCircle.setAttribute("stroke-dashoffset", String(ringCircumference));
-  }
-
-  const defaultArticleTitle = enLabel ? enLabel.textContent : "";
-
-  function updateScrollUI() {
-    const scrollY = window.scrollY;
-    if (leftRail) {
-      leftRail.dataset.collapsed = String(scrollY > 90);
+      requestAnimationFrame(drawFluid);
     }
+    requestAnimationFrame(drawFluid);
+  }
 
-    if (enFloat) {
-      enFloat.dataset.on = String(scrollY > 140);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-      if (enProgressCircle) {
-        enProgressCircle.setAttribute(
-          "stroke-dashoffset",
-          String(ringCircumference * (1 - progress))
-        );
-      }
+  if (pixelCanvas && !prefersReduced) {
+    const ctx = pixelCanvas.getContext("2d");
+    const cell = 12;
+    const trails = new Map();
+    const resizePixels = () => {
+      const rect = pixelCanvas.getBoundingClientRect();
+      pixelCanvas.width = Math.max(1, Math.floor(rect.width));
+      pixelCanvas.height = Math.max(1, Math.floor(rect.height));
+    };
+    resizePixels();
+    window.addEventListener("resize", resizePixels);
 
-      if (articleHeadings.length > 0) {
-        let activeIdx = -1;
-        for (let i = 0; i < articleHeadings.length; i++) {
-          if (articleHeadings[i].getBoundingClientRect().top <= 170) {
-            activeIdx = i;
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = pixelCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+        const gx = Math.floor(x / cell);
+        const gy = Math.floor(y / cell);
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dy = -1; dy <= 1; dy++) {
+            if (Math.random() > 0.45) {
+              const key = `${gx + dx},${gy + dy}`;
+              trails.set(key, { x: (gx + dx) * cell, y: (gy + dy) * cell, a: 0.22 + Math.random() * 0.16 });
+            }
           }
         }
-        tocLinks.forEach((btn, idx) => {
-          const isActive = idx === activeIdx;
-          btn.dataset.active = String(isActive);
-          const check = btn.querySelector(".en-toc-check");
-          if (check) check.textContent = isActive ? "•" : "";
+      },
+      { passive: true }
+    );
+
+    function drawPixels() {
+      ctx.clearRect(0, 0, pixelCanvas.width, pixelCanvas.height);
+      for (const [k, p] of trails) {
+        p.a *= 0.93;
+        if (p.a < 0.01) {
+          trails.delete(k);
+          continue;
+        }
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.a.toFixed(3)})`;
+        ctx.fillRect(p.x, p.y, cell - 2, cell - 2);
+      }
+      requestAnimationFrame(drawPixels);
+    }
+    requestAnimationFrame(drawPixels);
+  }
+
+  /* 4. Portrait 3D tilt tracking */
+  const faceTilts = [...document.querySelectorAll(".face__tilt")];
+  if (faceTilts.length && !prefersReduced) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        faceTilts.forEach((el) => {
+          el.style.transform = `perspective(700px) rotateY(${(nx * 8).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
         });
-        if (enLabel) {
-          enLabel.textContent =
-            activeIdx >= 0 ? articleHeadings[activeIdx].textContent.trim() : defaultArticleTitle;
+      },
+      { passive: true }
+    );
+  }
+
+  /* 5. HOME STAGE: Loading bubble -> Orbit fan-out -> Typewriter -> Quick Look + Drag */
+  const stage = document.querySelector(".stage");
+  const origin = document.querySelector(".stage__origin");
+  const hero = document.querySelector(".hero");
+  const bubbleWrap = document.querySelector(".bubble-wrap");
+  const bubbleText = document.querySelector(".bubble__text");
+  const introEl = document.querySelector(".hero__intro");
+  const orbitFiles = [...document.querySelectorAll(".logos .file")];
+
+  function fitStage() {
+    if (!stage || !origin) return;
+    const rect = stage.getBoundingClientRect();
+    const isMobile = window.innerWidth <= 760;
+    const baseW = isMobile ? 370 : 1020;
+    const baseH = isMobile ? 720 : 680;
+    const s = Math.min(1, rect.width / baseW, rect.height / baseH);
+    origin.style.setProperty("--s", String(Math.max(0.68, s)));
+  }
+  if (stage) {
+    fitStage();
+    window.addEventListener("resize", fitStage);
+  }
+
+  function setBubble(msg) {
+    if (!bubbleText) return;
+    if (bubbleText.textContent === msg) return;
+    bubbleText.classList.add("is-swap");
+    setTimeout(() => {
+      bubbleText.textContent = msg;
+      bubbleText.classList.remove("is-swap");
+    }, 150);
+  }
+
+  if (hero && bubbleWrap && bubbleText) {
+    const defaultGreet = "Hey, welcome to my desk :)";
+    const clickQuips = [
+      "Building ML that survives production.",
+      "Drag any icon around the sky!",
+      "Click a project to inspect it.",
+      "Always down for thoughtful AI work.",
+      defaultGreet,
+    ];
+    let quipIndex = 0;
+
+    const finishIntro = () => {
+      bubbleWrap.style.setProperty("--lp", "1");
+      bubbleWrap.classList.add("is-light");
+      setBubble(defaultGreet);
+
+      orbitFiles.forEach((f, idx) => {
+        f.style.setProperty("--d", `${idx * 65}ms`);
+        f.classList.add("is-in");
+        f.classList.remove("is-hidden");
+      });
+
+      if (introEl) {
+        hero.classList.add("is-typed");
+        if (!prefersReduced) {
+          const walker = document.createTreeWalker(introEl, NodeFilter.SHOW_TEXT);
+          const nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          const spans = [];
+          nodes.forEach((node) => {
+            const frag = document.createDocumentFragment();
+            for (const ch of node.textContent) {
+              const s = document.createElement("span");
+              s.className = "ch";
+              s.textContent = ch;
+              frag.appendChild(s);
+              spans.push(s);
+            }
+            node.parentNode.replaceChild(frag, node);
+          });
+          const caret = document.createElement("span");
+          caret.className = "caret";
+          introEl.appendChild(caret);
+
+          let i = 0;
+          const step = () => {
+            if (i < spans.length) {
+              spans[i++].classList.add("on");
+              setTimeout(step, 24);
+            } else {
+              setTimeout(() => caret.remove(), 1800);
+            }
+          };
+          setTimeout(step, 180);
         }
       }
+    };
+
+    if (prefersReduced || sessionStorage.getItem("pk_loaded")) {
+      finishIntro();
+    } else {
+      let pct = 0;
+      const tick = () => {
+        pct = Math.min(100, pct + Math.floor(14 + Math.random() * 18));
+        bubbleWrap.style.setProperty("--lp", String(pct / 100));
+        bubbleText.textContent = `loading ${pct}%`;
+        if (pct < 100) {
+          setTimeout(tick, 70);
+        } else {
+          sessionStorage.setItem("pk_loaded", "1");
+          setTimeout(finishIntro, 180);
+        }
+      };
+      setTimeout(tick, 120);
+    }
+
+    const faceEl = hero.querySelector(".face");
+    if (faceEl) {
+      faceEl.addEventListener("click", () => {
+        setBubble(clickQuips[quipIndex % clickQuips.length]);
+        quipIndex++;
+      });
+    }
+
+    /* Quick Look Preview Card + Draggable Finder Icons */
+    if (orbitFiles.length) {
+      const ql = document.createElement("div");
+      ql.className = "ql";
+      ql.setAttribute("aria-hidden", "true");
+      ql.innerHTML = `
+        <div class="ql__preview"></div>
+        <div class="ql__head"><span class="ql__title"></span><span class="ql__kind"></span></div>
+        <p class="ql__line"></p>
+        <p class="ql__hint">Click to open ↗</p>
+      `;
+      document.body.appendChild(ql);
+
+      const showQL = (fileEl) => {
+        const title = fileEl.dataset.qlTitle || "";
+        const kind = fileEl.dataset.qlKind || "";
+        const line = fileEl.dataset.qlLine || "";
+        const bg = fileEl.dataset.qlBg || "linear-gradient(135deg,#e8f0fc,#d3e3fa)";
+        const accent = fileEl.dataset.qlAccent || "#162338";
+        const badge = fileEl.dataset.qlBadge || title;
+
+        ql.querySelector(".ql__title").textContent = title;
+        ql.querySelector(".ql__kind").textContent = kind;
+        ql.querySelector(".ql__line").textContent = line;
+        const prev = ql.querySelector(".ql__preview");
+        prev.style.background = bg;
+        prev.innerHTML = `<div style="text-align:center;padding:16px;color:${accent}"><div style="font-size:20px;font-weight:500;letter-spacing:-0.02em">${badge}</div><div style="font-size:11.5px;opacity:0.7;margin-top:4px">${kind}</div></div>`;
+
+        const rect = fileEl.getBoundingClientRect();
+        const qlW = 248;
+        const qlH = 250;
+        let left = rect.right + 14;
+        if (left + qlW > window.innerWidth - 16) left = rect.left - qlW - 14;
+        if (left < 16) left = Math.max(16, (window.innerWidth - qlW) / 2);
+        let top = rect.top + rect.height / 2 - qlH / 2;
+        top = Math.max(76, Math.min(window.innerHeight - qlH - 16, top));
+
+        ql.style.left = `${left}px`;
+        ql.style.top = `${top}px`;
+        ql.classList.add("is-on");
+
+        if (fileEl.dataset.qlBubble) setBubble(fileEl.dataset.qlBubble);
+      };
+
+      const hideQL = () => {
+        ql.classList.remove("is-on");
+      };
+
+      orbitFiles.forEach((fileEl) => {
+        let dragging = false;
+        let moved = false;
+        let startX = 0;
+        let startY = 0;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        fileEl.addEventListener("pointerenter", () => {
+          if (!dragging && window.innerWidth > 760) showQL(fileEl);
+        });
+        fileEl.addEventListener("pointerleave", hideQL);
+
+        fileEl.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0) return;
+          dragging = true;
+          moved = false;
+          startX = e.clientX - offsetX;
+          startY = e.clientY - offsetY;
+          fileEl.setPointerCapture(e.pointerId);
+          orbitFiles.forEach((o) => o.classList.remove("is-selected"));
+          fileEl.classList.add("is-selected");
+        });
+
+        fileEl.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.hypot(dx - offsetX, dy - offsetY) > 5) {
+            moved = true;
+            hideQL();
+            fileEl.classList.add("is-dragging");
+          }
+          if (moved) {
+            offsetX = dx;
+            offsetY = dy;
+            fileEl.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+          }
+        });
+
+        fileEl.addEventListener("pointerup", () => {
+          dragging = false;
+          fileEl.classList.remove("is-dragging");
+        });
+
+        fileEl.addEventListener("click", (e) => {
+          if (moved) {
+            e.preventDefault();
+            moved = false;
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (!e.target.closest(".logos .file")) {
+          orbitFiles.forEach((o) => o.classList.remove("is-selected"));
+        }
+      });
     }
   }
 
-  let scrollTicking = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!scrollTicking) {
-        requestAnimationFrame(() => {
-          updateScrollUI();
-          scrollTicking = false;
-        });
-        scrollTicking = true;
-      }
-    },
-    { passive: true }
-  );
-  updateScrollUI();
-
-  /* 7. Lightbox for clickable screenshots */
-  document.querySelectorAll(".screenshot-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const img = btn.querySelector("img");
-      if (!img) return;
-      const caption = btn.closest("figure")?.querySelector("figcaption")?.textContent || img.alt || "";
-
-      const backdrop = document.createElement("div");
-      backdrop.className = "lightbox-backdrop";
-      backdrop.setAttribute("role", "dialog");
-      backdrop.setAttribute("aria-modal", "true");
-      backdrop.innerHTML = `
-        <div class="lightbox-inner">
-          <div class="lightbox-bar">
-            <span class="lightbox-caption"></span>
-            <button type="button" class="cmd-esc">Esc</button>
-          </div>
-          <img class="lightbox-img" src="${img.getAttribute("src")}" alt="${img.alt || ""}" />
-        </div>
-      `;
-      backdrop.querySelector(".lightbox-caption").textContent = caption;
-
-      const close = () => {
-        backdrop.remove();
-        document.removeEventListener("keydown", onKey);
-      };
-      const onKey = (e) => {
-        if (e.key === "Escape") close();
-      };
-
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) close();
-      });
-      backdrop.querySelector(".cmd-esc").addEventListener("click", close);
-      document.addEventListener("keydown", onKey);
-      document.body.appendChild(backdrop);
-    });
-  });
-
-  /* 8. Command Palette (Cmd+K / Ctrl+K) */
-  const commands = [
-    {
-      group: "Pages",
-      title: "Index",
-      sub: "Home & overview",
-      action: () => (window.location.href = `${rootPrefix}index.html`),
-    },
-    {
-      group: "Projects",
-      title: "Stock-Agent MLOps",
-      sub: "LSTM + multi-agent MLOps platform",
-      action: () => (window.location.href = `${rootPrefix}projects/stock-agent.html`),
-    },
-    {
-      group: "Projects",
-      title: "DocQuery RAG",
-      sub: "Privacy-first local document Q&A",
-      action: () => (window.location.href = `${rootPrefix}projects/docquery-rag.html`),
-    },
-    {
-      group: "Projects",
-      title: "GPT From Scratch",
-      sub: "Decoder-only transformer in PyTorch",
-      action: () => (window.location.href = `${rootPrefix}projects/gpt-from-scratch.html`),
-    },
-    {
-      group: "Projects",
-      title: "YOLO From First Principles",
-      sub: "Single-stage object detection study",
-      action: () => (window.location.href = `${rootPrefix}projects/yolo-first-principles.html`),
-    },
-    {
-      group: "Elsewhere",
-      title: "GitHub",
-      sub: "github.com/prijall",
-      action: () => window.open("https://github.com/prijall", "_blank", "noreferrer"),
-    },
-    {
-      group: "Elsewhere",
-      title: "LinkedIn",
-      sub: "linkedin.com/in/prijalkhadka",
-      action: () => window.open("https://linkedin.com/in/prijalkhadka", "_blank", "noreferrer"),
-    },
-    {
-      group: "Elsewhere",
-      title: "Résumé (PDF)",
-      sub: "Open latest résumé",
-      action: () => window.open(`${rootPrefix}asset/Prijal-Khadka-Resume.pdf`, "_blank", "noreferrer"),
-    },
-    {
-      group: "Actions",
-      title: "Copy email address",
-      sub: "khadkaprijal@gmail.com",
-      action: () => copyText("khadkaprijal@gmail.com", "Copied khadkaprijal@gmail.com"),
-    },
-  ];
-
-  let cmdBackdrop = null;
-  let cmdInput = null;
-  let cmdList = null;
-  let activeIndex = 0;
-  let filteredCommands = commands;
-
-  function ensurePalette() {
-    if (cmdBackdrop) return;
-    cmdBackdrop = document.createElement("div");
-    cmdBackdrop.className = "cmd-backdrop";
-    cmdBackdrop.hidden = true;
-    cmdBackdrop.setAttribute("role", "dialog");
-    cmdBackdrop.setAttribute("aria-modal", "true");
-    cmdBackdrop.setAttribute("aria-label", "Quick navigation");
-    cmdBackdrop.innerHTML = `
-      <div class="cmd-card">
-        <div class="cmd-input-row">
-          <input type="text" class="cmd-input" placeholder="Jump to project, link, or action…" autocomplete="off" />
-          <button type="button" class="cmd-esc">Esc</button>
-        </div>
-        <div class="cmd-list" role="listbox"></div>
-      </div>
-    `;
-    document.body.appendChild(cmdBackdrop);
-    cmdInput = cmdBackdrop.querySelector(".cmd-input");
-    cmdList = cmdBackdrop.querySelector(".cmd-list");
-
-    cmdBackdrop.addEventListener("click", (e) => {
-      if (e.target === cmdBackdrop) closePalette();
-    });
-    cmdBackdrop.querySelector(".cmd-esc").addEventListener("click", closePalette);
-
-    cmdInput.addEventListener("input", () => {
-      const q = cmdInput.value.trim().toLowerCase();
-      filteredCommands = q
-        ? commands.filter(
-            (c) =>
-              c.title.toLowerCase().includes(q) ||
-              c.sub.toLowerCase().includes(q) ||
-              c.group.toLowerCase().includes(q)
-          )
-        : commands;
-      activeIndex = 0;
-      renderCommands();
-    });
-
-    cmdInput.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        if (filteredCommands.length) {
-          activeIndex = (activeIndex + 1) % filteredCommands.length;
-          renderCommands();
-        }
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        if (filteredCommands.length) {
-          activeIndex = (activeIndex - 1 + filteredCommands.length) % filteredCommands.length;
-          renderCommands();
-        }
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const item = filteredCommands[activeIndex];
-        if (item) {
-          closePalette();
-          item.action();
-        }
-      } else if (e.key === "Escape") {
-        closePalette();
-      }
+  /* 6. ABOUT PAGE: scroll button + experience reveal */
+  const scrollBtn = document.querySelector(".pill--scroll");
+  if (scrollBtn) {
+    scrollBtn.addEventListener("click", () => {
+      document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
     });
   }
 
-  function renderCommands() {
-    if (!cmdList) return;
-    if (!filteredCommands.length) {
-      cmdList.innerHTML = `<div class="cmd-empty">No matching results</div>`;
-      return;
+  const expItems = [...document.querySelectorAll(".exp__item")];
+  if (expItems.length) {
+    if ("IntersectionObserver" in window && scroller) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { root: scroller, threshold: 0.15 }
+      );
+      expItems.forEach((el) => io.observe(el));
+    } else {
+      expItems.forEach((el) => el.classList.add("is-in"));
     }
+  }
 
-    let html = "";
-    let lastGroup = "";
-    filteredCommands.forEach((cmd, idx) => {
-      if (cmd.group !== lastGroup) {
-        html += `<div class="cmd-group-label">${cmd.group}</div>`;
-        lastGroup = cmd.group;
+  /* 7. Copy buttons on project pages */
+  document.querySelectorAll(".code-bar button").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.closest(".code-bar")?.querySelector("code")?.textContent?.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        /* fallback ignored */
       }
-      html += `
-        <button type="button" class="cmd-row" data-idx="${idx}" data-active="${idx === activeIndex}" role="option">
-          <span class="cmd-row-title">${cmd.title}</span>
-          <span class="cmd-row-sub">${cmd.sub}</span>
-        </button>
-      `;
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => (btn.textContent = prev), 1600);
     });
-    cmdList.innerHTML = html;
-
-    cmdList.querySelectorAll(".cmd-row").forEach((row) => {
-      row.addEventListener("mouseenter", () => {
-        activeIndex = Number(row.dataset.idx);
-        cmdList.querySelectorAll(".cmd-row").forEach((r, i) => {
-          r.dataset.active = String(i === activeIndex);
-        });
-      });
-      row.addEventListener("click", () => {
-        const item = filteredCommands[Number(row.dataset.idx)];
-        closePalette();
-        if (item) item.action();
-      });
-    });
-  }
-
-  function openPalette() {
-    ensurePalette();
-    cmdBackdrop.hidden = false;
-    cmdInput.value = "";
-    filteredCommands = commands;
-    activeIndex = 0;
-    renderCommands();
-    requestAnimationFrame(() => cmdInput.focus());
-  }
-
-  function closePalette() {
-    if (!cmdBackdrop) return;
-    cmdBackdrop.hidden = true;
-  }
-
-  document.querySelectorAll(".cmd-hint-btn").forEach((btn) => {
-    btn.addEventListener("click", openPalette);
   });
 
-  document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+  /* 8. CONTACT PAGE: Interactive iMessage Composer */
+  const composer = document.querySelector(".composer");
+  const threadBody = document.querySelector(".thread__body");
+  if (composer && threadBody) {
+    const textarea = composer.querySelector("textarea");
+    const syncText = () => {
+      composer.classList.toggle("has-text", textarea.value.trim().length > 0);
+      textarea.style.height = "auto";
+      textarea.style.height = `${Math.min(90, textarea.scrollHeight)}px`;
+    };
+    textarea.addEventListener("input", syncText);
+    textarea.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        composer.requestSubmit();
+      }
+    });
+
+    composer.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (cmdBackdrop && !cmdBackdrop.hidden) closePalette();
-      else openPalette();
-    } else if (e.key === "Escape" && cmdBackdrop && !cmdBackdrop.hidden) {
-      closePalette();
-    }
-  });
+      const text = textarea.value.trim();
+      if (!text) return;
+
+      const meGroup = document.createElement("div");
+      meGroup.className = "msg-group msg-group--me";
+      const meBubble = document.createElement("p");
+      meBubble.className = "msg has-tail pop-in";
+      meBubble.textContent = text;
+      const status = document.createElement("span");
+      status.className = "msg-status";
+      status.textContent = "Delivered";
+      meGroup.append(meBubble, status);
+      threadBody.appendChild(meGroup);
+
+      textarea.value = "";
+      syncText();
+      threadBody.scrollTop = threadBody.scrollHeight;
+
+      const typingGroup = document.createElement("div");
+      typingGroup.className = "msg-group";
+      typingGroup.innerHTML = `<div class="msg typing has-tail pop-in"><i></i><i></i><i></i></div>`;
+      setTimeout(() => {
+        threadBody.appendChild(typingGroup);
+        threadBody.scrollTop = threadBody.scrollHeight;
+      }, 350);
+
+      setTimeout(() => {
+        typingGroup.remove();
+        const replyGroup = document.createElement("div");
+        replyGroup.className = "msg-group";
+        const mailHref = `mailto:khadkaprijal@gmail.com?subject=${encodeURIComponent("Hello from prijalkhadka.com")}&body=${encodeURIComponent(text)}`;
+        replyGroup.innerHTML = `
+          <p class="msg pop-in">Thanks for reaching out!</p>
+          <p class="msg has-tail pop-in">Since this is a static site, tap <a href="${mailHref}">open in Mail ↗</a> to send it straight to <strong>khadkaprijal@gmail.com</strong>.</p>
+        `;
+        threadBody.appendChild(replyGroup);
+        threadBody.scrollTop = threadBody.scrollHeight;
+      }, 1250);
+    });
+  }
 })();

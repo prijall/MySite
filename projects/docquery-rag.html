@@ -1,266 +1,159 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#FDFDFC" />
     <title>DocQuery RAG — Prijal Khadka</title>
-    <meta
-      name="description"
-      content="DocQuery RAG: privacy-first document question answering for PDF, DOCX, and HTML files using 100% local Ollama LLMs, ChromaDB, and FastAPI."
-    />
-
+    <meta name="description" content="DocQuery RAG: privacy-first 100% local document question answering with Ollama, ChromaDB, FastAPI, and Docker." />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../style.css" />
     <script src="../script.js" defer></script>
   </head>
-
   <body>
-    <div class="top-veil" aria-hidden="true"></div>
+    <div class="card">
+      <canvas class="bg-fluid" aria-hidden="true"></canvas>
+      <canvas class="bg-pixels" aria-hidden="true"></canvas>
 
-    <header class="fixed-header">
-      <div class="fixed-header-inner">
-        <div class="header-row">
-          <div class="header-left">
-            <a class="header-name" href="../index.html">Prijal Khadka</a>
-          </div>
-          <div class="header-right">
-            <time id="header-date-text" class="header-date tnum" title="Local date">Today</time>
-          </div>
-        </div>
-        <div class="header-rule"></div>
-      </div>
-    </header>
+      <div class="scroller project">
+        <header class="topbar">
+          <nav class="nav" aria-label="Main">
+            <a class="nav__logo" href="../index.html" aria-label="Prijal Khadka, home"><span class="pk-logo">pk.</span></a>
+            <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
+            <div class="nav__items" id="nav-items">
+              <a class="nav__item" href="../index.html"><small>1</small><span class="sr-only">Home</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span><span class="roll__b"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span></span></a>
+              <a class="nav__item" href="../about.html"><small>2</small><span class="sr-only">About</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span><span class="roll__b"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span></span></a>
+              <a class="nav__item" href="../works.html" aria-current="page"><small>3</small><span class="sr-only">Works</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span><span class="roll__b"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span></span></a>
+              <a class="nav__item" href="../contact.html"><small>4</small><span class="sr-only">Contacts</span><span class="roll" aria-hidden="true"><span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span><span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span></span></a>
+            </div>
+          </nav>
 
-    <main class="site-shell">
-      <nav class="left-rail" data-collapsed="false" aria-label="Back to home">
-        <a style="display: inline-flex; align-items: center; gap: 0.28rem" href="../index.html">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M9.6 3.8L5.4 8L9.6 12.2"
-              stroke="currentColor"
-              stroke-width="1.35"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-          <span class="left-rail-label">Index</span>
-        </a>
-      </nav>
-
-      <article class="article">
-        <header class="article-header" id="article-top">
-          <div class="article-title-group">
-            <h1>DocQuery RAG</h1>
-            <button
-              type="button"
-              class="heart-btn"
-              data-project="docquery-rag"
-              data-label="DocQuery RAG"
-              data-liked="false"
-              data-pop="false"
-              aria-label="Like DocQuery RAG"
-              aria-pressed="false"
-              title="Like DocQuery RAG"
-            >
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 13.7C8 13.7 2.2 10.1 2.2 5.9C2.2 3.9 3.7 2.5 5.4 2.5C6.5 2.5 7.4 3.1 8 4.0C8.6 3.1 9.5 2.5 10.6 2.5C12.3 2.5 13.8 3.9 13.8 5.9C13.8 10.1 8 13.7 8 13.7Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.35"
-                  stroke-linejoin="round"
-                ></path>
-              </svg>
-            </button>
+          <div class="actions">
+            <span class="pill pill--clock" data-clock>Mon 21 Dec, 14:51</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">
+              <span>Contact Me</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z" /></svg>
+            </a>
           </div>
-          <time class="article-date tnum">2026 · Private Retrieval</time>
         </header>
 
-        <div class="article-meta-strip">
-          <span>Role: <strong>Creator &amp; Backend Engineer</strong></span>
-          <span>Stack: <strong>Python, FastAPI, Streamlit, Ollama, LangChain, ChromaDB, SQLite, Docker</strong></span>
-        </div>
-
-        <div class="article-action-bar" aria-label="Project links">
-          <a
-            href="https://github.com/prijall/DocQuery-RAG_System"
-            target="_blank"
-            rel="noreferrer"
-            class="action-pill action-pill-primary"
-          >
-            <span>GitHub</span>
-            <span class="action-arrow" aria-hidden="true">↗</span>
-          </a>
-          <button
-            type="button"
-            class="action-pill"
-            data-copy-text="https://github.com/prijall/DocQuery-RAG_System"
-            data-copy-label="Repository URL copied"
-          >
-            <span>Copy repo URL</span>
-          </button>
-        </div>
-
-        <div class="metrics-grid" aria-label="System highlights">
-          <div class="metric-cell">
-            <div class="metric-value tnum">100%</div>
-            <div class="metric-label">local inference</div>
+        <main>
+          <div class="project-head reveal">
+            <h1>DocQuery RAG</h1>
+            <p>Privacy-first local document question answering</p>
           </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">3 formats</div>
-            <div class="metric-label">PDF, DOCX, HTML</div>
+
+          <div class="browser-wrap reveal" style="--rd: 0.08s">
+            <section class="browser" aria-label="DocQuery RAG case study">
+              <div class="chrome">
+                <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="chrome__tabs" role="tablist" aria-label="Switch project">
+                  <a class="tab" href="stock-agent.html"><span class="tab__dot" style="background: #2563eb"></span><span>Stock-Agent MLOps</span></a>
+                  <a class="tab is-active" href="docquery-rag.html" aria-current="page"><span class="tab__dot" style="background: #10b981"></span><span>DocQuery RAG</span></a>
+                  <a class="tab" href="gpt-from-scratch.html"><span class="tab__dot" style="background: #7c3aed"></span><span>GPT From Scratch</span></a>
+                  <a class="tab" href="yolo-first-principles.html"><span class="tab__dot" style="background: #f97316"></span><span>YOLO First Principles</span></a>
+                </div>
+                <div class="chrome__bar">
+                  <div class="chrome__nav" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
+                  <div class="chrome__url">
+                    <span>🔒</span>
+                    <span>github.com/prijall/DocQuery-RAG_System</span>
+                  </div>
+                  <a class="chrome__ext" href="https://github.com/prijall/DocQuery-RAG_System" target="_blank" rel="noopener">Open GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="browser__body">
+                <div class="doc">
+                  <div class="doc__intro">
+                    <span class="tag"><small>01</small> Private Retrieval</span>
+                    <h2>100% local semantic search and grounded Q&amp;A over sensitive documents.</h2>
+                    <ul class="meta">
+                      <li><span>Role</span>Creator &amp; Backend Engineer</li>
+                      <li><span>Year</span>2026</li>
+                      <li><span>Formats</span>PDF, DOCX, HTML</li>
+                      <li><span>Stack</span>Python, FastAPI, Streamlit, Ollama, LangChain, ChromaDB, SQLite, Docker</li>
+                    </ul>
+                    <p>
+                      DocQuery RAG keeps every stage of document Q&amp;A—parsing, HuggingFace embeddings,
+                      ChromaDB vector indexing, and Ollama LLM generation—completely inside local Docker
+                      containers with zero external API calls.
+                    </p>
+                    <div class="doc__actions">
+                      <a class="pill pill--dark" href="https://github.com/prijall/DocQuery-RAG_System" target="_blank" rel="noopener">View on GitHub ↗</a>
+                      <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                    </div>
+                  </div>
+
+                  <div class="doc__row">
+                    <div class="doc__title">
+                      <span class="tag"><small>02</small> Pipeline</span>
+                      <h3>Clean separation between API, retrieval, and chat state</h3>
+                    </div>
+                    <div class="doc__copy">
+                      <p>
+                        FastAPI isolates ingestion and retrieval endpoints from the Streamlit interface, while
+                        SQLite persists multi-turn chat history locally so follow-up questions remain grounded.
+                      </p>
+                      <ul class="doc__bullets">
+                        <li>Multi-format ingestion for PDF, DOCX, and HTML with semantic chunking.</li>
+                        <li>Local HuggingFace embeddings stored in ChromaDB for fast vector retrieval.</li>
+                        <li>Containerized with Docker for repeatable one-command local execution.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="code-bar">
+                    <code>git clone https://github.com/prijall/DocQuery-RAG_System.git &amp;&amp; docker compose up</code>
+                    <button type="button">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">ChromaDB</div>
-            <div class="metric-label">semantic retrieval</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value tnum">SQLite</div>
-            <div class="metric-label">persistent chat state</div>
-          </div>
-        </div>
 
-        <p>
-          Uploading internal manuals, contracts, or private research notes to third-party LLM APIs is
-          often a non-starter. DocQuery RAG solves this by keeping the entire ingestion, embedding,
-          retrieval, and generation pipeline running locally inside Docker with zero external data egress.<sup><a href="#fn-1" class="fn-ref">1</a></sup>
-        </p>
-
-        <section>
-          <h2 id="retrieval-pipeline" class="article-section-heading">Ingestion &amp; semantic retrieval pipeline</h2>
-          <p>
-            Documents in PDF, DOCX, and HTML formats are parsed, split into semantically coherent chunks,
-            and embedded locally using HuggingFace embedding models. Vectors are indexed in ChromaDB
-            while FastAPI exposes clean endpoints for indexing, querying, and session management.
-          </p>
-
-          <figure>
-            <div class="demo-frame">
-              <svg class="arch-svg" viewBox="0 0 520 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DocQuery RAG pipeline diagram">
-                <rect x="8" y="34" width="106" height="58" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="61" y="59" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Documents</text>
-                <text x="61" y="75" text-anchor="middle" fill="#777774" font-size="9.5">PDF · DOCX · HTML</text>
-
-                <path d="M114 63 H142" stroke="#B8B8B3" stroke-width="1.2"/>
-                <path d="M137 59 L143 63 L137 67" stroke="#B8B8B3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <rect x="145" y="34" width="114" height="58" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="202" y="59" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">ChromaDB</text>
-                <text x="202" y="75" text-anchor="middle" fill="#777774" font-size="9.5">HF Embeddings</text>
-
-                <path d="M259 63 H287" stroke="#B8B8B3" stroke-width="1.2"/>
-                <path d="M282 59 L288 63 L282 67" stroke="#B8B8B3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <rect x="290" y="34" width="108" height="58" rx="8" fill="#FDFDFC" stroke="#111111" stroke-width="1"/>
-                <text x="344" y="59" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">Ollama LLM</text>
-                <text x="344" y="75" text-anchor="middle" fill="#666662" font-size="9.5">Grounded Q&amp;A</text>
-
-                <path d="M398 63 H424" stroke="#B8B8B3" stroke-width="1.2"/>
-                <path d="M419 59 L425 63 L419 67" stroke="#B8B8B3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <rect x="427" y="34" width="85" height="58" rx="8" fill="#FDFDFC" stroke="#E2E2DE" stroke-width="1"/>
-                <text x="469.5" y="59" text-anchor="middle" fill="#111111" font-size="11" font-weight="500">SQLite</text>
-                <text x="469.5" y="75" text-anchor="middle" fill="#777774" font-size="9.5">Chat History</text>
-              </svg>
+          <section class="window" aria-label="More works">
+            <div class="window__bar">
+              <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>More works</span>
             </div>
-            <figcaption class="demo-caption">
-              Local-first RAG pipeline: ingestion, vector indexing, grounded generation, and persistent history.
-            </figcaption>
-          </figure>
-        </section>
+            <div class="window__frame">
+              <a class="work" href="stock-agent.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffffff;font-weight:500">Stock-Agent MLOps</div></div>
+                <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform</span></div>
+              </a>
+              <a class="work" href="gpt-from-scratch.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#3b0764,#7c3aed);color:#f5f3ff;font-weight:500">GPT From Scratch</div></div>
+                <div class="work__title"><span>GPT From Scratch</span><span>LLM Study</span></div>
+              </a>
+              <a class="work" href="yolo-first-principles.html">
+                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#9a3412,#f97316);color:#fff7ed;font-weight:500">YOLO First Principles</div></div>
+                <div class="work__title"><span>YOLO First Principles</span><span>Computer Vision</span></div>
+              </a>
+            </div>
+          </section>
+        </main>
 
-        <section>
-          <h2 id="privacy-guarantee" class="article-section-heading">Zero-egress design</h2>
-          <div class="quote-margin-wrap">
-            <p style="padding-top: 0">
-              <span class="highlight-mark">Sensitive knowledge stays on the user’s machine from ingestion through inference, with full conversation continuity.</span>
-            </p>
-            <aside class="margin-aside" aria-hidden="true">
-              <svg width="10" height="36" viewBox="0 0 10 36" fill="none">
-                <path d="M1 2 H7 V34 H1" stroke="rgba(17,17,17,0.55)" stroke-width="1"></path>
-              </svg>
-              <span>privacy by default</span>
-            </aside>
+        <footer class="footer">
+          <div class="footer__status">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">Contact Me ↗</a>
           </div>
-          <p>
-            Separating the FastAPI backend from the Streamlit UI keeps retrieval logic cleanly testable
-            and ready for other clients. SQLite persists multi-turn chat sessions locally so follow-up
-            questions stay context-aware across restarts.
-          </p>
-        </section>
-
-        <section>
-          <h2 id="running-locally" class="article-section-heading">Implementation highlights &amp; usage</h2>
-          <ul class="article-bullets">
-            <li>Multi-format ingestion supporting PDF, DOCX, and HTML uploads with clean chunking via LangChain.</li>
-            <li>Local HuggingFace sentence embeddings stored in ChromaDB for fast semantic context lookup.</li>
-            <li>100% local generation through Ollama models with FastAPI backend services and Streamlit interface.</li>
-            <li>Containerized with Docker for repeatable one-command local deployment.</li>
+          <p class="footer__copy">Copyright © 2026 by Prijal Khadka.</p>
+          <ul class="footer__links">
+            <li><a href="https://linkedin.com/in/prijalkhadka" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/prijall" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:khadkaprijal@gmail.com">Email</a></li>
+            <li><a href="../asset/Prijal-Khadka-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
           </ul>
-
-          <div class="code-pill" aria-label="Clone and run DocQuery RAG">
-            <div class="code-pill-left">
-              <span class="code-prompt">&gt;_</span>
-              <code>git clone https://github.com/prijall/DocQuery-RAG_System.git &amp;&amp; docker compose up</code>
-            </div>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </section>
-
-        <div class="article-nav-row">
-          <a class="calm-link" href="stock-agent.html"><span class="calm-note">← Prev: </span><span class="calm-title">Stock-Agent MLOps</span></a>
-          <a class="calm-link" href="gpt-from-scratch.html"><span class="calm-note">Next: </span><span class="calm-title">GPT From Scratch →</span></a>
-        </div>
-
-        <footer class="footnotes" aria-label="Footnotes">
-          <div id="fn-1" class="footnote-item">
-            <span class="footnote-num">1</span>
-            <span>Requires a local Ollama runtime with your preferred open-weights model pulled before querying. <a href="#article-top" aria-label="Back to top" style="color: var(--ink)">↩</a></span>
-          </div>
         </footer>
-      </article>
-
-      <div class="en-float" data-on="false">
-        <div class="en-island" data-open="false">
-          <div class="en-toc-panel">
-            <div class="en-toc-inner">
-              <ul class="en-toc-list" role="menu">
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="retrieval-pipeline" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Ingestion &amp; semantic retrieval pipeline</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="privacy-guarantee" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Zero-egress design</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <button type="button" role="menuitem" class="en-toc-link" data-target="running-locally" data-active="false">
-                    <span class="en-toc-check" aria-hidden="true"></span>
-                    <span>Implementation highlights &amp; usage</span>
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <button type="button" class="en-trigger" aria-expanded="false" aria-label="Contents. DocQuery RAG">
-            <svg class="en-ring-svg" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="5.5" stroke="rgba(17, 17, 17, 0.16)" stroke-width="1.65"></circle>
-              <circle class="en-ring-progress" cx="7" cy="7" r="5.5" stroke="#111111" stroke-width="1.65" stroke-linecap="round"></circle>
-            </svg>
-            <span class="en-label-morph">DocQuery RAG</span>
-          </button>
-        </div>
       </div>
-    </main>
+    </div>
   </body>
 </html>

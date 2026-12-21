@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Works — Prijal Khadka</title>
+    <meta name="description" content="Selected AI engineering, MLOps, RAG, and deep-learning projects by Prijal Khadka." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="card">
+      <canvas class="bg-fluid" aria-hidden="true"></canvas>
+      <canvas class="bg-pixels" aria-hidden="true"></canvas>
+
+      <div class="scroller works">
+        <header class="topbar">
+          <nav class="nav" aria-label="Main">
+            <a class="nav__logo" href="index.html" aria-label="Prijal Khadka, home">
+              <span class="pk-logo">pk.</span>
+            </a>
+            <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items">
+              <span></span><span></span>
+            </button>
+            <div class="nav__items" id="nav-items">
+              <a class="nav__item" href="index.html">
+                <small>1</small><span class="sr-only">Home</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span>
+                  <span class="roll__b"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span>
+                </span>
+              </a>
+              <a class="nav__item" href="about.html">
+                <small>2</small><span class="sr-only">About</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span>
+                  <span class="roll__b"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span>
+                </span>
+              </a>
+              <a class="nav__item" href="works.html" aria-current="page">
+                <small>3</small><span class="sr-only">Works</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span>
+                  <span class="roll__b"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">s</span></span>
+                </span>
+              </a>
+              <a class="nav__item" href="contact.html">
+                <small>4</small><span class="sr-only">Contacts</span>
+                <span class="roll" aria-hidden="true">
+                  <span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span>
+                  <span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span></span>
+                </span>
+              </a>
+            </div>
+          </nav>
+
+          <div class="actions">
+            <span class="pill pill--clock" data-clock aria-label="Local time in Lalitpur, Nepal">Mon 21 Dec, 14:51</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">
+              <span class="sr-only">Contact Me</span>
+              <span class="roll" aria-hidden="true">
+                <span class="roll__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">M</span><span style="--i:9">e</span></span>
+                <span class="roll__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">M</span><span style="--i:9">e</span></span>
+              </span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z" />
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <main>
+          <h1 class="page-intro reveal">
+            Built on fundamentals. <span>Engineered for reliable operation.</span>
+          </h1>
+
+          <div class="works-grid">
+            <a class="work reveal" style="--rd: 0.05s" href="projects/stock-agent.html">
+              <div class="work__img">
+                <div class="work__art" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; padding: 28px">
+                  <div style="text-align: center">
+                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7">MLOps · &lt;1ms Cache</div>
+                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">Stock-Agent MLOps</div>
+                    <div style="font-size: 13px; opacity: 0.75; margin-top: 8px">PyTorch LSTM · LangGraph · Qdrant · Kubernetes</div>
+                  </div>
+                </div>
+                <span class="work__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
+                </span>
+              </div>
+              <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform · 2026</span></div>
+            </a>
+
+            <a class="work reveal" style="--rd: 0.1s" href="projects/docquery-rag.html">
+              <div class="work__img">
+                <div class="work__art" style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); color: #ecfdf5; padding: 28px">
+                  <div style="text-align: center">
+                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75">100% Local · Zero Egress</div>
+                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">DocQuery RAG</div>
+                    <div style="font-size: 13px; opacity: 0.8; margin-top: 8px">Ollama · ChromaDB · LangChain · FastAPI · Docker</div>
+                  </div>
+                </div>
+                <span class="work__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
+                </span>
+              </div>
+              <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval · 2026</span></div>
+            </a>
+
+            <a class="work reveal" style="--rd: 0.15s" href="projects/gpt-from-scratch.html">
+              <div class="work__img">
+                <div class="work__art" style="background: linear-gradient(135deg, #3b0764 0%, #7c3aed 100%); color: #f5f3ff; padding: 28px">
+                  <div style="text-align: center">
+                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75">First Principles · PyTorch</div>
+                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">GPT From Scratch</div>
+                    <div style="font-size: 13px; opacity: 0.8; margin-top: 8px">Masked Self-Attention · Decoder-Only Transformer</div>
+                  </div>
+                </div>
+                <span class="work__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
+                </span>
+              </div>
+              <div class="work__title"><span>GPT From Scratch</span><span>LLM Study · 2025</span></div>
+            </a>
+
+            <a class="work reveal" style="--rd: 0.2s" href="projects/yolo-first-principles.html">
+              <div class="work__img">
+                <div class="work__art" style="background: linear-gradient(135deg, #9a3412 0%, #f97316 100%); color: #fff7ed; padding: 28px">
+                  <div style="text-align: center">
+                    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75">Paper Implementation · 7×7 Grid</div>
+                    <div style="font-size: 28px; font-weight: 500; margin-top: 8px; letter-spacing: -0.02em">YOLO First Principles</div>
+                    <div style="font-size: 13px; opacity: 0.82; margin-top: 8px">Single-Stage Detection · IoU · NMS · PyTorch</div>
+                  </div>
+                </div>
+                <span class="work__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
+                </span>
+              </div>
+              <div class="work__title"><span>YOLO From First Principles</span><span>Computer Vision · 2025</span></div>
+            </a>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <div class="footer__status">
+            <span class="pill"><span class="dot" aria-hidden="true"></span>Open to new roles</span>
+            <a class="pill pill--dark" href="mailto:khadkaprijal@gmail.com">Contact Me ↗</a>
+          </div>
+          <p class="footer__copy">Copyright © 2026 by Prijal Khadka.</p>
+          <ul class="footer__links">
+            <li><a href="https://linkedin.com/in/prijalkhadka" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/prijall" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:khadkaprijal@gmail.com">Email</a></li>
+            <li><a href="asset/Prijal-Khadka-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          </ul>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
