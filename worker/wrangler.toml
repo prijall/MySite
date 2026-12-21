@@ -1,0 +1,21 @@
+name = "prijal-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Workers AI: the free plan includes 10,000 Neurons a day (roughly 150 short answers),
+# with a hard cap and no overage charges on the Workers Free plan.
+[ai]
+binding = "AI"
+
+[vars]
+# Only these sites may use the assistant. Add any other domain you serve the site from.
+ALLOWED_ORIGINS = "https://prijalkhadka.com,https://www.prijalkhadka.com,http://localhost:5510"
+
+# At most 6 messages per minute per visitor (approximate, per Cloudflare location).
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60

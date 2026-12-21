@@ -457,11 +457,36 @@
       }
     });
 
-    composer.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = textarea.value.trim();
-      if (!text) return;
+    const endpoint = (composer.dataset.chatEndpoint || "").trim();
+    const history = []; // the visitor's conversation with the AI assistant
+    let busy = false;
 
+    const scrollDown = () => {
+      threadBody.scrollTop = threadBody.scrollHeight;
+    };
+
+    // Escape HTML, then turn **bold**, links and email addresses into markup.
+    const formatReply = (raw) => {
+      const esc = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return esc
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+        .replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,!?])/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+        .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.-]*\w)/g, '$1<a href="mailto:$2">$2</a>');
+    };
+
+    if (endpoint) {
+      const tag = document.querySelector(".thread__tag");
+      if (tag) tag.hidden = false;
+      const intro = threadBody.querySelectorAll(".msg-group .msg");
+      if (intro.length >= 3) {
+        intro[1].innerHTML = "I’m Prijal’s AI assistant. Ask me anything about his work, projects, experience or skills.";
+        intro[2].innerHTML =
+          'Want to reach Prijal himself? Email <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a> :)';
+      }
+    }
+
+    const addMine = (text) => {
       const meGroup = document.createElement("div");
       meGroup.className = "msg-group msg-group--me";
       const meBubble = document.createElement("p");
@@ -472,31 +497,113 @@
       status.textContent = "Delivered";
       meGroup.append(meBubble, status);
       threadBody.appendChild(meGroup);
+      scrollDown();
+    };
 
-      textarea.value = "";
-      syncText();
-      threadBody.scrollTop = threadBody.scrollHeight;
-
+    const addTyping = () => {
       const typingGroup = document.createElement("div");
       typingGroup.className = "msg-group";
       typingGroup.innerHTML = `<div class="msg typing has-tail pop-in"><i></i><i></i><i></i></div>`;
-      setTimeout(() => {
-        threadBody.appendChild(typingGroup);
-        threadBody.scrollTop = threadBody.scrollHeight;
-      }, 350);
+      threadBody.appendChild(typingGroup);
+      scrollDown();
+      return typingGroup;
+    };
 
-      setTimeout(() => {
-        typingGroup.remove();
-        const replyGroup = document.createElement("div");
-        replyGroup.className = "msg-group";
-        const mailHref = `mailto:khadkaprijal@gmail.com?subject=${encodeURIComponent("Hello from prijalkhadka.com")}&body=${encodeURIComponent(text)}`;
-        replyGroup.innerHTML = `
+    const mailReply = (text) => {
+      const replyGroup = document.createElement("div");
+      replyGroup.className = "msg-group";
+      const mailHref = `mailto:khadkaprijal@gmail.com?subject=${encodeURIComponent("Hello from prijalkhadka.com")}&body=${encodeURIComponent(text)}`;
+      replyGroup.innerHTML = `
           <p class="msg pop-in">Thanks for reaching out!</p>
-          <p class="msg has-tail pop-in">Since this is a static site, tap <a href="${mailHref}">open in Mail ↗</a> to send it straight to <strong>khadkaprijal@gmail.com</strong>.</p>
+          <p class="msg has-tail pop-in">Tap <a href="${mailHref}">open in Mail ↗</a> to send it straight to <strong>khadkaprijal@gmail.com</strong>.</p>
         `;
-        threadBody.appendChild(replyGroup);
-        threadBody.scrollTop = threadBody.scrollHeight;
-      }, 1250);
+      threadBody.appendChild(replyGroup);
+      scrollDown();
+    };
+
+    const askAssistant = async (typingGroup) => {
+      let bubble = null;
+      let answer = "";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history.slice(-8) }),
+        });
+        if (!res.ok || !res.body) {
+          const err = new Error(res.status === 429 ? "busy" : res.status === 503 ? "unavailable" : "failed");
+          err.detail = res.status === 400 ? await res.text() : "";
+          throw err;
+        }
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          answer += decoder.decode(value, { stream: true });
+          if (!answer.trim()) continue;
+          if (!bubble) {
+            typingGroup.innerHTML = "";
+            bubble = document.createElement("p");
+            bubble.className = "msg has-tail pop-in";
+            typingGroup.appendChild(bubble);
+          }
+          bubble.innerHTML = formatReply(answer.trim());
+          scrollDown();
+        }
+        answer = answer.trim();
+        if (!answer) throw new Error("failed");
+        history.push({ role: "assistant", content: answer });
+      } catch (err) {
+        history.pop(); // forget the question that got no answer
+        const messages = {
+          busy: "You’re sending messages a little fast. Give it a minute and try again.",
+          unavailable:
+            'I’ve answered all I can for today. Email Prijal at <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a> and he’ll get back to you!',
+          failed:
+            'Sorry, something went wrong on my side. You can email Prijal at <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a>.',
+        };
+        typingGroup.innerHTML = "";
+        const errBubble = document.createElement("p");
+        errBubble.className = "msg has-tail pop-in";
+        if (err.detail) errBubble.textContent = err.detail;
+        else errBubble.innerHTML = messages[err.message] || messages.failed;
+        typingGroup.appendChild(errBubble);
+        scrollDown();
+      }
+    };
+
+    composer.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = textarea.value.trim();
+      if (!text || busy) return;
+
+      addMine(text);
+      textarea.value = "";
+      syncText();
+
+      if (!endpoint) {
+        // No assistant deployed yet: keep the "open in Mail" reply.
+        let typingGroup;
+        setTimeout(() => (typingGroup = addTyping()), 350);
+        setTimeout(() => {
+          typingGroup && typingGroup.remove();
+          mailReply(text);
+        }, 1250);
+        return;
+      }
+
+      busy = true;
+      composer.classList.add("is-busy");
+      history.push({ role: "user", content: text.slice(0, 600) });
+      const typingGroup = addTyping();
+      try {
+        await askAssistant(typingGroup);
+      } finally {
+        busy = false;
+        composer.classList.remove("is-busy");
+        textarea.focus();
+      }
     });
   }
 })();

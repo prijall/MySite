@@ -2009,6 +2009,10 @@ a.pill--dark:hover svg {
   border-bottom-left-radius: 10px;
 }
 
+.thread__tag {
+  color: #8e8e93;
+}
+
 .msg-status {
   align-self: flex-end;
   margin: 2px 6px 0 0;
