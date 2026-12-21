@@ -13,7 +13,7 @@ CONTACT:
 - Email: khadkaprijal@gmail.com (best way to reach him)
 - LinkedIn: https://linkedin.com/in/prijalkhadka
 - GitHub: https://github.com/prijall
-- Resume (PDF): https://prijalkhadka.com/asset/Prijal-Khadka-Resume.pdf
+- Resume (PDF): https://prijalkhadka.com.np/asset/Prijal-Khadka-Resume.pdf
 
 EXPERIENCE:
 1. Junior AI Engineer, Abstrakt Labs, Nakhipot (June 2026 - present)
@@ -56,5 +56,5 @@ PROJECTS:
    Re-implementation of the original YOLOv1 paper (Redmon et al., 2016) in PyTorch: 7x7 grid prediction, the multi-part
    YOLO loss, IoU matching and non-maximum suppression written from scratch.
 
-THIS WEBSITE: prijalkhadka.com - his portfolio, with an About page, Works (project case studies) and this Contact page.
+THIS WEBSITE: prijalkhadka.com.np - his portfolio, with an About page, Works (project case studies) and this Contact page.
 `;

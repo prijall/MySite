@@ -9,7 +9,7 @@ binding = "AI"
 
 [vars]
 # Only these sites may use the assistant. Add any other domain you serve the site from.
-ALLOWED_ORIGINS = "https://prijalkhadka.com,https://www.prijalkhadka.com,http://localhost:5510"
+ALLOWED_ORIGINS = "https://prijalkhadka.com.np,https://www.prijalkhadka.com.np,http://localhost:5510"
 
 # At most 6 messages per minute per visitor (approximate, per Cloudflare location).
 [[ratelimits]]

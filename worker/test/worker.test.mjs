@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
-const ORIGIN = "https://prijalkhadka.com";
+const ORIGIN = "https://prijalkhadka.com.np";
 
 function sse(events) {
   const body = events.map((e) => `data: ${typeof e === "string" ? e : JSON.stringify(e)}\n\n`).join("");
@@ -135,6 +135,55 @@ await test("keeps only the last 8 messages and starts with the visitor", async (
 await test("404 for other paths", async () => {
   const req = new Request("https://x.workers.dev/", { headers: { Origin: ORIGIN } });
   assert.equal((await worker.fetch(req, makeEnv())).status, 404);
+});
+
+await test("bot check: not enforced until TURNSTILE_SECRET is set", async () => {
+  const env = makeEnv({ events: [{ response: "ok" }] });
+  assert.equal((await worker.fetch(post(ask), env)).status, 200);
+});
+
+await test("bot check: rejects missing or failed tokens, accepts verified ones", async () => {
+  const realFetch = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (url, init) => {
+    const body = JSON.parse(init.body);
+    seen.push({ url: String(url), body });
+    return Response.json({ success: body.response === "good-token" });
+  };
+  try {
+    const env = { ...makeEnv({ events: [{ response: "ok" }] }), TURNSTILE_SECRET: "test-secret" };
+    const missing = await worker.fetch(post(ask), env);
+    assert.equal(missing.status, 401);
+    assert.equal(seen.length, 0, "no Cloudflare call without a token");
+
+    const bad = await worker.fetch(post({ ...ask, turnstile: "bad-token" }), env);
+    assert.equal(bad.status, 401);
+    assert.equal(await bad.text(), "verify");
+    assert.equal(bad.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+
+    const good = await worker.fetch(post({ ...ask, turnstile: "good-token" }), env);
+    assert.equal(good.status, 200);
+    assert.equal(await good.text(), "ok");
+    assert.match(seen[1].url, /turnstile\/v0\/siteverify$/);
+    assert.equal(seen[1].body.secret, "test-secret");
+    assert.equal(env.calls.length, 1, "model only runs after a passed check");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+await test("bot check: fails closed when Cloudflare can't be reached", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    throw new Error("network down");
+  };
+  try {
+    const env = { ...makeEnv(), TURNSTILE_SECRET: "test-secret" };
+    assert.equal((await worker.fetch(post({ ...ask, turnstile: "t" }), env)).status, 401);
+    assert.equal(env.calls.length, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
 
 console.log(`\n${passed} tests passed`);

@@ -1,5 +1,6 @@
-// Portfolio chat assistant for prijalkhadka.com, running on Cloudflare Workers AI.
-// POST /chat  { messages: [{ role: "user" | "assistant", content: string }, ...] }
+// Portfolio chat assistant for prijalkhadka.com.np, running on Cloudflare Workers AI.
+// POST /chat  { messages: [{ role: "user" | "assistant", content: string }, ...], turnstile: "<token>" }
+// When the TURNSTILE_SECRET secret is set, every request needs a fresh Cloudflare Turnstile token (bot check).
 // Replies with a plain-text stream (text/plain), so the page can show the answer as it arrives.
 
 import { PROFILE } from "./profile.js";
@@ -49,11 +50,21 @@ export default {
       if (!success) return text("Too many messages. Please wait a minute and try again.", 429, cors);
     }
 
+    let body;
     let messages;
     try {
-      messages = cleanMessages((await request.json())?.messages);
+      body = await request.json();
+      messages = cleanMessages(body?.messages);
     } catch (err) {
       return text(err instanceof BadInput ? err.message : "Invalid request.", 400, cors);
+    }
+
+    // Bot check: only enforced once the TURNSTILE_SECRET secret has been added.
+    if (env.TURNSTILE_SECRET) {
+      const ip = request.headers.get("CF-Connecting-IP") || "";
+      if (!(await passedTurnstile(body?.turnstile, ip, env.TURNSTILE_SECRET))) {
+        return text("verify", 401, cors);
+      }
     }
 
     let upstream;
@@ -77,6 +88,25 @@ export default {
 };
 
 class BadInput extends Error {}
+
+// Asks Cloudflare whether this Turnstile token is genuine, unused and recent (tokens last 5 minutes, single use).
+async function passedTurnstile(token, ip, secret) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret, response: token, remoteip: ip || undefined }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const result = await res.json();
+    if (!result.success) console.log("Turnstile rejected:", (result["error-codes"] || []).join(","));
+    return result.success === true;
+  } catch (err) {
+    console.error("Turnstile check failed:", err && err.message);
+    return false;
+  }
+}
 
 function cleanMessages(raw) {
   if (!Array.isArray(raw) || raw.length === 0) throw new BadInput("No messages.");

@@ -103,8 +103,10 @@
                 </div>
               </div>
 
-              <!-- data-chat-endpoint: the deployed Worker URL ending in /chat. Leave empty to keep the "open in Mail" reply. -->
-              <form class="composer" autocomplete="on" data-chat-endpoint="https://prijal-chat.prijalkhadka.workers.dev/chat">
+              <!-- data-chat-endpoint: the deployed Worker URL ending in /chat. Leave empty to keep the "open in Mail" reply.
+                   data-turnstile-sitekey: the Cloudflare Turnstile site key (public). Leave empty to skip the bot check. -->
+              <div class="chat-check" aria-live="polite"></div>
+              <form class="composer" autocomplete="on" data-chat-endpoint="https://prijal-chat.prijalkhadka.workers.dev/chat" data-turnstile-sitekey="">
                 <span class="composer__add" aria-hidden="true">
                   <svg viewBox="0 0 14 14" width="14" height="14">
                     <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />

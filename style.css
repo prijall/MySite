@@ -2082,6 +2082,20 @@ a.pill--dark:hover svg {
   }
 }
 
+/* Cloudflare Turnstile bot check: invisible unless Cloudflare asks the visitor to tick a box */
+.chat-check {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 76px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.chat-check > * {
+  pointer-events: auto;
+}
+
 .composer {
   position: absolute;
   z-index: 2;

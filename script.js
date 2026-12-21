@@ -458,6 +458,7 @@
     });
 
     const endpoint = (composer.dataset.chatEndpoint || "").trim();
+    const sitekey = (composer.dataset.turnstileSitekey || "").trim();
     const history = []; // the visitor's conversation with the AI assistant
     let busy = false;
 
@@ -486,6 +487,83 @@
       }
     }
 
+    // Cloudflare Turnstile bot check. Runs invisibly in the background; a checkbox only shows
+    // if Cloudflare wants the visitor to confirm. Each token is single use and lasts 5 minutes,
+    // so the next one is fetched in advance right after each message.
+    const botCheck = (() => {
+      if (!endpoint || !sitekey) return null;
+      const box = document.querySelector(".chat-check");
+      let widget = null;
+      let token = null;
+      let tokenAt = 0;
+      let running = false;
+      let waiters = [];
+      const settle = (fn) => {
+        const list = waiters;
+        waiters = [];
+        list.forEach(fn);
+      };
+      const run = () => {
+        if (widget === null || running) return;
+        running = true;
+        window.turnstile.reset(widget);
+        window.turnstile.execute(widget);
+      };
+      const ready = new Promise((resolve, reject) => {
+        window.onChatTurnstileLoad = () => {
+          widget = window.turnstile.render(box, {
+            sitekey,
+            execution: "execute",
+            appearance: "interaction-only",
+            theme: "light",
+            action: "chat",
+            callback: (t) => {
+              running = false;
+              token = t;
+              tokenAt = Date.now();
+              settle((w) => w.resolve());
+            },
+            "expired-callback": () => {
+              token = null;
+            },
+            "error-callback": () => {
+              running = false;
+              settle((w) => w.reject(new Error("verify")));
+              return true;
+            },
+          });
+          resolve();
+          run();
+        };
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onChatTurnstileLoad";
+        script.async = true;
+        script.onerror = () => reject(new Error("verify"));
+        document.head.appendChild(script);
+      });
+      ready.catch(() => {});
+      return {
+        async take() {
+          await ready;
+          if (!token || Date.now() - tokenAt > 270000) {
+            token = null;
+            const wait = new Promise((resolve, reject) => {
+              waiters.push({ resolve, reject });
+              setTimeout(() => reject(new Error("verify")), 60000);
+            });
+            run();
+            await wait;
+          }
+          const t = token;
+          token = null;
+          return t;
+        },
+        refill() {
+          ready.then(run, () => {});
+        },
+      };
+    })();
+
     const addMine = (text) => {
       const meGroup = document.createElement("div");
       meGroup.className = "msg-group msg-group--me";
@@ -512,7 +590,7 @@
     const mailReply = (text) => {
       const replyGroup = document.createElement("div");
       replyGroup.className = "msg-group";
-      const mailHref = `mailto:khadkaprijal@gmail.com?subject=${encodeURIComponent("Hello from prijalkhadka.com")}&body=${encodeURIComponent(text)}`;
+      const mailHref = `mailto:khadkaprijal@gmail.com?subject=${encodeURIComponent("Hello from prijalkhadka.com.np")}&body=${encodeURIComponent(text)}`;
       replyGroup.innerHTML = `
           <p class="msg pop-in">Thanks for reaching out!</p>
           <p class="msg has-tail pop-in">Tap <a href="${mailHref}">open in Mail ↗</a> to send it straight to <strong>khadkaprijal@gmail.com</strong>.</p>
@@ -525,13 +603,20 @@
       let bubble = null;
       let answer = "";
       try {
+        const payload = { messages: history.slice(-8) };
+        if (botCheck) {
+          payload.turnstile = await botCheck.take();
+          botCheck.refill(); // get the next message's token ready in the background
+        }
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.slice(-8) }),
+          body: JSON.stringify(payload),
         });
         if (!res.ok || !res.body) {
-          const err = new Error(res.status === 429 ? "busy" : res.status === 503 ? "unavailable" : "failed");
+          const err = new Error(
+            res.status === 429 ? "busy" : res.status === 503 ? "unavailable" : res.status === 401 ? "verify" : "failed"
+          );
           err.detail = res.status === 400 ? await res.text() : "";
           throw err;
         }
@@ -560,6 +645,8 @@
           busy: "You’re sending messages a little fast. Give it a minute and try again.",
           unavailable:
             'I’ve answered all I can for today. Email Prijal at <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a> and he’ll get back to you!',
+          verify:
+            'I couldn’t confirm you’re not a bot, so please try again. If it keeps happening, email Prijal at <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a>.',
           failed:
             'Sorry, something went wrong on my side. You can email Prijal at <a href="mailto:khadkaprijal@gmail.com">khadkaprijal@gmail.com</a>.',
         };
