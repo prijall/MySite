@@ -85,7 +85,7 @@
 
             <section class="thread reveal" style="--rd: 0.1s" aria-label="Message Prijal">
               <div class="thread__head">
-                <img src="asset/avatar-sm.png" width="48" height="48" alt="Prijal Khadka" />
+                <img src="asset/avatar-cutout.png" width="53" height="56" alt="Prijal Khadka" />
                 <p class="thread__name">
                   Prijal
                   <svg viewBox="0 0 4 7" width="4" height="7" aria-hidden="true">
@@ -110,8 +110,13 @@
                   </svg>
                 </span>
                 <label class="composer__field">
-                  <span class="sr-only">Your message</span>
+                  <span class="sr-only">Your message, including your email address</span>
                   <textarea name="message" rows="1" placeholder="iMessage" enterkeyhint="send" required></textarea>
+                  <span class="composer__mic" aria-hidden="true">
+                    <svg viewBox="0 0 12 16" width="12" height="16">
+                      <path fill="currentColor" d="M6 10.5A2.75 2.75 0 0 0 8.75 7.75v-5a2.75 2.75 0 1 0-5.5 0v5A2.75 2.75 0 0 0 6 10.5Zm4.6-3.35a.6.6 0 0 0-.6.6 4 4 0 0 1-8 0 .6.6 0 1 0-1.2 0 5.2 5.2 0 0 0 4.6 5.17v1.88H3.6a.6.6 0 1 0 0 1.2h4.8a.6.6 0 1 0 0-1.2H6.6v-1.88a5.2 5.2 0 0 0 4.6-5.17.6.6 0 0 0-.6-.6Z" />
+                    </svg>
+                  </span>
                   <button class="composer__send" type="submit" aria-label="Send">
                     <svg viewBox="0 0 14 14" width="14" height="14">
                       <path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
