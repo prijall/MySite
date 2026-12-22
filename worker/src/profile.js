@@ -40,21 +40,21 @@ PROJECTS:
 1. Stock-Agent MLOps (2026) - https://github.com/prijall/Stock-Agent-MLOps-Project
    Role: sole architect and ML systems engineer.
    A production-grade, end-to-end system for stock prediction and analysis. PyTorch LSTM forecasting with transfer learning
-   across related series (cuts training cost), LangGraph multi-agent analysis with Ollama, sub-millisecond (<1ms) repeat
-   inference through a Redis + Qdrant semantic cache, MLflow experiment tracking, Prometheus + Grafana monitoring,
+   across related series (cuts training cost), LangGraph multi-agent analysis with Ollama, a Redis forecast cache
+   and a Qdrant semantic cache (both 24 hours) so repeat questions skip the model and agents, MLflow experiment tracking, Prometheus + Grafana monitoring,
    Docker, Kubernetes auto-healing and GitHub Actions. FastAPI + Streamlit front end.
 2. DocQuery RAG (2026) - https://github.com/prijall/DocQuery-RAG_System
    Role: creator and backend engineer.
    Privacy-first document Q&A that runs 100% locally: parses PDF, DOCX and HTML, embeds with Hugging Face models,
    indexes in ChromaDB, answers with a local Ollama LLM via LangChain, keeps chat history in SQLite. FastAPI backend,
-   Streamlit UI, all in Docker with zero external API calls.
+   Streamlit UI. The app and database run in Docker, and Ollama runs beside them on the same computer.
 3. GPT From Scratch (2025) - https://github.com/prijall/DeepLearning
    A decoder-only GPT written by hand in PyTorch (no transformer libraries): token and positional embeddings, causal
    (masked) multi-head self-attention, residual blocks, layer norm, AdamW training loop and autoregressive sampling,
    trained on a tiny dataset to learn how LLMs work.
 4. YOLO From First Principles (2025) - https://github.com/prijall/Paper-Implementations
    Re-implementation of the original YOLOv1 paper (Redmon et al., 2016) in PyTorch: 7x7 grid prediction, the multi-part
-   YOLO loss, IoU matching and non-maximum suppression written from scratch.
+   YOLO loss and IoU matching written from scratch.
 
 THIS WEBSITE: prijalkhadka.com.np - his portfolio, with a Home page (about him, experience, skills and résumé), Works (project case studies) and this Contact page.
 `;

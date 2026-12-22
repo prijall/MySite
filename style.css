@@ -1266,17 +1266,6 @@ a.pill--dark:hover svg {
   color: #ffffff;
 }
 
-.cite {
-  display: inline-block;
-  margin: 6px 4px 0 0;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #ffffff;
-  font-size: 9px;
-  color: #6b5e4b;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
-}
-
 .chat__input {
   display: flex;
   align-items: center;
