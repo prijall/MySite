@@ -290,13 +290,6 @@ main {
   letter-spacing: var(--track-small);
 }
 
-.nav__item small {
-  font-size: 0.625rem;
-  letter-spacing: 0;
-  color: var(--ink-60);
-  font-variant-numeric: tabular-nums;
-}
-
 .nav__item:hover,
 .nav__item[aria-current="page"] {
   background: var(--chip);
