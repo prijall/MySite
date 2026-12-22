@@ -12,10 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222f" />
-    <link rel="stylesheet" href="../flow.css?v=20261222f" />
+    <link rel="stylesheet" href="../style.css?v=20261222g" />
+    <link rel="stylesheet" href="../flow.css?v=20261222g" />
     <script src="../script.js?v=20261222" defer></script>
-    <script src="../flow.js?v=20261222f" defer></script>
+    <script src="../flow.js?v=20261222g" defer></script>
   </head>
   <body>
     <div class="card">
@@ -72,8 +72,30 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <!-- Animated system diagram, built by flow.js -->
-                  <section class="flow" data-flow="stock" aria-label="How it works"></section>
+                  <!-- Diagram on the left, description on the right (stacked on small screens) -->
+                  <div class="doc__split">
+                    <!-- Animated system diagram, built by flow.js -->
+                    <section class="flow" data-flow="stock" aria-label="How it works"></section>
+
+                    <div class="doc__intro">
+                      <span class="tag">MLOps Platform</span>
+                      <h2>From notebook LSTM forecasting to observable, self-healing production infrastructure.</h2>
+                      <p>
+                        Most time-series forecasting projects end at a static notebook chart. Stock‑Agent MLOps
+                        bridges deep-learning forecasting, multi-agent market analysis, and production operations
+                        into one automated, observable loop.
+                      </p>
+                      <ul class="meta">
+                        <li><span>Role</span>Sole Architect &amp; ML Systems Engineer</li>
+                        <li><span>Year</span>2026</li>
+                        <li><span>Memory</span>24-hour semantic cache</li>
+                        <li class="meta__stack"><span>Stack</span><ul><li>PyTorch</li><li>FastAPI</li><li>LangGraph</li><li>MLflow</li><li>Qdrant</li><li>Redis</li><li>Kubernetes</li></ul></li>
+                      </ul>
+                      <div class="doc__actions">
+                        <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                      </div>
+                    </div>
+                  </div>
 
                   <section class="edge" aria-labelledby="edge-title">
                     <div class="edge__head">
@@ -88,25 +110,6 @@
                       <li><b>It watches itself</b>It measures how far the market has drifted from what the model learned, and scores how trustworthy its reports are.</li>
                     </ul>
                   </section>
-
-                  <div class="doc__intro">
-                    <span class="tag">MLOps Platform</span>
-                    <h2>From notebook LSTM forecasting to observable, self-healing production infrastructure.</h2>
-                    <p>
-                      Most time-series forecasting projects end at a static notebook chart. Stock‑Agent MLOps
-                      bridges deep-learning forecasting, multi-agent market analysis, and production operations
-                      into one automated, observable loop.
-                    </p>
-                    <ul class="meta">
-                      <li><span>Role</span>Sole Architect &amp; ML Systems Engineer</li>
-                      <li><span>Year</span>2026</li>
-                      <li><span>Memory</span>24-hour semantic cache</li>
-                      <li class="meta__stack"><span>Stack</span><ul><li>PyTorch</li><li>FastAPI</li><li>LangGraph</li><li>MLflow</li><li>Qdrant</li><li>Redis</li><li>Kubernetes</li></ul></li>
-                    </ul>
-                    <div class="doc__actions">
-                      <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                    </div>
-                  </div>
 
                   <div class="code-bar">
                     <code>git clone https://github.com/prijall/Stock-Agent-MLOps-Project.git &amp;&amp; cd Stock-Agent-MLOps-Project &amp;&amp; docker compose up --build</code>

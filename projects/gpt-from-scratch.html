@@ -12,10 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222f" />
-    <link rel="stylesheet" href="../flow.css?v=20261222f" />
+    <link rel="stylesheet" href="../style.css?v=20261222g" />
+    <link rel="stylesheet" href="../flow.css?v=20261222g" />
     <script src="../script.js?v=20261222" defer></script>
-    <script src="../flow.js?v=20261222f" defer></script>
+    <script src="../flow.js?v=20261222g" defer></script>
   </head>
   <body>
     <div class="card">
@@ -72,8 +72,30 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <!-- Animated system diagram, built by flow.js -->
-                  <section class="flow" data-flow="gpt" aria-label="How it works"></section>
+                  <!-- Diagram on the left, description on the right (stacked on small screens) -->
+                  <div class="doc__split">
+                    <!-- Animated system diagram, built by flow.js -->
+                    <section class="flow" data-flow="gpt" aria-label="How it works"></section>
+
+                    <div class="doc__intro">
+                      <span class="tag">Language Model Study</span>
+                      <h2>Understanding masked self-attention and autoregressive generation from the tensor level up.</h2>
+                      <p>
+                        Implemented a full decoder-only GPT architecture without high-level transformer wrappers—covering
+                        token &amp; positional embeddings, lower-triangular causal masking, multi-head self-attention,
+                        residual blocks, layer norm, and next‑token sampling.
+                      </p>
+                      <ul class="meta">
+                        <li><span>Role</span>First-Principles Implementation</li>
+                        <li><span>Year</span>2025</li>
+                        <li><span>Architecture</span>Decoder-only Transformer</li>
+                        <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Colab</li></ul></li>
+                      </ul>
+                      <div class="doc__actions">
+                        <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                      </div>
+                    </div>
+                  </div>
 
                   <section class="edge" aria-labelledby="edge-title">
                     <div class="edge__head">
@@ -87,25 +109,6 @@
                       <li><b>Tested on text it never saw</b>A tenth of the data is held back, and the loss is measured on both parts during training.</li>
                     </ul>
                   </section>
-
-                  <div class="doc__intro">
-                    <span class="tag">Language Model Study</span>
-                    <h2>Understanding masked self-attention and autoregressive generation from the tensor level up.</h2>
-                    <p>
-                      Implemented a full decoder-only GPT architecture without high-level transformer wrappers—covering
-                      token &amp; positional embeddings, lower-triangular causal masking, multi-head self-attention,
-                      residual blocks, layer norm, and next‑token sampling.
-                    </p>
-                    <ul class="meta">
-                      <li><span>Role</span>First-Principles Implementation</li>
-                      <li><span>Year</span>2025</li>
-                      <li><span>Architecture</span>Decoder-only Transformer</li>
-                      <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Colab</li></ul></li>
-                    </ul>
-                    <div class="doc__actions">
-                      <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                    </div>
-                  </div>
 
                   <div class="code-bar">
                     <code>git clone https://github.com/prijall/DeepLearning.git</code>

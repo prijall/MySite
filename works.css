@@ -1,0 +1,339 @@
+/* Works page: one row per project, moving diagram on the left, description on the right */
+.cases {
+  display: grid;
+  gap: 20px;
+  width: min(100% - 24px, 1360px);
+  margin: 0 auto;
+  padding: 64px 0 120px;
+}
+
+.case {
+  position: relative;
+  display: grid;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 24px 48px -30px rgba(16, 54, 99, 0.45);
+  transition: background-color 0.3s;
+}
+
+.case:hover {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* ---------- Left: a window in a soft studio scene ---------- */
+.shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(18px, 4.6vw, 60px) clamp(14px, 4.4vw, 60px);
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate; /* keeps the window under the row's link, so clicking it opens the project */
+}
+
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 30% 12%, rgba(255, 255, 255, 0.3), transparent 70%),
+    radial-gradient(ellipse 90% 40% at 50% 105%, rgba(0, 0, 0, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.shot--stock { background: linear-gradient(170deg, #3a4452 0%, #1d232c 55%, #0f1318 100%); }
+.shot--doc { background: linear-gradient(170deg, #efe8dc 0%, #ddd2c1 60%, #c9bba6 100%); }
+.shot--gpt { background: linear-gradient(170deg, #d9d6e8 0%, #bdb7d6 60%, #9f97c2 100%); }
+.shot--yolo { background: linear-gradient(170deg, #dfe6d8 0%, #b9c7ae 60%, #93a785 100%); }
+
+.win {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 660px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 12px 24px -12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.case:hover .win {
+  transform: translateY(-4px);
+}
+
+.win--dark {
+  background: #151a21;
+  color: #e5e7eb;
+}
+
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 13px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.win--dark .win__bar {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.win__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.win__bar i:nth-child(2) { background: #febc2e; }
+.win__bar i:nth-child(3) { background: #28c840; }
+
+.win__bar span {
+  flex: 1;
+  margin-right: 39px;
+  text-align: center;
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0.62;
+}
+
+.win__body {
+  padding: clamp(8px, 1.4vw, 18px);
+}
+
+/* ---------- The diagram. A light travels the wires and each part lights up as it arrives. ---------- */
+.case {
+  --acc: #1d4ed8;
+  --soft: #dfe6f1;
+  --box: #f7f9fc;
+  --line: #d9e1ec;
+  --word: #111111;
+  --loop: 6s;
+}
+
+.case--stock { --acc: #6aa8ff; --soft: #3b4757; --box: #1d242e; --line: #344051; --word: #f1f4f8; }
+.case--doc { --acc: #0d9668; }
+.case--gpt { --acc: #7c3aed; }
+.case--yolo { --acc: #dd610a; }
+
+.dg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dg__wire,
+.dg__pulse,
+.dg__tip {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dg__pulse {
+  stroke: var(--acc);
+  stroke-width: 3.5;
+  stroke-dasharray: 5 200;
+  stroke-dashoffset: 5;
+  animation: dg-pulse var(--loop) linear infinite;
+}
+
+.dg__pulse.is-loop {
+  stroke-dasharray: 5 95;
+}
+
+@keyframes dg-pulse {
+  from { stroke-dashoffset: 2.5; }
+  to { stroke-dashoffset: -97.5; }
+}
+
+.dg__box {
+  fill: var(--box);
+  stroke: var(--line);
+  stroke-width: 1.5;
+  animation: dg-node var(--loop) linear calc((var(--at) - 0.03) * var(--loop)) infinite;
+}
+
+@keyframes dg-node {
+  0% { stroke: var(--line); stroke-width: 1.5; }
+  3%, 13% { stroke: var(--acc); stroke-width: 3; }
+  24%, 100% { stroke: var(--line); stroke-width: 1.5; }
+}
+
+.dg__name {
+  fill: var(--word);
+  font: 500 14px var(--font);
+  letter-spacing: -0.01em;
+}
+
+.dg .a { fill: var(--acc); }
+.dg .s { opacity: 0.62; }
+.dg .f { fill: var(--soft); }
+.dg .l { fill: none; stroke: var(--acc); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.dg .m { stroke: #8fa0b8; }
+.dg .d { stroke-dasharray: 3 5; }
+.dg .r { fill: color-mix(in srgb, var(--acc) 14%, transparent); stroke: var(--acc); stroke-width: 1.4; }
+.dg .w { fill: none; stroke: #ffffff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dg .x { fill: none; stroke: #c8371b; stroke-width: 2.2; stroke-linecap: round; }
+.dg .g { fill: none; stroke: #ffffff; stroke-width: 0.8; }
+.dg .b { fill: none; stroke: var(--acc); stroke-width: 1.6; }
+.dg text { font-family: var(--font); }
+.dg .tx { fill: var(--word); font-size: 12px; }
+.dg .on { fill: #ffffff; font-size: 12px; font-weight: 500; }
+.case--stock .on { fill: #0d1420; }
+.dg .t { font-size: 10.5px; }
+.dg .mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+/* ---------- Right: the description ---------- */
+.case__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 26px 14px 18px;
+}
+
+.case__cat {
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  color: var(--ink-60);
+}
+
+.case h2 {
+  margin-top: 8px;
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem); /* 26 to 36 */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.034em;
+}
+
+/* The whole row opens the project; the GitHub button sits above that link. */
+.case h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.case h2 a:focus-visible {
+  outline: 0;
+}
+
+.case h2 a:focus-visible::after {
+  outline: 3px solid #0a84ff;
+  outline-offset: 2px;
+}
+
+.case__desc {
+  max-width: 40ch;
+  margin-top: 14px;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.case__points {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.case__points li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.45;
+}
+
+.case__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+
+.case--stock .case__points li::before {
+  background: #2563eb;
+}
+
+.case__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.case__stack li {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #eaeff6;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.case__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.case__links a {
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px #d9e1ec;
+}
+
+@media (min-width: 940px) {
+  .case {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .case__text {
+    padding: 30px clamp(24px, 3vw, 48px);
+  }
+}
+
+@media (max-width: 760px) {
+  .cases {
+    gap: 16px;
+    padding: 44px 0 80px;
+  }
+
+  .shot {
+    padding: 14px 10px;
+  }
+
+  .win__body {
+    padding: 7px;
+  }
+
+  /* The diagram is drawn smaller here, so its labels are set larger. */
+  .dg__name {
+    font-size: 15.5px;
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg__pulse {
+    display: none;
+  }
+
+  .dg__box {
+    animation: none !important;
+  }
+}

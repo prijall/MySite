@@ -12,10 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222f" />
-    <link rel="stylesheet" href="../flow.css?v=20261222f" />
+    <link rel="stylesheet" href="../style.css?v=20261222g" />
+    <link rel="stylesheet" href="../flow.css?v=20261222g" />
     <script src="../script.js?v=20261222" defer></script>
-    <script src="../flow.js?v=20261222f" defer></script>
+    <script src="../flow.js?v=20261222g" defer></script>
   </head>
   <body>
     <div class="card">
@@ -72,8 +72,30 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <!-- Animated system diagram, built by flow.js -->
-                  <section class="flow" data-flow="yolo" aria-label="How it works"></section>
+                  <!-- Diagram on the left, description on the right (stacked on small screens) -->
+                  <div class="doc__split">
+                    <!-- Animated system diagram, built by flow.js -->
+                    <section class="flow" data-flow="yolo" aria-label="How it works"></section>
+
+                    <div class="doc__intro">
+                      <span class="tag">Computer Vision Study</span>
+                      <h2>Unified 7 × 7 grid regression, multi‑part loss, and IoU matching in PyTorch.</h2>
+                      <p>
+                        Rebuilt the original Redmon et al. YOLOv1 architecture directly from the paper to study
+                        how object detection can be reframed as a single end-to-end regression problem without
+                        region proposal networks.
+                      </p>
+                      <ul class="meta">
+                        <li><span>Role</span>Research Paper Implementation</li>
+                        <li><span>Year</span>2025</li>
+                        <li><span>Grid</span>7 × 7 spatial cells</li>
+                        <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul></li>
+                      </ul>
+                      <div class="doc__actions">
+                        <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                      </div>
+                    </div>
+                  </div>
 
                   <section class="edge" aria-labelledby="edge-title">
                     <div class="edge__head">
@@ -87,25 +109,6 @@
                       <li><b>Two versions to compare</b>One network is built from scratch. The other puts the same detection layers on a frozen, pre-trained ResNet-50.</li>
                     </ul>
                   </section>
-
-                  <div class="doc__intro">
-                    <span class="tag">Computer Vision Study</span>
-                    <h2>Unified 7 × 7 grid regression, multi‑part loss, and IoU matching in PyTorch.</h2>
-                    <p>
-                      Rebuilt the original Redmon et al. YOLOv1 architecture directly from the paper to study
-                      how object detection can be reframed as a single end-to-end regression problem without
-                      region proposal networks.
-                    </p>
-                    <ul class="meta">
-                      <li><span>Role</span>Research Paper Implementation</li>
-                      <li><span>Year</span>2025</li>
-                      <li><span>Grid</span>7 × 7 spatial cells</li>
-                      <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul></li>
-                    </ul>
-                    <div class="doc__actions">
-                      <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                    </div>
-                  </div>
 
                   <figure class="doc__figure">
                     <img src="../asset/yolo-v1.png" alt="YOLOv1 single-stage detection architecture" loading="lazy" />

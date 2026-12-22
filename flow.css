@@ -11,13 +11,13 @@
 }
 
 .flow[data-flow="docquery"],
-.flow[data-flow="docquery"] + .edge { --acc: #0d9668; --acc-ink: #04694a; }
+.doc__split:has([data-flow="docquery"]) + .edge { --acc: #0d9668; --acc-ink: #04694a; }
 .flow[data-flow="gpt"],
-.flow[data-flow="gpt"] + .edge { --acc: #7c3aed; --acc-ink: #6427cf; }
+.doc__split:has([data-flow="gpt"]) + .edge { --acc: #7c3aed; --acc-ink: #6427cf; }
 .flow[data-flow="yolo"],
-.flow[data-flow="yolo"] + .edge { --acc: #ea6a0c; --acc-ink: #a8480a; }
+.doc__split:has([data-flow="yolo"]) + .edge { --acc: #ea6a0c; --acc-ink: #a8480a; }
 
-.doc:has(> .flow) {
+.doc:has(.flow) {
   padding-top: 32px;
 }
 
@@ -915,7 +915,7 @@
 }
 
 @media (max-width: 760px) {
-  .doc:has(> .flow) {
+  .doc:has(.flow) {
     padding-top: 24px;
   }
 
@@ -1008,20 +1008,22 @@
 
 .edge .doc__bullets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 28px 48px;
-  margin-top: 28px;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .edge .doc__bullets li {
-  padding-left: 20px;
+  padding: 22px 22px 24px 42px;
+  border-radius: 14px;
+  background: #f5f8fc;
   line-height: 1.55;
   text-wrap: pretty;
 }
 
 .edge .doc__bullets li::before {
   content: "";
-  top: 0.6em;
+  top: calc(22px + 0.5em);
+  left: 22px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -1345,5 +1347,109 @@
 @media (max-width: 360px) {
   .doc .seq__heads p {
     font-size: 0.5313rem;
+  }
+}
+
+/* ---------- Page grid: diagram left, description right ---------- */
+.doc__split {
+  display: grid;
+  gap: 56px;
+}
+
+.doc__split > * {
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .edge .doc__bullets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* an odd last card fills its row */
+  .edge .doc__bullets li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1160px) {
+  .browser-wrap:has(.flow),
+  .browser-wrap:has(.flow) + .window {
+    width: min(100% - 48px, 1360px);
+  }
+
+  .doc:has(.flow) {
+    padding: 36px 40px 44px;
+  }
+
+  .doc__split {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 372px);
+    align-items: start;
+    gap: 44px;
+  }
+
+  /* The description stays beside a taller diagram while it scrolls. */
+  .doc__split .doc__intro {
+    position: sticky;
+    top: 84px;
+    gap: 20px;
+    padding-left: 40px;
+    border-left: 1px solid #e6ebf3;
+  }
+
+  .doc__split .doc__intro h2 {
+    font-size: clamp(1.5rem, 1.9vw, 1.75rem);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+
+  .doc__split .doc__intro > p {
+    margin-top: -4px;
+    font-size: var(--text-base);
+  }
+
+  .doc__split .meta {
+    grid-template-columns: auto 1fr;
+    justify-content: stretch;
+    gap: 18px 36px;
+    margin-top: 0;
+    padding: 20px 0;
+    font-size: 0.9375rem;
+  }
+
+  .doc__split .meta > li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Four cards sit in one row; five become three above two. */
+  .edge .doc__bullets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .edge .doc__bullets:has(li:nth-child(5)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .edge .doc__bullets:has(li:nth-child(5)) li {
+    grid-column: span 2;
+  }
+
+  .edge .doc__bullets:has(li:nth-child(5)) li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+/* Beside the description the boxes are narrower, so their rows stack instead of cutting words. */
+.flow {
+  container-type: inline-size;
+}
+
+@container (max-width: 960px) {
+  .doc .v-rows p {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .v-rows span {
+    white-space: normal;
   }
 }

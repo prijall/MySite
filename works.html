@@ -12,7 +12,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=20261222f" />
+    <link rel="stylesheet" href="style.css?v=20261222g" />
+    <link rel="stylesheet" href="works.css?v=20261222g" />
     <script src="script.js?v=20261222" defer></script>
   </head>
   <body>
@@ -75,95 +76,107 @@
             Built on fundamentals. <span>Engineered for reliable operation.</span>
           </h1>
 
-          <div class="works-grid">
-            <a class="work reveal" style="--rd: 0.05s" href="projects/stock-agent.html">
-              <div class="work__img">
-                <div class="work__art shot shot--stock" role="img" aria-label="Dashboard mockup with a stock price forecast chart">
-                  <div class="win win--dark">
-                    <div class="win__bar"><i></i><i></i><i></i><span>stock-agent — dashboard</span></div>
-                    <div class="win__body">
-                      <div class="kpis"><span><small>AAPL · 5d</small>+2.4%</span><span><small>Cache</small>24 h</span><span><small>Agents</small>4 live</span></div>
-                      <svg class="chart" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
-                        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa" stop-opacity=".35"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
-                        <path d="M0 110 L25 98 L50 104 L75 84 L100 90 L125 70 L150 76 L175 58 L200 64" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linejoin="round"/>
-                        <path d="M0 110 L25 98 L50 104 L75 84 L100 90 L125 70 L150 76 L175 58 L200 64 L200 140 L0 140Z" fill="url(#g1)"/>
-                        <path d="M200 64 L225 52 L250 56 L275 40 L300 34" fill="none" stroke="#a7f3d0" stroke-width="2.4" stroke-dasharray="5 5"/>
-                        <circle cx="200" cy="64" r="4" fill="#fff"/>
-                        <line x1="200" y1="0" x2="200" y2="140" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 4"/>
-                      </svg>
-                      <p class="log"><b>agent</b> LSTM forecast ready → routing to analyst</p>
-                    </div>
+          <div class="cases">
+            <article class="case case--stock reveal" style="--rd: 0.05s">
+              <div class="case__art shot shot--stock">
+                <div class="win win--dark">
+                  <div class="win__bar"><i></i><i></i><i></i><span>stock-agent</span></div>
+                  <div class="win__body">
+                    <svg class="dg" viewBox="0 0 420 262" role="img" aria-label="System diagram: your question goes to FastAPI and the LSTM forecast, then to four AI agents; the report is saved in Qdrant and shown to you"><path class="dg__wire" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205"/><path class="dg__pulse" pathLength="100" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205"/><path class="dg__tip" transform="translate(144 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(287 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(353 151) rotate(90)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(276 205) rotate(180)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(133 205) rotate(180)" d="M0-4 5 0 0 4"/>
+                      <g class="dg__node" style="--at:0.000" transform="translate(8 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">You ask</text><g transform="translate(12 34)"><rect class="a" x="48" y="11" width="46" height="25" rx="12.5"/><text class="on" x="71.0" y="28" text-anchor="middle">AAPL</text></g></g>
+                      <g class="dg__node" style="--at:0.199" transform="translate(151 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">FastAPI</text><g transform="translate(12 34)"><rect class="f" x="0" y="6" width="90" height="6" rx="3"/><rect class="f" x="0" y="20" width="64" height="6" rx="3"/><rect class="f" x="0" y="34" width="78" height="6" rx="3"/></g></g>
+                      <g class="dg__node" style="--at:0.397" transform="translate(294 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">LSTM</text><g transform="translate(12 34)"><path class="l m" d="M0 38 12 32 24 35 36 24 48 27 60 17"/><path class="l d" d="M60 17 71 13 82 15 94 5"/><circle class="a" cx="60" cy="17" r="3.4"/></g></g>
+                      <g class="dg__node" style="--at:0.603" transform="translate(294 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">4 AI agents</text><g transform="translate(12 34)"><circle class="f" cx="9" cy="18" r="8"/><path class="f" d="M-2 42a11 11 0 0 1 22 0z"/><circle class="f" cx="34" cy="18" r="8"/><path class="f" d="M23 42a11 11 0 0 1 22 0z"/><circle class="f" cx="59" cy="18" r="8"/><path class="f" d="M48 42a11 11 0 0 1 22 0z"/><circle class="a" cx="84" cy="18" r="8"/><path class="a" d="M73 42a11 11 0 0 1 22 0z"/></g></g>
+                      <g class="dg__node" style="--at:0.801" transform="translate(151 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Qdrant</text><g transform="translate(12 34)"><circle class="f" cx="6" cy="10" r="3"/><circle class="f" cx="16" cy="30" r="3"/><circle class="f" cx="26" cy="8" r="3"/><circle class="f" cx="34" cy="40" r="3"/><circle class="f" cx="44" cy="20" r="3"/><circle class="f" cx="8" cy="42" r="3"/><circle class="f" cx="56" cy="8" r="3"/><circle class="f" cx="80" cy="12" r="3"/><circle class="f" cx="90" cy="34" r="3"/><circle class="f" cx="74" cy="42" r="3"/><circle class="f" cx="50" cy="42" r="3"/><circle class="a" cx="64" cy="27" r="4"/></g></g>
+                      <g class="dg__node" style="--at:1.000" transform="translate(8 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Report</text><g transform="translate(12 34)"><rect class="f" x="0" y="6" width="64" height="6" rx="3"/><rect class="f" x="0" y="20" width="56" height="6" rx="3"/><rect class="f" x="0" y="34" width="60" height="6" rx="3"/><circle class="a" cx="83" cy="24" r="10"/><path class="w" d="M78.5 24l3 3.2 6-6.4"/></g></g>
+                    </svg>
                   </div>
                 </div>
-                <span class="work__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
-                </span>
               </div>
-              <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform</span></div>
-              <p class="work__desc">Forecasts a stock’s next five days, then four AI agents write and check the report.</p>
-            </a>
-            <a class="work reveal" style="--rd: 0.1s" href="projects/docquery-rag.html">
-              <div class="work__img">
-                <div class="work__art shot shot--doc" role="img" aria-label="Chat window answering a question from local documents">
-                  <div class="win">
-                    <div class="win__bar"><i></i><i></i><i></i><span>localhost:8000 — DocQuery</span></div>
-                    <div class="win__body chat">
-                      <p class="msg msg--me">What does the contract say about termination notice?</p>
-                      <p class="msg">Either party may terminate with <b>30 days’ written notice</b>, except for material breach, which allows immediate termination.</p>
-                      <div class="chat__input">Ask your documents…<i></i></div>
-                    </div>
+              <div class="case__text">
+                <p class="case__cat">MLOps Platform</p>
+                <h2><a href="projects/stock-agent.html">Stock-Agent MLOps</a></h2>
+                <p class="case__desc">Forecasts a stock’s next five days, then four AI agents write and check the report.</p>
+                <ul class="case__points"><li>Trains a missing model by itself</li><li>One AI checks another’s work</li><li>Remembers answers for 24 hours</li></ul>
+                <ul class="case__stack" aria-label="Built with"><li>PyTorch</li><li>FastAPI</li><li>LangGraph</li><li>Redis</li><li>Qdrant</li></ul>
+                <div class="case__links"><span class="pill pill--dark" aria-hidden="true">See how it works →</span><a class="pill" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </div>
+            </article>
+            <article class="case case--doc reveal" style="--rd: 0.10s">
+              <div class="case__art shot shot--doc">
+                <div class="win">
+                  <div class="win__bar"><i></i><i></i><i></i><span>DocQuery</span></div>
+                  <div class="win__body">
+                    <svg class="dg" viewBox="0 0 420 262" role="img" aria-label="System diagram: your files are cut into pieces, turned into numbers and searched by meaning; Llama 3 reads the two closest passages and answers"><path class="dg__wire" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205"/><path class="dg__pulse" pathLength="100" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205"/><path class="dg__tip" transform="translate(144 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(287 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(353 151) rotate(90)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(276 205) rotate(180)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(133 205) rotate(180)" d="M0-4 5 0 0 4"/>
+                      <g class="dg__node" style="--at:0.000" transform="translate(8 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Your files</text><g transform="translate(12 34)"><rect class="f" x="0" y="4" width="28" height="38" rx="4"/><text class="tx t" x="14" y="27" text-anchor="middle">PDF</text><rect class="f" x="32" y="4" width="28" height="38" rx="4"/><text class="tx t" x="46" y="27" text-anchor="middle">DOC</text><rect class="f" x="64" y="4" width="28" height="38" rx="4"/><text class="tx t" x="78" y="27" text-anchor="middle">WEB</text></g></g>
+                      <g class="dg__node" style="--at:0.199" transform="translate(151 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Pieces</text><g transform="translate(12 34)"><rect class="f" x="0" y="4" width="28" height="17" rx="4"/><rect class="f" x="32" y="4" width="28" height="17" rx="4"/><rect class="f" x="64" y="4" width="28" height="17" rx="4"/><rect class="f" x="0" y="26" width="28" height="17" rx="4"/><rect class="f" x="32" y="26" width="28" height="17" rx="4"/><rect class="f" x="64" y="26" width="28" height="17" rx="4"/></g></g>
+                      <g class="dg__node" style="--at:0.397" transform="translate(294 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Embeddings</text><g transform="translate(12 34)"><rect class="a s" x="0" y="28" width="6.5" height="18" rx="2"/><rect class="a s" x="10" y="12" width="6.5" height="34" rx="2"/><rect class="a s" x="20" y="22" width="6.5" height="24" rx="2"/><rect class="a s" x="30" y="4" width="6.5" height="42" rx="2"/><rect class="a s" x="40" y="31" width="6.5" height="15" rx="2"/><rect class="a s" x="50" y="8" width="6.5" height="38" rx="2"/><rect class="a s" x="60" y="18" width="6.5" height="28" rx="2"/><rect class="a s" x="70" y="2" width="6.5" height="44" rx="2"/><rect class="a s" x="80" y="24" width="6.5" height="22" rx="2"/><rect class="a s" x="90" y="13" width="6.5" height="33" rx="2"/></g></g>
+                      <g class="dg__node" style="--at:0.603" transform="translate(294 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Search</text><g transform="translate(12 34)"><circle class="f" cx="6" cy="10" r="3"/><circle class="f" cx="16" cy="30" r="3"/><circle class="f" cx="26" cy="8" r="3"/><circle class="f" cx="34" cy="40" r="3"/><circle class="f" cx="44" cy="20" r="3"/><circle class="f" cx="8" cy="42" r="3"/><circle class="f" cx="56" cy="8" r="3"/><circle class="f" cx="80" cy="12" r="3"/><circle class="f" cx="90" cy="34" r="3"/><circle class="f" cx="74" cy="42" r="3"/><circle class="f" cx="50" cy="42" r="3"/><circle class="r" cx="64" cy="27" r="13"/><circle class="a" cx="60" cy="25" r="3.6"/><circle class="a" cx="69" cy="30" r="3.6"/></g></g>
+                      <g class="dg__node" style="--at:0.801" transform="translate(151 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Llama 3</text><g transform="translate(12 34)"><rect class="f" x="0" y="6" width="88" height="6" rx="3"/><rect class="f" x="0" y="20" width="70" height="6" rx="3"/><rect class="f" x="0" y="34" width="80" height="6" rx="3"/></g></g>
+                      <g class="dg__node" style="--at:1.000" transform="translate(8 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Answer</text><g transform="translate(12 34)"><rect class="f" x="0" y="11" width="67" height="25" rx="12.5"/><text class="tx" x="33.5" y="28" text-anchor="middle">30 days</text></g></g>
+                    </svg>
                   </div>
                 </div>
-                <span class="work__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
-                </span>
               </div>
-              <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval</span></div>
-              <p class="work__desc">Answers questions about your private files, all on your own computer.</p>
-            </a>
-            <a class="work reveal" style="--rd: 0.15s" href="projects/gpt-from-scratch.html">
-              <div class="work__img">
-                <div class="work__art shot shot--gpt" role="img" aria-label="Causal self-attention heatmap over a short sentence">
-                  <div class="win">
-                    <div class="win__bar"><i></i><i></i><i></i><span>attention · layer 4 · head 2</span></div>
-                    <div class="win__body attn">
-                      <div class="attn__cols"><span>The</span><span>model</span><span>reads</span><span>left</span><span>to</span><span>right</span></div>
-                      <div class="attn__wrap"><div class="attn__rows"><span>The</span><span>model</span><span>reads</span><span>left</span><span>to</span><span>right</span></div><div class="attn__grid"><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.33"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.00"></i><i style="--a:0.92"></i><i style="--a:0.33"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i><i style="--a:0.00"></i><i style="--a:0.67"></i><i style="--a:0.92"></i><i style="--a:0.33"></i><i style="--a:0.58"></i><i style="--a:0.83"></i><i style="--a:0.25"></i></div></div>
-                      <p class="log">causal mask · 64 dims · 4 heads</p>
-                    </div>
+              <div class="case__text">
+                <p class="case__cat">Private Retrieval</p>
+                <h2><a href="projects/docquery-rag.html">DocQuery RAG</a></h2>
+                <p class="case__desc">Answers questions about your private files, all on your own computer.</p>
+                <ul class="case__points"><li>Your files never leave your computer</li><li>Understands follow-up questions</li><li>Reads PDF, Word and web pages</li></ul>
+                <ul class="case__stack" aria-label="Built with"><li>FastAPI</li><li>LangChain</li><li>ChromaDB</li><li>Ollama</li><li>Docker</li></ul>
+                <div class="case__links"><span class="pill pill--dark" aria-hidden="true">See how it works →</span><a class="pill" href="https://github.com/prijall/DocQuery-RAG_System" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </div>
+            </article>
+            <article class="case case--gpt reveal" style="--rd: 0.15s">
+              <div class="case__art shot shot--gpt">
+                <div class="win">
+                  <div class="win__bar"><i></i><i></i><i></i><span>gpt from scratch</span></div>
+                  <div class="win__body">
+                    <svg class="dg" viewBox="0 0 420 262" role="img" aria-label="System diagram: text becomes numbers, passes through attention and a feed-forward network, and the next letter is chosen and added back to the text"><path class="dg__wire" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205 Z"/><path class="dg__pulse is-loop" pathLength="100" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205 Z"/><path class="dg__tip" transform="translate(144 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(287 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(353 151) rotate(90)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(276 205) rotate(180)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(133 205) rotate(180)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(67 111) rotate(270)" d="M0-4 5 0 0 4"/>
+                      <g class="dg__node" style="--at:0.000" transform="translate(8 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Text</text><g transform="translate(12 34)"><rect class="f" x="0" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="8.25" y="28.5" text-anchor="middle">n</text><rect class="f" x="19" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="27.25" y="28.5" text-anchor="middle">o</text><rect class="f" x="38" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="46.25" y="28.5" text-anchor="middle">t</text><rect class="f" x="57" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="65.25" y="28.5" text-anchor="middle"> </text><rect class="f" x="76" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="84.25" y="28.5" text-anchor="middle">b</text></g></g>
+                      <g class="dg__node" style="--at:0.165" transform="translate(151 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Embedding</text><g transform="translate(12 34)"><rect class="a s" x="0" y="28" width="6.5" height="18" rx="2"/><rect class="a s" x="10" y="12" width="6.5" height="34" rx="2"/><rect class="a s" x="20" y="22" width="6.5" height="24" rx="2"/><rect class="a s" x="30" y="4" width="6.5" height="42" rx="2"/><rect class="a s" x="40" y="31" width="6.5" height="15" rx="2"/><rect class="a s" x="50" y="8" width="6.5" height="38" rx="2"/><rect class="a s" x="60" y="18" width="6.5" height="28" rx="2"/><rect class="a s" x="70" y="2" width="6.5" height="44" rx="2"/><rect class="a s" x="80" y="24" width="6.5" height="22" rx="2"/><rect class="a s" x="90" y="13" width="6.5" height="33" rx="2"/></g></g>
+                      <g class="dg__node" style="--at:0.329" transform="translate(294 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Attention</text><g transform="translate(12 34)"><rect class="a" x="23.0" y="0.0" width="7" height="7" rx="1.5"/><rect class="f" x="31.2" y="0.0" width="7" height="7" rx="1.5"/><rect class="f" x="39.4" y="0.0" width="7" height="7" rx="1.5"/><rect class="f" x="47.6" y="0.0" width="7" height="7" rx="1.5"/><rect class="f" x="55.8" y="0.0" width="7" height="7" rx="1.5"/><rect class="f" x="64.0" y="0.0" width="7" height="7" rx="1.5"/><rect class="a s" x="23.0" y="8.2" width="7" height="7" rx="1.5"/><rect class="a" x="31.2" y="8.2" width="7" height="7" rx="1.5"/><rect class="f" x="39.4" y="8.2" width="7" height="7" rx="1.5"/><rect class="f" x="47.6" y="8.2" width="7" height="7" rx="1.5"/><rect class="f" x="55.8" y="8.2" width="7" height="7" rx="1.5"/><rect class="f" x="64.0" y="8.2" width="7" height="7" rx="1.5"/><rect class="a s" x="23.0" y="16.4" width="7" height="7" rx="1.5"/><rect class="a s" x="31.2" y="16.4" width="7" height="7" rx="1.5"/><rect class="a" x="39.4" y="16.4" width="7" height="7" rx="1.5"/><rect class="f" x="47.6" y="16.4" width="7" height="7" rx="1.5"/><rect class="f" x="55.8" y="16.4" width="7" height="7" rx="1.5"/><rect class="f" x="64.0" y="16.4" width="7" height="7" rx="1.5"/><rect class="a s" x="23.0" y="24.6" width="7" height="7" rx="1.5"/><rect class="a s" x="31.2" y="24.6" width="7" height="7" rx="1.5"/><rect class="a s" x="39.4" y="24.6" width="7" height="7" rx="1.5"/><rect class="a" x="47.6" y="24.6" width="7" height="7" rx="1.5"/><rect class="f" x="55.8" y="24.6" width="7" height="7" rx="1.5"/><rect class="f" x="64.0" y="24.6" width="7" height="7" rx="1.5"/><rect class="a s" x="23.0" y="32.8" width="7" height="7" rx="1.5"/><rect class="a s" x="31.2" y="32.8" width="7" height="7" rx="1.5"/><rect class="a s" x="39.4" y="32.8" width="7" height="7" rx="1.5"/><rect class="a s" x="47.6" y="32.8" width="7" height="7" rx="1.5"/><rect class="a" x="55.8" y="32.8" width="7" height="7" rx="1.5"/><rect class="f" x="64.0" y="32.8" width="7" height="7" rx="1.5"/><rect class="a s" x="23.0" y="41.0" width="7" height="7" rx="1.5"/><rect class="a s" x="31.2" y="41.0" width="7" height="7" rx="1.5"/><rect class="a s" x="39.4" y="41.0" width="7" height="7" rx="1.5"/><rect class="a s" x="47.6" y="41.0" width="7" height="7" rx="1.5"/><rect class="a s" x="55.8" y="41.0" width="7" height="7" rx="1.5"/><rect class="a" x="64.0" y="41.0" width="7" height="7" rx="1.5"/></g></g>
+                      <g class="dg__node" style="--at:0.500" transform="translate(294 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Feed-forward</text><g transform="translate(12 34)"><circle class="f" cx="17" cy="10" r="4"/><circle class="f" cx="17" cy="24" r="4"/><circle class="f" cx="17" cy="38" r="4"/><circle class="a" cx="47" cy="3" r="4"/><circle class="a" cx="47" cy="14" r="4"/><circle class="a" cx="47" cy="24" r="4"/><circle class="a" cx="47" cy="34" r="4"/><circle class="a" cx="47" cy="45" r="4"/><circle class="f" cx="77" cy="10" r="4"/><circle class="f" cx="77" cy="24" r="4"/><circle class="f" cx="77" cy="38" r="4"/></g></g>
+                      <g class="dg__node" style="--at:0.665" transform="translate(151 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Score letters</text><g transform="translate(12 34)"><text class="tx mono" x="0" y="12">e</text><rect class="a" x="16" y="4" width="74" height="9" rx="3"/><text class="tx mono" x="0" y="28">u</text><rect class="f" x="16" y="20" width="16" height="9" rx="3"/><text class="tx mono" x="0" y="44">y</text><rect class="f" x="16" y="36" width="10" height="9" rx="3"/></g></g>
+                      <g class="dg__node" style="--at:0.829" transform="translate(8 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Add letter</text><g transform="translate(12 34)"><rect class="f" x="0" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="8.25" y="28.5" text-anchor="middle">o</text><rect class="f" x="19" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="27.25" y="28.5" text-anchor="middle">t</text><rect class="f" x="38" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="46.25" y="28.5" text-anchor="middle"> </text><rect class="f" x="57" y="12" width="16.5" height="24" rx="4"/><text class="tx mono" x="65.25" y="28.5" text-anchor="middle">b</text><rect class="a" x="76" y="12" width="16.5" height="24" rx="4"/><text class="on mono" x="84.25" y="28.5" text-anchor="middle">e</text></g></g>
+                    </svg>
                   </div>
                 </div>
-                <span class="work__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
-                </span>
               </div>
-              <div class="work__title"><span>GPT From Scratch</span><span>LLM Study</span></div>
-              <p class="work__desc">A small GPT written by hand to learn how language models really work.</p>
-            </a>
-            <a class="work reveal" style="--rd: 0.2s" href="projects/yolo-first-principles.html">
-              <div class="work__img">
-                <div class="work__art shot shot--yolo" role="img" aria-label="Object detection window with bounding boxes over a 7 by 7 grid">
-                  <div class="win">
-                    <div class="win__bar"><i></i><i></i><i></i><span>yolov1 — inference</span></div>
-                    <div class="win__body det">
-                      <div class="det__scene">
-                        <span class="det__sun"></span><span class="det__hill det__hill--a"></span><span class="det__hill det__hill--b"></span>
-                        <span class="det__obj det__obj--dog"></span><span class="det__obj det__obj--bike"></span>
-                        <div class="det__grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <span class="det__box" style="left:12%;top:46%;width:30%;height:34%"><b>dog 0.91</b></span>
-                        <span class="det__box det__box--b" style="left:52%;top:30%;width:36%;height:50%"><b>bicycle 0.87</b></span>
-                      </div>
-                      <p class="log">7×7 grid · 2 boxes/cell · 20 classes</p>
-                    </div>
+              <div class="case__text">
+                <p class="case__cat">LLM Study</p>
+                <h2><a href="projects/gpt-from-scratch.html">GPT From Scratch</a></h2>
+                <p class="case__desc">A small GPT written by hand to learn how language models really work.</p>
+                <ul class="case__points"><li>Attention coded by hand in PyTorch</li><li>About 210,000 parameters</li><li>Learns letter by letter from Shakespeare</li></ul>
+                <ul class="case__stack" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Colab</li></ul>
+                <div class="case__links"><span class="pill pill--dark" aria-hidden="true">See how it works →</span><a class="pill" href="https://github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </div>
+            </article>
+            <article class="case case--yolo reveal" style="--rd: 0.20s">
+              <div class="case__art shot shot--yolo">
+                <div class="win">
+                  <div class="win__bar"><i></i><i></i><i></i><span>yolo v1</span></div>
+                  <div class="win__body">
+                    <svg class="dg" viewBox="0 0 420 262" role="img" aria-label="System diagram: a photo passes through the network and a 7 by 7 grid, which proposes 98 boxes; the best ones are kept around the dog and the bicycle"><path class="dg__wire" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205"/><path class="dg__pulse" pathLength="100" d="M67 57 L210 57 L353 57 L353 205 L210 205 L67 205"/><path class="dg__tip" transform="translate(144 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(287 57) rotate(0)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(353 151) rotate(90)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(276 205) rotate(180)" d="M0-4 5 0 0 4"/><path class="dg__tip" transform="translate(133 205) rotate(180)" d="M0-4 5 0 0 4"/>
+                      <g class="dg__node" style="--at:0.000" transform="translate(8 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Photo</text><g transform="translate(12 34)"><g transform="translate(23 0)"><rect x="0" y="0" width="48" height="48" rx="5" fill="#cfe3f8"/><path d="M0 34Q18 22 48 31V43a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#93bf8c"/><circle cx="38" cy="10" r="4.5" fill="#fff3c9"/><rect x="9" y="29" width="13" height="7" rx="3" fill="#8a5a3b"/><path d="M11 34v7M20 34v7" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="28" r="3.6" fill="#8a5a3b"/><g fill="none" stroke="#2f3b52" stroke-width="1.6"><circle cx="33" cy="38" r="4"/><circle cx="43" cy="38" r="4"/><path d="M33 38l3-6h5l2 6"/></g></g></g></g>
+                      <g class="dg__node" style="--at:0.199" transform="translate(151 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Network</text><g transform="translate(12 34)"><rect class="a s" x="0" y="12" width="34" height="34" rx="2.5"/><rect class="a s" x="39" y="22" width="24" height="24" rx="2.5"/><rect class="a s" x="67" y="31" width="15" height="15" rx="2.5"/><rect class="a s" x="86" y="38" width="8" height="8" rx="2.5"/></g></g>
+                      <g class="dg__node" style="--at:0.397" transform="translate(294 10)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">7 × 7 grid</text><g transform="translate(12 34)"><g transform="translate(23 0)"><rect x="0" y="0" width="48" height="48" rx="5" fill="#cfe3f8"/><path d="M0 34Q18 22 48 31V43a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#93bf8c"/><circle cx="38" cy="10" r="4.5" fill="#fff3c9"/><rect x="9" y="29" width="13" height="7" rx="3" fill="#8a5a3b"/><path d="M11 34v7M20 34v7" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="28" r="3.6" fill="#8a5a3b"/><g fill="none" stroke="#2f3b52" stroke-width="1.6"><circle cx="33" cy="38" r="4"/><circle cx="43" cy="38" r="4"/><path d="M33 38l3-6h5l2 6"/></g><path class="g" d="M6.9 0V48M0 6.9H48"/><path class="g" d="M13.7 0V48M0 13.7H48"/><path class="g" d="M20.6 0V48M0 20.6H48"/><path class="g" d="M27.4 0V48M0 27.4H48"/><path class="g" d="M34.3 0V48M0 34.3H48"/><path class="g" d="M41.1 0V48M0 41.1H48"/></g></g></g>
+                      <g class="dg__node" style="--at:0.603" transform="translate(294 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">98 boxes</text><g transform="translate(12 34)"><g transform="translate(23 0)"><rect x="0" y="0" width="48" height="48" rx="5" fill="#cfe3f8"/><path d="M0 34Q18 22 48 31V43a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#93bf8c"/><circle cx="38" cy="10" r="4.5" fill="#fff3c9"/><rect x="9" y="29" width="13" height="7" rx="3" fill="#8a5a3b"/><path d="M11 34v7M20 34v7" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="28" r="3.6" fill="#8a5a3b"/><g fill="none" stroke="#2f3b52" stroke-width="1.6"><circle cx="33" cy="38" r="4"/><circle cx="43" cy="38" r="4"/><path d="M33 38l3-6h5l2 6"/></g><rect class="b" x="3" y="4" width="16" height="13" rx="1"/><rect class="b" x="17" y="9" width="20" height="16" rx="1"/><rect class="b" x="27" y="3" width="18" height="14" rx="1"/><rect class="b" x="6" y="24" width="22" height="19" rx="1"/><rect class="b" x="4" y="20" width="18" height="14" rx="1"/><rect class="b" x="28" y="29" width="18" height="15" rx="1"/><rect class="b" x="24" y="24" width="20" height="14" rx="1"/></g></g></g>
+                      <g class="dg__node" style="--at:0.801" transform="translate(151 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Clean-up</text><g transform="translate(12 34)"><rect class="f" x="0" y="3" width="44" height="10" rx="3"/><rect class="a" x="0" y="18" width="90" height="10" rx="3"/><rect class="f" x="0" y="33" width="30" height="10" rx="3"/><path class="x" d="M54 4l8 8m0-8l-8 8M40 34l8 8m0-8l-8 8"/></g></g>
+                      <g class="dg__node" style="--at:1.000" transform="translate(8 158)"><rect class="dg__box" width="118" height="94" rx="11"/><text class="dg__name" x="12" y="22">Objects</text><g transform="translate(12 34)"><g transform="translate(23 0)"><rect x="0" y="0" width="48" height="48" rx="5" fill="#cfe3f8"/><path d="M0 34Q18 22 48 31V43a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#93bf8c"/><circle cx="38" cy="10" r="4.5" fill="#fff3c9"/><rect x="9" y="29" width="13" height="7" rx="3" fill="#8a5a3b"/><path d="M11 34v7M20 34v7" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="28" r="3.6" fill="#8a5a3b"/><g fill="none" stroke="#2f3b52" stroke-width="1.6"><circle cx="33" cy="38" r="4"/><circle cx="43" cy="38" r="4"/><path d="M33 38l3-6h5l2 6"/></g><rect class="b" x="6" y="23" width="22" height="20" rx="1"/><rect class="b" x="28" y="30" width="19" height="13" rx="1"/></g></g></g>
+                    </svg>
                   </div>
                 </div>
-                <span class="work__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M4.27 12.67 3.33 11.73 10.4 4.67H4V3.33h8.67V12h-1.34V5.6l-7.06 7.07Z" /></svg>
-                </span>
               </div>
-              <div class="work__title"><span>YOLO From First Principles</span><span>Computer Vision</span></div>
-              <p class="work__desc">Object detection rebuilt layer by layer from the original paper.</p>
-            </a>
+              <div class="case__text">
+                <p class="case__cat">Computer Vision</p>
+                <h2><a href="projects/yolo-first-principles.html">YOLO From First Principles</a></h2>
+                <p class="case__desc">Object detection rebuilt layer by layer from the original paper.</p>
+                <ul class="case__points"><li>24 convolution layers, from the paper</li><li>Five-part loss written by hand</li><li>Learns 20 kinds of object</li></ul>
+                <ul class="case__stack" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul>
+                <div class="case__links"><span class="pill pill--dark" aria-hidden="true">See how it works →</span><a class="pill" href="https://github.com/prijall/Paper-Implementations/tree/main/YOLO" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </div>
+            </article>
           </div>
         </main>
 

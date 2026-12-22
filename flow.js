@@ -105,7 +105,7 @@
           api: { n: "FastAPI", s: "Connects every part", d: [2, 1], m: [2, 1], v: swap(["file", "/upload-doc"], ["chat", "/chat"], ["ok", "Indexed ✓"]) },
           split: { n: "Text splitter", s: "2,000 characters a piece", d: [3, 1], m: [2, 2], v: `<div class="v v-chunks">${rep(4, (i) => `<i data-w="on" style="--i:${i}"></i>`)}</div>` },
           embed: { n: "Embeddings", s: "Meaning as numbers", d: [4, 1], m: [2, 3], v: bars("on", 16) },
-          sql: { n: "SQLite", s: "Files and chat history", d: [1, 2], m: [1, 2], v: rows(["file", "contract.pdf", "id 1"], ["hist save", "Can I end it early?", "earlier"], ["save", "And how much notice?", "new"]) },
+          sql: { n: "SQLite", s: "Files and chat history", d: [1, 2], m: [1, 2], v: rows(["file hist save", "contract.pdf", "id 1"], ["hist save", "Can I end it early?", "earlier"], ["save", "And how much notice?", "new"]) },
           llm: { n: "Llama 3", s: "Runs locally in Ollama", d: [2, 2, 2, 1], m: [1, 4], v: swap(["rewrite", "“How much notice is needed to end the contract early?”"], ["read", "Reading the 2 passages…"], ["answer", "“30 days, in writing.”"]) },
           chroma: { n: "ChromaDB", s: "Searches by meaning", d: [4, 2], m: [2, 4], v: vectors({ near: "save hit", ask: "hit", label: "2 closest passages" }) },
         };
