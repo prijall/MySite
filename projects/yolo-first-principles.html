@@ -12,10 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222g" />
-    <link rel="stylesheet" href="../flow.css?v=20261222g" />
+    <link rel="stylesheet" href="../style.css?v=20261222i" />
+    <link rel="stylesheet" href="../flow.css?v=20261222i" />
     <script src="../script.js?v=20261222" defer></script>
-    <script src="../flow.js?v=20261222g" defer></script>
+    <script src="../flow.js?v=20261222i" defer></script>
   </head>
   <body>
     <div class="card">
@@ -54,12 +54,6 @@
             <section class="browser" aria-label="YOLO From First Principles case study">
               <div class="chrome">
                 <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="chrome__tabs" role="tablist" aria-label="Switch project">
-                  <a class="tab" href="stock-agent.html"><span class="tab__dot" style="background: #2563eb"></span><span>Stock-Agent MLOps</span></a>
-                  <a class="tab" href="docquery-rag.html"><span class="tab__dot" style="background: #10b981"></span><span>DocQuery RAG</span></a>
-                  <a class="tab" href="gpt-from-scratch.html"><span class="tab__dot" style="background: #7c3aed"></span><span>GPT From Scratch</span></a>
-                  <a class="tab is-active" href="yolo-first-principles.html" aria-current="page"><span class="tab__dot" style="background: #f97316"></span><span>YOLO First Principles</span></a>
-                </div>
                 <div class="chrome__bar">
                   <div class="chrome__nav" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
                   <div class="chrome__url">
@@ -72,43 +66,45 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <!-- Diagram on the left, description on the right (stacked on small screens) -->
+                  <!-- The diagram stays fixed on the left while the text on the right scrolls (stacked on small screens) -->
                   <div class="doc__split">
                     <!-- Animated system diagram, built by flow.js -->
                     <section class="flow" data-flow="yolo" aria-label="How it works"></section>
 
-                    <div class="doc__intro">
-                      <span class="tag">Computer Vision Study</span>
-                      <h2>Unified 7 × 7 grid regression, multi‑part loss, and IoU matching in PyTorch.</h2>
-                      <p>
-                        Rebuilt the original Redmon et al. YOLOv1 architecture directly from the paper to study
-                        how object detection can be reframed as a single end-to-end regression problem without
-                        region proposal networks.
-                      </p>
-                      <ul class="meta">
-                        <li><span>Role</span>Research Paper Implementation</li>
-                        <li><span>Year</span>2025</li>
-                        <li><span>Grid</span>7 × 7 spatial cells</li>
-                        <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul></li>
-                      </ul>
-                      <div class="doc__actions">
-                        <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                    <div class="doc__side">
+                      <div class="doc__intro">
+                        <span class="tag">Computer Vision Study</span>
+                        <h2>Unified 7 × 7 grid regression, multi‑part loss, and IoU matching in PyTorch.</h2>
+                        <p>
+                          Rebuilt the original Redmon et al. YOLOv1 architecture directly from the paper to study
+                          how object detection can be reframed as a single end-to-end regression problem without
+                          region proposal networks.
+                        </p>
+                        <ul class="meta">
+                          <li><span>Role</span>Research Paper Implementation</li>
+                          <li><span>Year</span>2025</li>
+                          <li><span>Grid</span>7 × 7 spatial cells</li>
+                          <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul></li>
+                        </ul>
+                        <div class="doc__actions">
+                          <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                        </div>
                       </div>
+
+                      <section class="edge" aria-labelledby="edge-title">
+                        <div class="edge__head">
+                          <h2 id="edge-title">What I did differently</h2>
+                          <a class="pill pill--dark" href="https://github.com/prijall/Paper-Implementations/tree/main/YOLO" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+                        </div>
+                        <ul class="doc__bullets">
+                          <li><b>Built from the paper, layer by layer</b>All 24 convolution layers and both final layers follow the original YOLOv1 design.</li>
+                          <li><b>The loss is written by hand</b>Five separate parts, with the paper’s weights: 5 for box position and size, 0.5 for empty cells.</li>
+                          <li><b>My own overlap measure</b>The IoU calculation is coded directly from box corners instead of taken from a library.</li>
+                          <li><b>Two versions to compare</b>One network is built from scratch. The other puts the same detection layers on a frozen, pre-trained ResNet-50.</li>
+                        </ul>
+                      </section>
                     </div>
                   </div>
-
-                  <section class="edge" aria-labelledby="edge-title">
-                    <div class="edge__head">
-                      <h2 id="edge-title">What I did differently</h2>
-                      <a class="pill pill--dark" href="https://github.com/prijall/Paper-Implementations/tree/main/YOLO" target="_blank" rel="noopener">See the code on GitHub ↗</a>
-                    </div>
-                    <ul class="doc__bullets">
-                      <li><b>Built from the paper, layer by layer</b>All 24 convolution layers and both final layers follow the original YOLOv1 design.</li>
-                      <li><b>The loss is written by hand</b>Five separate parts, with the paper’s weights: 5 for box position and size, 0.5 for empty cells.</li>
-                      <li><b>My own overlap measure</b>The IoU calculation is coded directly from box corners instead of taken from a library.</li>
-                      <li><b>Two versions to compare</b>One network is built from scratch. The other puts the same detection layers on a frozen, pre-trained ResNet-50.</li>
-                    </ul>
-                  </section>
 
                   <figure class="doc__figure">
                     <img src="../asset/yolo-v1.png" alt="YOLOv1 single-stage detection architecture" loading="lazy" />
@@ -124,26 +120,6 @@
             </section>
           </div>
 
-          <section class="window" aria-label="More works">
-            <div class="window__bar">
-              <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span>More works</span>
-            </div>
-            <div class="window__frame">
-              <a class="work" href="stock-agent.html">
-                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffffff;font-weight:500">Stock-Agent MLOps</div></div>
-                <div class="work__title"><span>Stock-Agent MLOps</span><span>MLOps Platform</span></div>
-              </a>
-              <a class="work" href="docquery-rag.html">
-                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#064e3b,#059669);color:#ecfdf5;font-weight:500">DocQuery RAG</div></div>
-                <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval</span></div>
-              </a>
-              <a class="work" href="gpt-from-scratch.html">
-                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#3b0764,#7c3aed);color:#f5f3ff;font-weight:500">GPT From Scratch</div></div>
-                <div class="work__title"><span>GPT From Scratch</span><span>LLM Study</span></div>
-              </a>
-            </div>
-          </section>
         </main>
 
         <footer class="footer">

@@ -12,10 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222g" />
-    <link rel="stylesheet" href="../flow.css?v=20261222g" />
+    <link rel="stylesheet" href="../style.css?v=20261222i" />
+    <link rel="stylesheet" href="../flow.css?v=20261222i" />
     <script src="../script.js?v=20261222" defer></script>
-    <script src="../flow.js?v=20261222g" defer></script>
+    <script src="../flow.js?v=20261222i" defer></script>
   </head>
   <body>
     <div class="card">
@@ -54,12 +54,6 @@
             <section class="browser" aria-label="Stock-Agent MLOps case study">
               <div class="chrome">
                 <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="chrome__tabs" role="tablist" aria-label="Switch project">
-                  <a class="tab is-active" href="stock-agent.html" aria-current="page"><span class="tab__dot" style="background: #2563eb"></span><span>Stock-Agent MLOps</span></a>
-                  <a class="tab" href="docquery-rag.html"><span class="tab__dot" style="background: #10b981"></span><span>DocQuery RAG</span></a>
-                  <a class="tab" href="gpt-from-scratch.html"><span class="tab__dot" style="background: #7c3aed"></span><span>GPT From Scratch</span></a>
-                  <a class="tab" href="yolo-first-principles.html"><span class="tab__dot" style="background: #f97316"></span><span>YOLO First Principles</span></a>
-                </div>
                 <div class="chrome__bar">
                   <div class="chrome__nav" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
                   <div class="chrome__url">
@@ -72,44 +66,46 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <!-- Diagram on the left, description on the right (stacked on small screens) -->
+                  <!-- The diagram stays fixed on the left while the text on the right scrolls (stacked on small screens) -->
                   <div class="doc__split">
                     <!-- Animated system diagram, built by flow.js -->
                     <section class="flow" data-flow="stock" aria-label="How it works"></section>
 
-                    <div class="doc__intro">
-                      <span class="tag">MLOps Platform</span>
-                      <h2>From notebook LSTM forecasting to observable, self-healing production infrastructure.</h2>
-                      <p>
-                        Most time-series forecasting projects end at a static notebook chart. Stock‑Agent MLOps
-                        bridges deep-learning forecasting, multi-agent market analysis, and production operations
-                        into one automated, observable loop.
-                      </p>
-                      <ul class="meta">
-                        <li><span>Role</span>Sole Architect &amp; ML Systems Engineer</li>
-                        <li><span>Year</span>2026</li>
-                        <li><span>Memory</span>24-hour semantic cache</li>
-                        <li class="meta__stack"><span>Stack</span><ul><li>PyTorch</li><li>FastAPI</li><li>LangGraph</li><li>MLflow</li><li>Qdrant</li><li>Redis</li><li>Kubernetes</li></ul></li>
-                      </ul>
-                      <div class="doc__actions">
-                        <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                    <div class="doc__side">
+                      <div class="doc__intro">
+                        <span class="tag">MLOps Platform</span>
+                        <h2>From notebook LSTM forecasting to observable, self-healing production infrastructure.</h2>
+                        <p>
+                          Most time-series forecasting projects end at a static notebook chart. Stock‑Agent MLOps
+                          bridges deep-learning forecasting, multi-agent market analysis, and production operations
+                          into one automated, observable loop.
+                        </p>
+                        <ul class="meta">
+                          <li><span>Role</span>Sole Architect &amp; ML Systems Engineer</li>
+                          <li><span>Year</span>2026</li>
+                          <li><span>Memory</span>24-hour semantic cache</li>
+                          <li class="meta__stack"><span>Stack</span><ul><li>PyTorch</li><li>FastAPI</li><li>LangGraph</li><li>MLflow</li><li>Qdrant</li><li>Redis</li><li>Kubernetes</li></ul></li>
+                        </ul>
+                        <div class="doc__actions">
+                          <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                        </div>
                       </div>
+
+                      <section class="edge" aria-labelledby="edge-title">
+                        <div class="edge__head">
+                          <h2 id="edge-title">What I did differently</h2>
+                          <a class="pill pill--dark" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+                        </div>
+                        <ul class="doc__bullets">
+                          <li><b>It learns the whole market first</b>One parent model studies the S&amp;P 500. Each stock’s model starts from what it learned, with those LSTM layers frozen.</li>
+                          <li><b>It trains its own missing models</b>Ask for a stock it has never seen and it starts training in the background, then has the forecast waiting.</li>
+                          <li><b>It remembers by meaning</b>Finished reports are stored in Qdrant. A close match from the last 24 hours is reused, so the agents don’t run again.</li>
+                          <li><b>One AI checks another</b>A critic agent reviews every report against the forecast before you see it.</li>
+                          <li><b>It watches itself</b>It measures how far the market has drifted from what the model learned, and scores how trustworthy its reports are.</li>
+                        </ul>
+                      </section>
                     </div>
                   </div>
-
-                  <section class="edge" aria-labelledby="edge-title">
-                    <div class="edge__head">
-                      <h2 id="edge-title">What I did differently</h2>
-                      <a class="pill pill--dark" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">See the code on GitHub ↗</a>
-                    </div>
-                    <ul class="doc__bullets">
-                      <li><b>It learns the whole market first</b>One parent model studies the S&amp;P 500. Each stock’s model starts from what it learned, with those LSTM layers frozen.</li>
-                      <li><b>It trains its own missing models</b>Ask for a stock it has never seen and it starts training in the background, then has the forecast waiting.</li>
-                      <li><b>It remembers by meaning</b>Finished reports are stored in Qdrant. A close match from the last 24 hours is reused, so the agents don’t run again.</li>
-                      <li><b>One AI checks another</b>A critic agent reviews every report against the forecast before you see it.</li>
-                      <li><b>It watches itself</b>It measures how far the market has drifted from what the model learned, and scores how trustworthy its reports are.</li>
-                    </ul>
-                  </section>
 
                   <div class="code-bar">
                     <code>git clone https://github.com/prijall/Stock-Agent-MLOps-Project.git &amp;&amp; cd Stock-Agent-MLOps-Project &amp;&amp; docker compose up --build</code>
@@ -120,26 +116,6 @@
             </section>
           </div>
 
-          <section class="window" aria-label="More works">
-            <div class="window__bar">
-              <div class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span>More works</span>
-            </div>
-            <div class="window__frame">
-              <a class="work" href="docquery-rag.html">
-                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#064e3b,#059669);color:#ecfdf5;font-weight:500">DocQuery RAG</div></div>
-                <div class="work__title"><span>DocQuery RAG</span><span>Private Retrieval</span></div>
-              </a>
-              <a class="work" href="gpt-from-scratch.html">
-                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#3b0764,#7c3aed);color:#f5f3ff;font-weight:500">GPT From Scratch</div></div>
-                <div class="work__title"><span>GPT From Scratch</span><span>LLM Study</span></div>
-              </a>
-              <a class="work" href="yolo-first-principles.html">
-                <div class="work__img"><div class="work__art" style="background: linear-gradient(135deg,#9a3412,#f97316);color:#fff7ed;font-weight:500">YOLO First Principles</div></div>
-                <div class="work__title"><span>YOLO First Principles</span><span>Computer Vision</span></div>
-              </a>
-            </div>
-          </section>
         </main>
 
         <footer class="footer">

@@ -229,6 +229,7 @@
   const flow = FLOWS[root.dataset.flow];
   if (!flow) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pinned = window.matchMedia("(min-width: 1160px) and (min-height: 640px)"); // same as in flow.css
   const canTravel = window.CSS && CSS.supports("offset-path", 'path("M0 0L1 1")') && "animate" in Element.prototype;
   const ICON = {
     pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>',
@@ -318,7 +319,7 @@
     const ids = Object.keys(scene.lanes);
     const x = (id) => ((ids.indexOf(id) + 0.5) / ids.length) * 100;
     const skip = (id) => (scene.skip?.includes(id) ? " is-skipped" : "");
-    let html = "", open = "";
+    let html = "", open = "", works = 0; // work done in a lane sits two to a row while the diagram is pinned
     scene.steps.forEach((s, i) => {
       if ((s.group || "") !== open) {
         if (open) html += "</div>";
@@ -329,7 +330,7 @@
         const reply = text[0] === "<";
         const label = reply ? text.slice(1) : text;
         const [x1, x2] = [x(a), x(b)];
-        const cls = a === b ? "seq__work" : `${x2 < x1 ? "is-left" : ""}${reply ? " is-reply" : ""}`;
+        const cls = a === b ? `seq__work ${works++ % 2 ? "is-second" : "is-first"}` : `${x2 < x1 ? "is-left" : ""}${reply ? " is-reply" : ""}`;
         html += `<div class="seq__msg ${cls}" data-step="${i}" data-a="${a}" data-b="${b}" style="--x:${Math.min(x1, x2)}%;--len:${Math.abs(x2 - x1)}%"><span>${label}</span>${a === b ? "" : "<i></i><u></u>"}</div>`;
       });
     });
@@ -375,6 +376,11 @@
         const label = m.firstElementChild;
         const W = m.offsetWidth, w = label.offsetWidth;
         const from = parseFloat(m.style.getPropertyValue("--x")), len = parseFloat(m.style.getPropertyValue("--len"));
+        if (pinned.matches && m.classList.contains("seq__work")) {
+          const middle = (from / 100) * W;
+          label.style.left = `${m.classList.contains("is-first") ? middle - w - 4 : middle + 4}px`;
+          return;
+        }
         label.style.left = `${Math.max(0, Math.min(W - w, ((from + len / 2) / 100) * W - w / 2))}px`;
       });
       return;
@@ -584,6 +590,8 @@
     layout();
     fitCaption();
   });
+
+  pinned.addEventListener("change", layout);
 
   // Play only while the diagram is on screen.
   new IntersectionObserver(
