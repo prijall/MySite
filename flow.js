@@ -360,7 +360,7 @@
     scene.steps.forEach((s) => {
       b.textContent = s.t;
       span.textContent = s.x;
-      max = Math.max(max, cap.offsetHeight);
+      max = Math.max(max, Math.ceil(cap.getBoundingClientRect().height));
     });
     [b.textContent, span.textContent] = now;
     cap.style.minHeight = `${max}px`;

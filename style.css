@@ -16,6 +16,8 @@
   --text-h3: clamp(1.25rem, 1.13rem + 0.5vw, 1.5rem); /* 20 to 24 */
   --text-h2: clamp(1.5rem, 1.38rem + 0.5vw, 1.75rem); /* 24 to 28 */
   --text-h1: clamp(1.625rem, 1.36rem + 1.08vw, 2rem); /* 26 to 32 */
+  --text-page: clamp(2rem, 1.55rem + 1.85vw, 3rem); /* 32 to 48: page and project titles */
+  --text-section: clamp(1.375rem, 1.26rem + 0.5vw, 1.75rem); /* 22 to 28: sections inside a project */
   /* Big type is set tighter than small type. */
   --track-display: -0.028em;
   --track-heading: -0.02em;
@@ -1032,23 +1034,24 @@ a.pill--dark:hover svg {
    WORKS GALLERY
    ========================================================================== */
 .page-intro {
-  margin-top: 108px;
-  font-size: var(--text-lg);
-  line-height: 1.35;
+  margin-top: 112px;
+  font-size: var(--text-page);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.038em;
   text-align: center;
   padding: 0 20px;
-  letter-spacing: -0.014em;
-  text-wrap: balance;
 }
 
 .page-intro span {
+  display: block;
   color: var(--ink-60);
 }
 
 .works-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px 12px;
+  gap: 44px 12px;
   width: 100%;
   margin: 0 auto;
   padding: 72px 12px 120px;
@@ -1080,20 +1083,45 @@ a.pill--dark:hover svg {
 
 .work__title {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: var(--text-base);
-  line-height: 1.35;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 0 4px;
+  line-height: 1.3;
 }
 
 .work__title span:first-child {
+  font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); /* 19 to 22 */
   font-weight: 500;
+  letter-spacing: -0.024em;
 }
 
 .work__title span:last-child {
   font-size: var(--text-sm);
   letter-spacing: var(--track-small);
   color: var(--ink-60);
+}
+
+.work__desc {
+  max-width: 46ch;
+  margin-top: -8px;
+  padding: 0 4px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink-60);
+  text-wrap: pretty;
+}
+
+/* The small "More works" cards under each project */
+.window .work__title {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.window .work__title span:first-child {
+  font-size: var(--text-base);
+  letter-spacing: -0.012em;
 }
 
 .work__arrow {
@@ -1410,7 +1438,7 @@ a.pill--dark:hover svg {
    PROJECT DETAIL — macOS / Chrome Browser Window
    ========================================================================== */
 .project-head {
-  margin-top: 84px;
+  margin-top: 76px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1420,15 +1448,19 @@ a.pill--dark:hover svg {
 }
 
 .project-head h1 {
-  font-size: var(--text-h2);
+  font-size: var(--text-page);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: var(--track-heading);
+  line-height: 1.08;
+  letter-spacing: -0.038em;
 }
 
 .project-head p {
-  font-size: var(--text-base);
+  max-width: 34em;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
   color: var(--ink-60);
+  text-wrap: balance;
 }
 
 .browser-wrap {
