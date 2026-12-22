@@ -297,13 +297,56 @@
   box-shadow: inset 0 0 0 1px #d9e1ec;
 }
 
+/* Side by side, the headline and one whole project fit in the window. Rows follow the window's height
+   (218px is the menu, headline and margins); taller windows give the extra room to the headline. */
 @media (min-width: 940px) {
+  .works {
+    --row: clamp(380px, 100svh - 218px, 580px);
+    --spare: max(0px, (100svh - 798px) / 2);
+  }
+
+  .works .page-intro {
+    margin-top: min(24px + var(--spare), 104px);
+    font-size: min(3.1vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .works .page-intro span {
+    display: inline;
+  }
+
+  .cases {
+    padding-top: min(26px + var(--spare), 64px);
+  }
+
   .case {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    min-height: var(--row);
+  }
+
+  .shot {
+    padding: 24px;
+  }
+
+  /* As wide as fits: the diagram is 1.6 times wider than it is tall. */
+  .win {
+    max-width: min(660px, (var(--row) - 128px) * 1.6);
   }
 
   .case__text {
-    padding: 30px clamp(24px, 3vw, 48px);
+    padding: 16px clamp(24px, 3vw, 48px);
+  }
+
+  .case__points {
+    margin-top: 16px;
+  }
+
+  .case__stack {
+    margin-top: 20px;
+  }
+
+  .case__links {
+    margin-top: 22px;
   }
 }
 
