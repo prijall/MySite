@@ -12,8 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222c" />
+    <link rel="stylesheet" href="../style.css?v=20261222d" />
+    <link rel="stylesheet" href="../flow.css?v=20261222d" />
     <script src="../script.js?v=20261222" defer></script>
+    <script src="../flow.js?v=20261222d" defer></script>
   </head>
   <body>
     <div class="card">
@@ -70,37 +72,38 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <div class="doc__intro">
-                    <span class="tag"><small>01</small> Language Model Study</span>
-                    <h2>Understanding masked self-attention and autoregressive generation from the tensor level up.</h2>
-                    <ul class="meta">
-                      <li><span>Role</span>First-Principles Implementation</li>
-                      <li><span>Year</span>2025</li>
-                      <li><span>Architecture</span>Decoder-only Transformer</li>
-                      <li><span>Stack</span>Python, PyTorch, NumPy, Colab</li>
+                  <!-- Animated system diagram, built by flow.js -->
+                  <section class="flow" data-flow="gpt" aria-label="How it works"></section>
+
+                  <section class="edge" aria-labelledby="edge-title">
+                    <div class="edge__head">
+                      <h2 id="edge-title">What I did differently</h2>
+                      <a class="pill pill--dark" href="https://github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+                    </div>
+                    <ul class="doc__bullets">
+                      <li><b>No ready-made Transformer</b>Attention, masking, multiple heads and residual blocks are written by hand from basic PyTorch layers.</li>
+                      <li><b>My own tokenizer</b>It works letter by letter with a 65-character vocabulary, so there is no hidden library step.</li>
+                      <li><b>Small enough to understand</b>About 210,000 parameters. You can trace a single letter through the entire model.</li>
+                      <li><b>Tested on text it never saw</b>A tenth of the data is held back, and the loss is measured on both parts during training.</li>
                     </ul>
+                  </section>
+
+                  <div class="doc__intro">
+                    <span class="tag">Language Model Study</span>
+                    <h2>Understanding masked self-attention and autoregressive generation from the tensor level up.</h2>
                     <p>
                       Implemented a full decoder-only GPT architecture without high-level transformer wrappers—covering
                       token &amp; positional embeddings, lower-triangular causal masking, multi-head self-attention,
                       residual blocks, layer norm, and next-token sampling.
                     </p>
+                    <ul class="meta">
+                      <li><span>Role</span>First-Principles Implementation</li>
+                      <li><span>Year</span>2025</li>
+                      <li><span>Architecture</span>Decoder-only Transformer</li>
+                      <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Colab</li></ul></li>
+                    </ul>
                     <div class="doc__actions">
-                      <a class="pill pill--dark" href="https://github.com/prijall/DeepLearning/blob/main/LLMs/Code/GPT_Dev.ipynb" target="_blank" rel="noopener">View Notebook ↗</a>
                       <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                    </div>
-                  </div>
-
-                  <div class="doc__row">
-                    <div class="doc__title">
-                      <span class="tag"><small>02</small> Mechanisms</span>
-                      <h3>Core blocks implemented by hand</h3>
-                    </div>
-                    <div class="doc__copy">
-                      <ul class="doc__bullets">
-                        <li>Scaled dot-product masked self-attention preventing future token leakage during training.</li>
-                        <li>Multi-head attention concatenation, projection layers, dropout, and pre-norm residual connections.</li>
-                        <li>Custom batch sampling, AdamW training loop, and autoregressive text generation.</li>
-                      </ul>
                     </div>
                   </div>
 

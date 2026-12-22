@@ -12,8 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222c" />
+    <link rel="stylesheet" href="../style.css?v=20261222d" />
+    <link rel="stylesheet" href="../flow.css?v=20261222d" />
     <script src="../script.js?v=20261222" defer></script>
+    <script src="../flow.js?v=20261222d" defer></script>
   </head>
   <body>
     <div class="card">
@@ -70,41 +72,38 @@
 
               <div class="browser__body">
                 <div class="doc">
-                  <div class="doc__intro">
-                    <span class="tag"><small>01</small> Private Retrieval</span>
-                    <h2>100% local semantic search and grounded Q&amp;A over sensitive documents.</h2>
-                    <ul class="meta">
-                      <li><span>Role</span>Creator &amp; Backend Engineer</li>
-                      <li><span>Year</span>2026</li>
-                      <li><span>Formats</span>PDF, DOCX, HTML</li>
-                      <li><span>Stack</span>Python, FastAPI, Streamlit, Ollama, LangChain, ChromaDB, SQLite, Docker</li>
+                  <!-- Animated system diagram, built by flow.js -->
+                  <section class="flow" data-flow="docquery" aria-label="How it works"></section>
+
+                  <section class="edge" aria-labelledby="edge-title">
+                    <div class="edge__head">
+                      <h2 id="edge-title">What I did differently</h2>
+                      <a class="pill pill--dark" href="https://github.com/prijall/DocQuery-RAG_System" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+                    </div>
+                    <ul class="doc__bullets">
+                      <li><b>Private by design</b>The language model, embeddings and database all run on your own computer. No document goes to an outside AI service.</li>
+                      <li><b>It understands follow-up questions</b>“And how much notice?” is rewritten into a complete question from the chat history before it searches.</li>
+                      <li><b>Deleting really deletes</b>Every piece carries its file’s id, so removing a document also removes all of its pieces from the search index.</li>
+                      <li><b>No half-finished uploads</b>If indexing fails, the file’s record is removed too, so the list only shows documents you can search.</li>
                     </ul>
+                  </section>
+
+                  <div class="doc__intro">
+                    <span class="tag">Private Retrieval</span>
+                    <h2>100% local semantic search and grounded Q&amp;A over sensitive documents.</h2>
                     <p>
                       DocQuery RAG keeps every stage of document Q&amp;A—parsing, HuggingFace embeddings,
                       ChromaDB vector indexing, and Ollama LLM generation—completely inside local Docker
                       containers with zero external API calls.
                     </p>
+                    <ul class="meta">
+                      <li><span>Role</span>Creator &amp; Backend Engineer</li>
+                      <li><span>Year</span>2026</li>
+                      <li><span>Formats</span>PDF, DOCX, HTML</li>
+                      <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>FastAPI</li><li>Streamlit</li><li>Ollama</li><li>LangChain</li><li>ChromaDB</li><li>SQLite</li><li>Docker</li></ul></li>
+                    </ul>
                     <div class="doc__actions">
-                      <a class="pill pill--dark" href="https://github.com/prijall/DocQuery-RAG_System" target="_blank" rel="noopener">View on GitHub ↗</a>
                       <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                    </div>
-                  </div>
-
-                  <div class="doc__row">
-                    <div class="doc__title">
-                      <span class="tag"><small>02</small> Pipeline</span>
-                      <h3>Clean separation between API, retrieval, and chat state</h3>
-                    </div>
-                    <div class="doc__copy">
-                      <p>
-                        FastAPI isolates ingestion and retrieval endpoints from the Streamlit interface, while
-                        SQLite persists multi-turn chat history locally so follow-up questions remain grounded.
-                      </p>
-                      <ul class="doc__bullets">
-                        <li>Multi-format ingestion for PDF, DOCX, and HTML with semantic chunking.</li>
-                        <li>Local HuggingFace embeddings stored in ChromaDB for fast vector retrieval.</li>
-                        <li>Containerized with Docker for repeatable one-command local execution.</li>
-                      </ul>
                     </div>
                   </div>
 

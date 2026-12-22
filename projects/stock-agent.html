@@ -12,8 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="../style.css?v=20261222c" />
+    <link rel="stylesheet" href="../style.css?v=20261222d" />
+    <link rel="stylesheet" href="../flow.css?v=20261222d" />
     <script src="../script.js?v=20261222" defer></script>
+    <script src="../flow.js?v=20261222d" defer></script>
   </head>
   <body>
     <div class="card">
@@ -70,77 +72,39 @@
 
               <div class="browser__body">
                 <div class="doc">
+                  <!-- Animated system diagram, built by flow.js -->
+                  <section class="flow" data-flow="stock" aria-label="How it works"></section>
+
+                  <section class="edge" aria-labelledby="edge-title">
+                    <div class="edge__head">
+                      <h2 id="edge-title">What I did differently</h2>
+                      <a class="pill pill--dark" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">See the code on GitHub ↗</a>
+                    </div>
+                    <ul class="doc__bullets">
+                      <li><b>It learns the whole market first</b>One parent model studies the S&amp;P 500. Each stock’s model starts from what it learned, with those LSTM layers frozen.</li>
+                      <li><b>It trains its own missing models</b>Ask for a stock it has never seen and it starts training in the background, then has the forecast waiting.</li>
+                      <li><b>It remembers by meaning</b>Finished reports are stored in Qdrant. A close match from the last 24 hours is reused, so the agents don’t run again.</li>
+                      <li><b>One AI checks another</b>A critic agent reviews every report against the forecast before you see it.</li>
+                      <li><b>It watches itself</b>It measures how far the market has drifted from what the model learned, and scores how trustworthy its reports are.</li>
+                    </ul>
+                  </section>
+
                   <div class="doc__intro">
-                    <span class="tag"><small>01</small> MLOps Platform</span>
+                    <span class="tag">MLOps Platform</span>
                     <h2>From notebook LSTM forecasting to observable, self-healing production infrastructure.</h2>
+                    <p>
+                      Most time-series forecasting projects end at a static notebook chart. Stock‑Agent MLOps
+                      bridges deep-learning forecasting, multi-agent market analysis, and production operations
+                      into one automated, observable loop.
+                    </p>
                     <ul class="meta">
                       <li><span>Role</span>Sole Architect &amp; ML Systems Engineer</li>
                       <li><span>Year</span>2026</li>
                       <li><span>Latency</span>&lt;1ms semantic cache</li>
-                      <li><span>Stack</span>PyTorch, FastAPI, LangGraph, MLflow, Qdrant, Redis, Kubernetes</li>
+                      <li class="meta__stack"><span>Stack</span><ul><li>PyTorch</li><li>FastAPI</li><li>LangGraph</li><li>MLflow</li><li>Qdrant</li><li>Redis</li><li>Kubernetes</li></ul></li>
                     </ul>
-                    <p>
-                      Most time-series forecasting projects end at a static notebook chart. Stock-Agent MLOps
-                      bridges deep-learning forecasting, multi-agent market analysis, and production operations
-                      into one automated, observable loop.
-                    </p>
                     <div class="doc__actions">
-                      <a class="pill pill--dark" href="https://github.com/prijall/Stock-Agent-MLOps-Project" target="_blank" rel="noopener">View on GitHub ↗</a>
                       <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                    </div>
-                  </div>
-
-                  <figure class="doc__figure">
-                    <svg viewBox="0 0 640 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stock-Agent MLOps system architecture">
-                      <rect x="12" y="20" width="136" height="58" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
-                      <text x="80" y="45" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">FastAPI + Streamlit</text>
-                      <text x="80" y="62" text-anchor="middle" fill="#64748B" font-size="10">Gateway &amp; UI</text>
-
-                      <path d="M148 49 H192" stroke="#94A3B8" stroke-width="1.4" />
-                      <path d="M186 44 L193 49 L186 54" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-
-                      <rect x="195" y="20" width="156" height="58" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
-                      <text x="273" y="45" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">Semantic Cache</text>
-                      <text x="273" y="62" text-anchor="middle" fill="#64748B" font-size="10">Redis + Qdrant (&lt;1ms)</text>
-
-                      <path d="M351 49 H396" stroke="#94A3B8" stroke-width="1.4" />
-                      <path d="M390 44 L397 49 L390 54" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-
-                      <rect x="399" y="14" width="228" height="70" rx="10" fill="#0F172A" />
-                      <text x="513" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="500">Intelligence Core</text>
-                      <text x="513" y="57" text-anchor="middle" fill="#93C5FD" font-size="10">PyTorch LSTM + Transfer Learning</text>
-                      <text x="513" y="72" text-anchor="middle" fill="#CBD5E1" font-size="10">LangGraph Multi-Agent + Ollama</text>
-
-                      <path d="M273 78 V124" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4" />
-                      <path d="M513 84 V124" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4" />
-
-                      <rect x="12" y="128" width="298" height="62" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
-                      <text x="161" y="154" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">Observability &amp; Tracking</text>
-                      <text x="161" y="171" text-anchor="middle" fill="#64748B" font-size="10">MLflow Experiment Registry · Prometheus · Grafana</text>
-
-                      <rect x="330" y="128" width="297" height="62" rx="10" fill="#FFFFFF" stroke="#D5DFEE" />
-                      <text x="478.5" y="154" text-anchor="middle" fill="#111111" font-size="12" font-weight="500">Resilience &amp; Delivery</text>
-                      <text x="478.5" y="171" text-anchor="middle" fill="#64748B" font-size="10">Docker · Kubernetes Auto-Healing · GitHub Actions</text>
-                    </svg>
-                    <figcaption class="doc__caption">System topology spanning caching, deep-learning inference, multi-agent reasoning, and Kubernetes telemetry.</figcaption>
-                  </figure>
-
-                  <div class="doc__row">
-                    <div class="doc__title">
-                      <span class="tag"><small>02</small> Engineering</span>
-                      <h3>Reliability over notebook accuracy</h3>
-                    </div>
-                    <div class="doc__copy">
-                      <p>
-                        Training a fresh sequence model from scratch for every ticker is costly. Transfer learning
-                        across related series reduces training overhead while MLflow tracks every run, parameter,
-                        and promoted artifact.
-                      </p>
-                      <ul class="doc__bullets">
-                        <li>Sub-millisecond (&lt;1ms) repeat inference via Redis + Qdrant semantic vector caching.</li>
-                        <li>LangGraph multi-agent orchestration combining quantitative forecasts with structured analysis.</li>
-                        <li>Prometheus metrics, Grafana dashboards, and Kubernetes auto-healing probes.</li>
-                      </ul>
                     </div>
                   </div>
 
