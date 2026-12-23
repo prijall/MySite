@@ -1149,7 +1149,7 @@
 .seq__msg {
   position: relative;
   height: 31px;
-  opacity: 0;
+  opacity: 0.3; /* messages still to come are faint, so the whole flow shows from the start */
   transition: opacity 0.3s;
 }
 
@@ -1364,6 +1364,12 @@
   display: flex;
   flex-direction: column;
   gap: 56px;
+}
+
+/* Role, year and stack close the column */
+.doc__facts {
+  display: grid;
+  gap: 20px;
 }
 
 @media (min-width: 700px) {

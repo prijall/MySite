@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../style.css?v=20261222i" />
-    <link rel="stylesheet" href="../flow.css?v=20261222i" />
+    <link rel="stylesheet" href="../flow.css?v=20261223a" />
     <script src="../script.js?v=20261222" defer></script>
     <script src="../flow.js?v=20261222i" defer></script>
   </head>
@@ -47,7 +47,7 @@
         <main>
           <div class="project-head reveal">
             <h1>DocQuery RAG</h1>
-            <p>Privacy-first local document question answering</p>
+            <p>Ask questions about your private files, on your own computer</p>
           </div>
 
           <div class="browser-wrap reveal" style="--rd: 0.08s">
@@ -74,21 +74,10 @@
                     <div class="doc__side">
                       <div class="doc__intro">
                         <span class="tag">Private Retrieval</span>
-                        <h2>100% local semantic search and grounded Q&amp;A over sensitive documents.</h2>
+                        <h2>Ask your documents questions without sending them anywhere.</h2>
                         <p>
-                          DocQuery RAG keeps every stage of document Q&amp;A—parsing, HuggingFace embeddings,
-                          ChromaDB vector indexing, and Ollama LLM generation—on your own computer. The app and
-                          its database run in Docker, and Ollama runs right beside them.
+                          Add a PDF, Word or web file and ask about it in plain words. DocQuery finds the passages that match, and Llama 3 writes the answer from them. The app and its database run in Docker, with Ollama right beside them.
                         </p>
-                        <ul class="meta">
-                          <li><span>Role</span>Creator &amp; Backend Engineer</li>
-                          <li><span>Year</span>2026</li>
-                          <li><span>Formats</span>PDF, DOCX, HTML</li>
-                          <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>FastAPI</li><li>Streamlit</li><li>Ollama</li><li>LangChain</li><li>ChromaDB</li><li>SQLite</li><li>Docker</li></ul></li>
-                        </ul>
-                        <div class="doc__actions">
-                          <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                        </div>
                       </div>
 
                       <section class="edge" aria-labelledby="edge-title">
@@ -103,6 +92,18 @@
                           <li><b>No half-finished uploads</b>If indexing fails, the file’s record is removed too, so the list only shows documents you can search.</li>
                         </ul>
                       </section>
+
+                      <div class="doc__facts">
+                        <ul class="meta">
+                          <li><span>Role</span>Creator &amp; Backend Engineer</li>
+                          <li><span>Year</span>2026</li>
+                          <li><span>Formats</span>PDF, DOCX, HTML</li>
+                          <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>FastAPI</li><li>Streamlit</li><li>Ollama</li><li>LangChain</li><li>ChromaDB</li><li>SQLite</li><li>Docker</li></ul></li>
+                        </ul>
+                        <div class="doc__actions">
+                          <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                        </div>
+                      </div>
                     </div>
                   </div>
 

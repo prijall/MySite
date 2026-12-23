@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../style.css?v=20261222i" />
-    <link rel="stylesheet" href="../flow.css?v=20261222i" />
+    <link rel="stylesheet" href="../flow.css?v=20261223a" />
     <script src="../script.js?v=20261222" defer></script>
     <script src="../flow.js?v=20261222i" defer></script>
   </head>
@@ -47,7 +47,7 @@
         <main>
           <div class="project-head reveal">
             <h1>YOLO From First Principles</h1>
-            <p>Single-stage object detection rebuilt directly from the 2016 research paper</p>
+            <p>Object detection, rebuilt from the 2016 research paper</p>
           </div>
 
           <div class="browser-wrap reveal" style="--rd: 0.08s">
@@ -74,21 +74,10 @@
                     <div class="doc__side">
                       <div class="doc__intro">
                         <span class="tag">Computer Vision Study</span>
-                        <h2>Unified 7 × 7 grid regression, multi‑part loss, and IoU matching in PyTorch.</h2>
+                        <h2>Finding every object in a photo with a single look.</h2>
                         <p>
-                          Rebuilt the original Redmon et al. YOLOv1 architecture directly from the paper to study
-                          how object detection can be reframed as a single end-to-end regression problem without
-                          region proposal networks.
+                          Older detectors checked a photo region by region. YOLO divides it into a 7 × 7 grid and predicts every box in one pass. I rebuilt that network in PyTorch, straight from the paper, to learn how it works.
                         </p>
-                        <ul class="meta">
-                          <li><span>Role</span>Research Paper Implementation</li>
-                          <li><span>Year</span>2025</li>
-                          <li><span>Grid</span>7 × 7 spatial cells</li>
-                          <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul></li>
-                        </ul>
-                        <div class="doc__actions">
-                          <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
-                        </div>
                       </div>
 
                       <section class="edge" aria-labelledby="edge-title">
@@ -103,6 +92,18 @@
                           <li><b>Two versions to compare</b>One network is built from scratch. The other puts the same detection layers on a frozen, pre-trained ResNet-50.</li>
                         </ul>
                       </section>
+
+                      <div class="doc__facts">
+                        <ul class="meta">
+                          <li><span>Role</span>Research Paper Implementation</li>
+                          <li><span>Year</span>2025</li>
+                          <li><span>Grid</span>7 × 7 spatial cells</li>
+                          <li class="meta__stack"><span>Stack</span><ul><li>Python</li><li>PyTorch</li><li>Torchvision</li><li>NumPy</li></ul></li>
+                        </ul>
+                        <div class="doc__actions">
+                          <a class="pill" style="background: #f4f6fa" href="../works.html">All Works</a>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
