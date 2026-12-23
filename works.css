@@ -52,7 +52,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 660px;
+  max-width: 720px;
   border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
@@ -112,7 +112,7 @@
   --box: #f7f9fc;
   --line: #d9e1ec;
   --word: #111111;
-  --loop: 6s;
+  --loop: 9s;
 }
 
 .case--stock { --acc: #6aa8ff; --soft: #3b4757; --box: #1d242e; --line: #344051; --word: #f1f4f8; }
@@ -147,9 +147,15 @@
 
 .dg__pulse.is-loop {
   stroke-dasharray: 5 95;
+  animation-name: dg-pulse-loop;
 }
 
 @keyframes dg-pulse {
+  from { stroke-dashoffset: 2.5; }
+  84%, 100% { stroke-dashoffset: -101; } /* the last stretch holds on the finished result */
+}
+
+@keyframes dg-pulse-loop {
   from { stroke-dashoffset: 2.5; }
   to { stroke-dashoffset: -97.5; }
 }
@@ -173,8 +179,59 @@
   letter-spacing: -0.01em;
 }
 
+/* The caption between the two rows of boxes says what the current step does. */
+.dg__say {
+  fill: var(--word);
+  font-size: 14px;
+  letter-spacing: -0.005em;
+  opacity: 0;
+  animation: dg-say var(--loop) linear calc(var(--at) * var(--loop)) infinite;
+}
+
+@keyframes dg-say {
+  0% { opacity: 0; }
+  1.5%, 13.5% { opacity: 1; }
+  15%, 100% { opacity: 0; }
+}
+
+/* Each drawing is complete at rest, clears just before the light arrives, then acts out its step. */
+[class*="do-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--loop) var(--ease-out) calc(var(--at) * var(--loop) + min(var(--n) * 70ms, 560ms)) infinite;
+}
+
+.do-pop { animation-name: dg-pop; }
+.do-fade { animation-name: dg-fade; }
+.do-write { animation-name: dg-write; transform-origin: left center; }
+.do-grow { animation-name: dg-grow; transform-origin: center bottom; }
+
+@keyframes dg-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  6%, 95% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes dg-fade {
+  0% { opacity: 0; }
+  6%, 95% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes dg-write {
+  0% { transform: scaleX(0); }
+  8%, 95% { transform: none; }
+  98%, 100% { transform: scaleX(0); }
+}
+
+@keyframes dg-grow {
+  0% { transform: scaleY(0.08); }
+  8%, 95% { transform: none; }
+  98%, 100% { transform: scaleY(0.08); }
+}
+
 .dg .a { fill: var(--acc); }
-.dg .s { opacity: 0.62; }
+.dg .s { fill-opacity: 0.62; }
 .dg .f { fill: var(--soft); }
 .dg .l { fill: none; stroke: var(--acc); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .dg .m { stroke: #8fa0b8; }
@@ -328,9 +385,9 @@
     padding: 24px;
   }
 
-  /* As wide as fits: the diagram is 1.6 times wider than it is tall. */
+  /* As wide as fits: the diagram is 1.75 times wider than it is tall. */
   .win {
-    max-width: min(660px, (var(--row) - 128px) * 1.6);
+    max-width: min(720px, (var(--row) - 118px) * 1.75);
   }
 
   .case__text {
@@ -366,8 +423,13 @@
 
   /* The diagram is drawn smaller here, so its labels are set larger. */
   .dg__name {
-    font-size: 15.5px;
-    letter-spacing: -0.03em;
+    font-size: 17px;
+    letter-spacing: -0.035em;
+  }
+
+  .dg__say {
+    font-size: 16.5px;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -376,7 +438,9 @@
     display: none;
   }
 
-  .dg__box {
+  .dg__box,
+  .dg__say,
+  [class*="do-"] {
     animation: none !important;
   }
 }
